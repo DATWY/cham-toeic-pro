@@ -4656,8 +4656,98 @@ body[data-studio-view="leaderboard"] > #focus-dock {
 }
 
 .v29-cmt-act-btn.is-liked {
-  color: #e11d48;
-  background: rgba(225, 29, 72, 0.08);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.v29-react-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.v29-react-quick {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+  z-index: 25;
+}
+
+.v29-react-quick::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+
+.v29-react-bar:hover .v29-react-quick,
+.v29-react-bar:focus-within .v29-react-quick {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.v29-react-emo {
+  border: none;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.v29-react-emo:hover {
+  transform: scale(1.24) translateY(-2px);
+  background: var(--surface-2);
+}
+
+.v29-react-emo.is-picked {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent-border);
+}
+
+@media (hover: none) {
+  .v29-react-quick {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: none;
+    padding: 2px 4px;
+    margin-left: 4px;
+    background: var(--surface-2);
+  }
+  .v29-react-quick::after {
+    display: none;
+  }
+  .v29-react-emo {
+    width: 26px;
+    height: 26px;
+    font-size: 0.92rem;
+  }
 }
 
 .v29-cmt-act-btn.is-del:hover {
