@@ -3930,6 +3930,13 @@
    Per-Test Top 5 & Gen Z Community Comment System Styles
    ============================================================ */
 
+body[data-studio-view="leaderboard"] .topbar-subbar,
+body[data-studio-view="leaderboard"] > main.workspace,
+body[data-studio-view="leaderboard"] > #focus-theater-bar,
+body[data-studio-view="leaderboard"] > #focus-dock {
+  display: none !important;
+}
+
 /* Header Avatar Image */
 .v29-avatar-img {
   width: 100%;

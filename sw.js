@@ -1,4 +1,4 @@
-const CACHE_NAME = "neuro-toeic-pro-v29.0";
+const CACHE_NAME = "neuro-toeic-pro-v29.1";
 const CHAM_OFFLINE_CACHE = "cham-toeic-offline-v1";
 const CHAM_JSON_CACHE = "cham-toeic-json-bank-v8";
 const APP_SHELL = [
@@ -11,7 +11,7 @@ const APP_SHELL = [
   "./styles/layout.css?v=21.0",
   "./styles/components.css?v=27.1",
   "./styles/cham-hub.css?v=29.0",
-  "./styles/v21-remake.css?v=29.0",
+  "./styles/v21-remake.css?v=29.1",
   "./js/cloudConfig.js?v=29.0",
   "./data.js?v=19.0",
   "./js/part7Data.js?v=19.0",
