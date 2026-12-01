@@ -12,9 +12,10 @@ import { TranscriptSync } from "./transcriptSync.js?v=27.1";
 import { ExamSimulator } from "./examSimulator.js?v=27.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=27.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=28.0";
+import { initChamTestCenter } from "./chamTestCenter.js?v=29.0";
 import { initMaterialsCenter } from "./materialsCenter.js?v=27.1";
 import { initDashboardAndPractice } from "./dashboardPractice.js?v=28.0";
+import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=29.0";
 import { showToast, clearToasts, openGraphicLightbox, renderMasteryRing, applyHighlights, renderEvidenceAnalysis, renderVocabAndNotes, renderPart7Passages, renderReadingInspectorScript } from "./renderers.js?v=27.1";
 
 const CORE_TESTS = window.TOEIC_TESTS || [];
@@ -63,6 +64,7 @@ let examSimulator = null;
 let chamCenter = null;
 let materialsCenter = null;
 let dashboardPractice = null;
+let leaderboardHub = null;
 
 /* ============================================================
    Minimalist Studio Outer Lobby & Pack Overview Router
@@ -247,6 +249,7 @@ function setStudioView(view) {
 
   const homeRoot = document.getElementById("v21-home-root");
   const practiceRoot = document.getElementById("v21-practice-root");
+  const lbRoot = document.getElementById("v29-leaderboard-root");
   const lobbyRoot = document.getElementById("studio-lobby-root");
 
   if (homeRoot) {
@@ -257,11 +260,18 @@ function setStudioView(view) {
     if (view === "practice") practiceRoot.removeAttribute("hidden");
     else practiceRoot.setAttribute("hidden", "");
   }
+  if (lbRoot) {
+    if (view === "leaderboard") lbRoot.removeAttribute("hidden");
+    else lbRoot.setAttribute("hidden", "");
+  }
   if (lobbyRoot) {
     if (view === "detail") lobbyRoot.removeAttribute("hidden");
     else lobbyRoot.setAttribute("hidden", "");
   }
 
+  if (view !== "leaderboard" && leaderboardHub?.isActive?.()) {
+    leaderboardHub.close();
+  }
   if (view !== "materials" && materialsCenter?.isActive?.()) {
     materialsCenter.close();
   }
@@ -269,10 +279,11 @@ function setStudioView(view) {
     chamCenter.close({ skipExitCallback: true, keepHash: true });
   }
 
-  // Sync 4 primary navigation items (Trang chủ · Luyện tập · Thi thử · Tài liệu)
+  // Sync primary navigation items (Trang chủ · Luyện tập · Thi thử · Bảng xếp hạng · Tài liệu)
   const navHome = document.getElementById("nav-home-btn");
   const navPractice = document.getElementById("nav-practice-btn");
   const navTests = document.getElementById("nav-tests-btn");
+  const navLeaderboard = document.getElementById("nav-leaderboard-btn");
   const navMaterials = document.getElementById("nav-materials-btn");
 
   const isPracticeRunner = Boolean(
@@ -284,16 +295,19 @@ function setStudioView(view) {
     ? "practice"
     : view === "cham"
       ? "tests"
-      : view === "materials"
-        ? "materials"
-        : (view === "practice" || view === "detail" || view === "workspace" || view === "lobby")
-          ? "practice"
-          : "home";
+      : view === "leaderboard"
+        ? "leaderboard"
+        : view === "materials"
+          ? "materials"
+          : (view === "practice" || view === "detail" || view === "workspace" || view === "lobby")
+            ? "practice"
+            : "home";
 
   [
     [navHome, "home"],
     [navPractice, "practice"],
     [navTests, "tests"],
+    [navLeaderboard, "leaderboard"],
     [navMaterials, "materials"]
   ].forEach(([el, key]) => {
     if (!el) return;
@@ -302,6 +316,40 @@ function setStudioView(view) {
     if (isAct) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
+}
+
+function updatePageSEO(title, description) {
+  if (title) document.title = title;
+  if (description) {
+    const mDesc = document.querySelector('meta[name="description"]');
+    if (mDesc) mDesc.setAttribute("content", description);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute("content", description);
+  }
+  if (title) {
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", title);
+  }
+}
+if (typeof window !== "undefined") window.updatePageSEO = updatePageSEO;
+
+function openLeaderboardHub(opts = {}) {
+  pauseActiveAudio();
+  clearToasts();
+  if (state.focusMode) toggleFocusMode();
+  if (examSimulator?.isActive) examSimulator.exitEarly();
+  setStudioView("leaderboard");
+  if (!opts.skipHash) {
+    syncStudioHash("#/leaderboard", Boolean(opts.replaceHash));
+  }
+  updatePageSEO(
+    "Bảng Xếp Hạng TOEIC Online — Top Điểm 990 & Streak | CHAM TOEIC Pro",
+    "Bảng xếp hạng điểm thi TOEIC 990, số câu luyện tập và chuỗi học liên tục trên CHAM TOEIC Pro. Đăng nhập Facebook để hiển thị tên và avatar của bạn."
+  );
+  leaderboardHub?.open();
+  if (opts.scrollTop !== false) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 }
 
 function openHomeDashboard(opts = {}) {
@@ -426,6 +474,10 @@ function applyStudioHashRoute(fromHashChange = false) {
       return;
     }
     openMaterialsHub(matTab, { fromHashChange: true });
+    return;
+  }
+  if (h === "#/leaderboard" || h === "#leaderboard") {
+    openLeaderboardHub({ skipHash: true, scrollTop: !fromHashChange });
     return;
   }
   if (h === "#/practice" || h === "#practice") {
@@ -1077,10 +1129,17 @@ document.addEventListener("DOMContentLoaded", () => {
     onOpenStudioDetail: (testId) => openStudioDetail(testId),
     onOpenCefrMatrix: () => openAnalyticsModal("matrix")
   });
+  leaderboardHub = initLeaderboardHub({
+    getStudioTests: () => TESTS,
+    onOpenTests: () => openChamHub()
+  });
+  syncHeaderUserUI();
+
   chamCenter = initChamTestCenter({
     onOpen: () => {
       pauseActiveAudio();
       if (materialsCenter?.isActive?.()) materialsCenter.close();
+      if (leaderboardHub?.isActive?.()) leaderboardHub.close();
       setStudioView("cham");
       if (examSimulator?.intermissionTimer) {
         clearInterval(examSimulator.intermissionTimer);
@@ -1090,11 +1149,14 @@ document.addEventListener("DOMContentLoaded", () => {
     onOpenMaterials: (tab = "books") => {
       openMaterialsHub(tab);
     },
+    onOpenLeaderboard: () => openLeaderboardHub(),
     onOpenPractice: () => openPracticeHub(null),
     onOpenPracticePart: (partNum) => openPracticeHub(partNum),
     onHistoryUpdated: () => {
       if (studioLobbyState.view === "home") dashboardPractice?.renderHome();
       else if (studioLobbyState.view === "practice") dashboardPractice?.renderPractice();
+      else if (studioLobbyState.view === "leaderboard") leaderboardHub?.render();
+      syncUserProfileToCloud(undefined, TESTS).catch(() => {});
     },
     onExitToStudio: (info = {}) => {
       if (info.fromHashChange) {
@@ -1880,9 +1942,17 @@ function initTopBarControls() {
     closeAvatarMenu();
     openChamHub();
   });
+  document.getElementById("nav-leaderboard-btn")?.addEventListener("click", () => {
+    closeAvatarMenu();
+    openLeaderboardHub();
+  });
   document.getElementById("nav-materials-btn")?.addEventListener("click", () => {
     closeAvatarMenu();
     openMaterialsHub("books");
+  });
+  document.getElementById("open-auth-modal-btn")?.addEventListener("click", () => {
+    closeAvatarMenu();
+    openAuthModal();
   });
   document.getElementById("studio-brand-logo")?.addEventListener("click", () => {
     closeAvatarMenu();

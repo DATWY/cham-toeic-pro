@@ -173,6 +173,7 @@ body.is-cham-runner-active > header.topbar {
 body.is-cham-hub-active > main.workspace,
 body.is-cham-hub-active > #v21-home-root,
 body.is-cham-hub-active > #v21-practice-root,
+body.is-cham-hub-active > #v29-leaderboard-root,
 body.is-cham-hub-active > #studio-lobby-root,
 body.is-cham-hub-active > #materials-hub-root,
 body.is-cham-hub-active > #focus-theater-bar,
@@ -180,6 +181,7 @@ body.is-cham-hub-active > #focus-dock,
 body.is-materials-hub-active > main.workspace,
 body.is-materials-hub-active > #v21-home-root,
 body.is-materials-hub-active > #v21-practice-root,
+body.is-materials-hub-active > #v29-leaderboard-root,
 body.is-materials-hub-active > #studio-lobby-root,
 body.is-materials-hub-active > #cham-hub-root,
 body.is-materials-hub-active > #focus-theater-bar,
@@ -189,6 +191,7 @@ body.is-materials-hub-active > #focus-dock {
 
 #v21-home-root,
 #v21-practice-root,
+#v29-leaderboard-root,
 #studio-lobby-root {
   background-color: var(--bg);
   color: var(--text);
@@ -196,6 +199,7 @@ body.is-materials-hub-active > #focus-dock {
 
 #v21-home-root[hidden],
 #v21-practice-root[hidden],
+#v29-leaderboard-root[hidden],
 #studio-lobby-root[hidden] {
   display: none !important;
 }

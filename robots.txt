@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://datwy.github.io/cham-toeic-pro/sitemap.xml

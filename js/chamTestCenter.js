@@ -18,6 +18,8 @@ import { state, saveState, recordActiveTime } from "./store.js?v=27.1";
 import { estimateListeningScaledScore, estimateReadingScaledScore, mapTotalScoreToCEFR } from "./examSimulator.js?v=27.1";
 import { openGraphicLightbox, showToast, clearToasts } from "./renderers.js?v=27.1";
 import { analyzeQuestionTrapsAndTips, decodeRichEntities, stripPart12SpeakerTags } from "./toeicTrapEngine.js?v=25.4";
+import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=29.0";
+import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=29.0";
 
 const CHAM_SVG = {
   users: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -328,6 +330,7 @@ class ChamTestCenter {
     this.onOpen = options.onOpen || (() => {});
     this.onExitToStudio = options.onExitToStudio || (() => {});
     this.onOpenMaterials = options.onOpenMaterials || (() => {});
+    this.onOpenLeaderboard = options.onOpenLeaderboard || (() => {});
     this.onOpenPracticePart = options.onOpenPracticePart || (() => {});
     this.onOpenPractice = options.onOpenPractice || (() => {});
     this.onHistoryUpdated = options.onHistoryUpdated || (() => {});
@@ -1286,6 +1289,10 @@ class ChamTestCenter {
       const availableParts = this.getAvailablePartsForMeta(meta);
       this.detailState.selectedParts = new Set(availableParts);
       this.detailState.timeLimitMin = 0;
+      window.updatePageSEO?.(
+        `${meta.title} — Đề thi TOEIC Online chuẩn IIG có đáp án & giải thích | CHAM TOEIC Pro`,
+        `Làm thử ${meta.title} (${meta.totalQuestions} câu, ${meta.duration} phút, trình độ ${meta.cefr || "B1"}) miễn phí có đáp án, giải chi tiết, bảng xếp hạng & bình luận học viên.`
+      );
     }
     this.render();
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -1476,6 +1483,8 @@ class ChamTestCenter {
               <span>${partsList.length === 1 ? `Part ${partsList[0]}` : `${partsList.length} phần thi`}</span>
               <span>·</span>
               <span>${meta.totalQuestions} câu hỏi</span>
+              <span>·</span>
+              <span>💬 ${getCommentCountForTest(slug, meta)} bình luận</span>
               ${Number(meta.attemptCount || 0) > 0 ? `<span>·</span><span>${Number(meta.attemptCount).toLocaleString("vi-VN")} lượt thi</span>` : ""}
               ${diff ? `<span>·</span><span>Độ khó ${diffScore}/100 (Band ${escHtml(diff.toeicBand || "550–780")}đ)</span>` : ""}
             </div>
@@ -1735,6 +1744,8 @@ class ChamTestCenter {
                 }).join("")}
               </div>
             `}
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
+            ${renderTestTopScorersHTML(slug, meta, attempts)}
           </aside>
         </div>
 
@@ -1787,6 +1798,8 @@ class ChamTestCenter {
             ` : ""}
           </div>
         ` : ""}
+
+        <div id="v29-detail-comments-mount" style="margin-top: 18px;"></div>
       </div>
     `;
   }
@@ -5212,6 +5225,22 @@ class ChamTestCenter {
           this.onOpenMaterials(btn.dataset.chamOpenMaterialTab || "books");
         });
       });
+
+      root.querySelectorAll("[data-open-leaderboard]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.onOpenLeaderboard();
+        });
+      });
+
+      const commentsMount = root.querySelector("#v29-detail-comments-mount");
+      if (commentsMount && meta) {
+        mountTestCommentsSection(
+          commentsMount,
+          this.detailState.slug,
+          meta,
+          this.history.attemptsBySlug[this.detailState.slug] || []
+        );
+      }
 
       root.querySelector("#cham-start-practice-btn")?.addEventListener("click", () => {
         const chosen = availableParts.filter((p) => this.detailState.selectedParts.has(p));
