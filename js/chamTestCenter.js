@@ -39,7 +39,16 @@ const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
 const CHAM_MISTAKE_VAULT_KEY = "neuro_cham_toeic_mistakes_v1";
 const CHAM_QNOTES_KEY = "neuro_cham_toeic_qnotes_v1";
 const CHAM_MEDIA_CACHE = "cham-toeic-offline-v1";
-const CHAM_JSON_CACHE = "cham-toeic-json-bank-v7";
+const CHAM_JSON_CACHE = "cham-toeic-json-bank-v8";
+
+const DIFF_TIER_META = {
+  easy: { label: "Cơ bản", cls: "is-easy", band: "450–600" },
+  medium: { label: "Trung bình", cls: "is-medium", band: "600–780" },
+  hard: { label: "Nâng cao", cls: "is-hard", band: "785–990" }
+};
+
+const FONT_SIZE_ORDER = ["sm", "md", "lg", "xl"];
+const FONT_SIZE_LABELS = { sm: "Nhỏ", md: "Chuẩn", lg: "Lớn", xl: "Rất lớn" };
 
 const PART_META = {
   1: { label: "PART 1", short: "Part 1", desc: "Mô tả tranh", defaultCount: 6, directions: "Directions: For each question, you will see a picture and hear four short statements. Select the one statement that best describes what you see in the picture." },
@@ -336,6 +345,8 @@ class ChamTestCenter {
       partFilter: "ALL", // ALL | "1".."7"
       collection: "ALL",
       statusFilter: "ALL", // ALL | DONE | TODO
+      tierFilter: "ALL", // ALL | easy | medium | hard
+      tagFilter: "ALL", // ALL | specific test tag
       cefrFilter: "ALL", // ALL | A12 | B12 | C12 | A1 | A2 | B1 | B2 | C1 | C2
       sortBy: "DEFAULT", // DEFAULT | DIFF_ASC | DIFF_DESC | POPULAR
       page: 1,
@@ -831,10 +842,12 @@ class ChamTestCenter {
     return { label: `Part ${fp}${sub}`, cls: "is-part" };
   }
 
-  openLibraryFiltered({ typeFilter = "ALL", partFilter = "ALL", collection = "ALL" } = {}) {
+  openLibraryFiltered({ typeFilter = "ALL", partFilter = "ALL", collection = "ALL", tierFilter = "ALL", tagFilter = "ALL" } = {}) {
     this.libState.typeFilter = typeFilter;
     this.libState.partFilter = String(partFilter || "ALL");
     this.libState.collection = collection;
+    this.libState.tierFilter = tierFilter || "ALL";
+    this.libState.tagFilter = tagFilter || "ALL";
     this.libState.page = 1;
     if (!this.isActive) {
       this.open(null, null, false);
@@ -859,6 +872,8 @@ class ChamTestCenter {
   getFilteredTests() {
     const q = this.libState.query.trim().toLowerCase();
     const cf = this.libState.cefrFilter || "ALL";
+    const tierF = this.libState.tierFilter || "ALL";
+    const tagF = this.libState.tagFilter || "ALL";
     const tf = this.libState.typeFilter || "ALL";
     const pf = String(this.libState.partFilter || "ALL");
     const list = (this.catalog.tests || []).filter((t) => {
@@ -887,8 +902,16 @@ class ChamTestCenter {
       if (this.libState.statusFilter === "TODO" && attempts.length > 0) return false;
 
       const diff = getChamDifficultyMeta(t.slug);
-      const cefr = diff?.cefr || "B1";
+      const cefr = t.cefr || diff?.cefr || "B1";
       const cefrGroup = diff?.cefrGroup || "B12";
+      const tier = t.difficultyTier || diff?.difficultyTier || "medium";
+      if (tierF !== "ALL" && tier !== tierF) {
+        return false;
+      }
+      if (tagF !== "ALL") {
+        const testTags = Array.isArray(t.tags) ? t.tags : [];
+        if (!testTags.includes(tagF)) return false;
+      }
       if (cf !== "ALL") {
         if (["A12", "B12", "C12"].includes(cf)) {
           if (cefrGroup !== cf) return false;
@@ -899,7 +922,9 @@ class ChamTestCenter {
 
       if (q) {
         const fpLabel = t.focusPart ? `part ${t.focusPart} p${t.focusPart}` : "";
-        const hay = `${t.title} ${t.collection} ${t.slug} ${t.subLabel || ""} ${fpLabel} ${cefr} ${diff?.toeicBand || ""}`.toLowerCase();
+        const tagText = Array.isArray(t.tags) ? t.tags.join(" ") : "";
+        const skillText = Array.isArray(t.skillTags) ? t.skillTags.join(" ") : "";
+        const hay = `${t.title} ${t.collection} ${t.slug} ${t.subLabel || ""} ${fpLabel} ${cefr} ${DIFF_TIER_META[tier]?.label || ""} ${tagText} ${skillText} ${diff?.toeicBand || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -973,9 +998,30 @@ class ChamTestCenter {
       this.libState.typeFilter !== "ALL" ||
       this.libState.partFilter !== "ALL" ||
       this.libState.collection !== "ALL" ||
+      this.libState.tierFilter !== "ALL" ||
+      this.libState.tagFilter !== "ALL" ||
       this.libState.cefrFilter !== "ALL" ||
       this.libState.statusFilter !== "ALL"
     );
+    const tierCounts = { ALL: allTests.length, easy: 0, medium: 0, hard: 0 };
+    const featureTagList = [
+      "Nhiều bẫy Part 2",
+      "Trọng tâm Từ vựng",
+      "Luyện Ngữ pháp Part 5",
+      "Nhiều câu Suy luận",
+      "Câu phủ định NOT/TRUE",
+      "Kết hợp Biểu đồ",
+      "Đọc hiểu Đa đoạn"
+    ];
+    const featureTagCounts = {};
+    featureTagList.forEach((ft) => { featureTagCounts[ft] = 0; });
+    allTests.forEach((t) => {
+      const tr = t.difficultyTier || "medium";
+      if (tierCounts[tr] !== undefined) tierCounts[tr]++;
+      (t.tags || []).forEach((tg) => {
+        if (featureTagCounts[tg] !== undefined) featureTagCounts[tg]++;
+      });
+    });
     const totalQuestionsBank = Number(this.catalog.totalQuestions || allTests.reduce((s, t) => s + Number(t.totalQuestions || 0), 0));
     const pageItems = this.buildPaginationItems(this.libState.page, totalPages);
 
@@ -1054,7 +1100,31 @@ class ChamTestCenter {
             </div>
 
             <div class="v21-filter-group">
-              <div class="v21-filter-title">Trình độ CEFR</div>
+              <div class="v21-filter-title">Mức độ khó</div>
+              <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo mức độ khó">
+                ${[
+                  ["ALL", `Tất cả (${tierCounts.ALL})`],
+                  ["easy", `Cơ bản (${tierCounts.easy})`],
+                  ["medium", `Trung bình (${tierCounts.medium})`],
+                  ["hard", `Nâng cao (${tierCounts.hard})`]
+                ].map(([id, label]) => `
+                  <button type="button" class="v21-filter-pill ${(this.libState.tierFilter || "ALL") === id ? "is-active" : ""}" data-cham-tier="${id}">${label}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="v21-filter-group">
+              <div class="v21-filter-title">Thẻ đặc trưng đề thi</div>
+              <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo thẻ đặc trưng">
+                <button type="button" class="v21-filter-pill ${(this.libState.tagFilter || "ALL") === "ALL" ? "is-active" : ""}" data-cham-tag="ALL">Tất cả thẻ</button>
+                ${featureTagList.filter((ft) => featureTagCounts[ft] > 0).map((ft) => `
+                  <button type="button" class="v21-filter-pill ${this.libState.tagFilter === ft ? "is-active" : ""}" data-cham-tag="${escHtml(ft)}">${escHtml(ft)} (${featureTagCounts[ft]})</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="v21-filter-group">
+              <div class="v21-filter-title">Trình độ CEFR chi tiết</div>
               <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo trình độ CEFR">
                 ${[
                   ["ALL", "Tất cả"],
@@ -1121,21 +1191,41 @@ class ChamTestCenter {
                   const bestAttempt = attempts.reduce((best, cur) => (!best || (cur.accuracy || 0) > (best.accuracy || 0) ? cur : best), null);
                   const showScaledBadge = bestAttempt && (bestAttempt.isFull990 || bestAttempt.isFull200 || bestAttempt.isFull495);
                   const diff = getChamDifficultyMeta(t.slug);
-                  const cefrCode = diff?.cefr || "B1";
+                  const cefrCode = t.cefr || diff?.cefr || "B1";
                   const cefrCls = getCefrBadgeToneClass(cefrCode);
+                  const tierCode = t.difficultyTier || diff?.difficultyTier || "medium";
+                  const tierInfo = DIFF_TIER_META[tierCode] || DIFF_TIER_META.medium;
                   const fmtBadge = this.getFormatBadge(t);
                   const scoreDisplay = bestAttempt
                     ? (showScaledBadge ? `${bestAttempt.scaledTotal}/${bestAttempt.isFull495 ? "495" : "990"}` : `${bestAttempt.accuracy}%`)
                     : "Chưa làm";
+                  const extraTags = (t.tags || []).filter((tg) =>
+                    tg !== t.collection &&
+                    !tg.startsWith("Cơ bản (") &&
+                    !tg.startsWith("Trung bình (") &&
+                    !tg.startsWith("Nâng cao (") &&
+                    tg !== "Full Test 200 câu" &&
+                    tg !== "Mini Test 100 câu" &&
+                    tg !== "Listening 100 câu" &&
+                    !tg.startsWith("Chuyên đề Part ")
+                  ).slice(0, 4);
                   return `
-                    <div class="v21-test-row" role="listitem" data-test-slug="${escHtml(t.slug)}" data-cefr="${escHtml(cefrCode)}" data-test-type="${escHtml(t.testType || "full")}">
+                    <div class="v21-test-row" role="listitem" data-test-slug="${escHtml(t.slug)}" data-cefr="${escHtml(cefrCode)}" data-tier="${escHtml(tierCode)}" data-test-type="${escHtml(t.testType || "full")}">
                       <div class="v21-test-row-main">
                         <div class="v21-test-row-title-line">
                           <span class="v21-test-row-title">${escHtml(t.title)}</span>
                           <span class="v21-fmt-badge ${fmtBadge.cls}">${escHtml(fmtBadge.label)}</span>
-                          <span class="cefr-badge cefr-sm ${cefrCls}">${escHtml(cefrCode)}</span>
+                          <span class="v28-tier-pill ${tierInfo.cls}">${escHtml(tierInfo.label)} · ${escHtml(cefrCode)}</span>
                         </div>
-                        <span class="v21-test-row-meta tabular-nums">${escHtml(t.collection)} · ${t.duration} phút · ${t.totalQuestions} câu</span>
+                        <span class="v21-test-row-meta tabular-nums">${escHtml(t.collection)} · ${t.duration} phút · ${t.totalQuestions} câu · Band ${escHtml(t.toeicBand || diff?.toeicBand || "550–780")}đ</span>
+                        ${extraTags.length ? `
+                          <div class="v28-test-tags-row">
+                            ${extraTags.map((tg) => {
+                              const isVer = tg === "Đã rà soát đáp án";
+                              return `<span class="v28-test-tag ${isVer ? "is-verified" : ""}">${isVer ? "✓ " : "#"}${escHtml(tg)}</span>`;
+                            }).join("")}
+                          </div>
+                        ` : ""}
                       </div>
 
                       <div class="v21-test-row-right">
@@ -1373,7 +1463,12 @@ class ChamTestCenter {
           <div class="v21-detail-head-main">
             <div class="v21-detail-title-row">
               <h1 class="v21-page-title" style="margin: 0;">${escHtml(meta.title)}</h1>
-              <span class="cefr-badge ${cefrCls}">${escHtml(cefrCode)}</span>
+              ${(() => {
+                const tCode = meta.difficultyTier || diff?.difficultyTier || "medium";
+                const tInfo = DIFF_TIER_META[tCode] || DIFF_TIER_META.medium;
+                return `<span class="v28-tier-pill ${tInfo.cls}">${escHtml(tInfo.label)} · ${escHtml(cefrCode)}</span>`;
+              })()}
+              ${meta.verified ? `<span class="v28-verified-chip">✓ Đã rà soát ${meta.totalQuestions}/${meta.totalQuestions} đáp án</span>` : ""}
             </div>
             <div class="v21-detail-meta-row tabular-nums">
               <span>${meta.duration} phút</span>
@@ -1382,8 +1477,16 @@ class ChamTestCenter {
               <span>·</span>
               <span>${meta.totalQuestions} câu hỏi</span>
               ${Number(meta.attemptCount || 0) > 0 ? `<span>·</span><span>${Number(meta.attemptCount).toLocaleString("vi-VN")} lượt thi</span>` : ""}
-              ${diff ? `<span>·</span><span>Độ khó ${diffScore}/100 (${escHtml(diff.toeicBand || "550–780")}đ)</span>` : ""}
+              ${diff ? `<span>·</span><span>Độ khó ${diffScore}/100 (Band ${escHtml(diff.toeicBand || "550–780")}đ)</span>` : ""}
             </div>
+            ${Array.isArray(meta.tags) && meta.tags.length ? `
+              <div class="v28-test-tags-row" style="margin-top: 10px;">
+                ${meta.tags.map((tg) => {
+                  const isVer = tg === "Đã rà soát đáp án";
+                  return `<span class="v28-test-tag ${isVer ? "is-verified" : "is-highlight"}">${isVer ? "✓ " : "#"}${escHtml(tg)}</span>`;
+                }).join("")}
+              </div>
+            ` : ""}
           </div>
 
           <div class="v21-detail-offline-col">
@@ -1809,21 +1912,74 @@ class ChamTestCenter {
   }
 
   /**
-   * v21.0: Launch a focused Practice-by-Part session (10 / 20 / 30 questions)
-   * pulling real ETS questions for that Part across the 35-test bank.
+   * v28.0: Launch a focused Practice-by-Part session filtered by Difficulty (easy/medium/hard),
+   * Canonical Skill Tag, Source Group, and Unseen-First priority across all 302 audited tests.
    */
-  async startCustomPartSession({ part = 5, count = 10, mode = "practice", timeLimitMin = 0, sourceSlug = "RANDOM" }) {
+  async startCustomPartSession({
+    part = 5,
+    count = 10,
+    mode = "practice",
+    timeLimitMin = 0,
+    sourceSlug = "RANDOM",
+    difficulty = "ALL",
+    skillTag = "ALL",
+    unseenFirst = true
+  }) {
     const seq = ++this._navSeq;
     this.stopTimersAndAudio();
 
     const partNum = Number(part) || 5;
     const targetCount = Math.max(1, Math.min(60, Number(count) || 10));
-    const candidates = (this.catalog.tests || []).filter(
+    const activeDiff = ["easy", "medium", "hard"].includes(difficulty) ? difficulty : "ALL";
+    const activeTag = skillTag && skillTag !== "ALL" ? String(skillTag) : "ALL";
+
+    let candidates = (this.catalog.tests || []).filter(
       (t) => Number(t.partCounts?.[`PART_${partNum}`] || 0) > 0
     );
     if (!candidates.length) {
       showToast(`Không tìm thấy câu hỏi cho Part ${partNum}.`, "bad");
       return false;
+    }
+
+    // Filter candidate tests by Source Group if specified
+    const isGroupFilter = typeof sourceSlug === "string" && sourceSlug.startsWith("GROUP:");
+    if (isGroupFilter) {
+      const grp = sourceSlug.slice(6);
+      if (grp === "ETS") {
+        candidates = candidates.filter((t) => String(t.collection || "").toUpperCase().startsWith("ETS"));
+      } else if (grp === "PART") {
+        candidates = candidates.filter((t) => t.testType === "part" && Number(t.focusPart) === partNum);
+      } else if (grp === "PRO_MINI") {
+        candidates = candidates.filter((t) => t.testType === "mini" || String(t.collection || "").toUpperCase().includes("PRO"));
+      }
+      if (!candidates.length) {
+        candidates = (this.catalog.tests || []).filter((t) => Number(t.partCounts?.[`PART_${partNum}`] || 0) > 0);
+      }
+    }
+
+    // Use precomputed window.PART_PRACTICE_INDEX to jump straight to tests that contain matching difficulty & skillTag!
+    const pIdx = window.PART_PRACTICE_INDEX?.parts?.[String(partNum)];
+    const diffColIdx = activeDiff === "easy" ? 2 : (activeDiff === "medium" ? 3 : (activeDiff === "hard" ? 4 : 1));
+    const tagIdxInPart = activeTag !== "ALL" && pIdx?.tags
+      ? pIdx.tags.findIndex((x) => x.tag === activeTag)
+      : -1;
+    const idxMap = new Map();
+    if (pIdx?.tests) {
+      for (const row of pIdx.tests) {
+        idxMap.set(row[0], row);
+      }
+    }
+
+    const isSpecificSlug = Boolean(sourceSlug && sourceSlug !== "RANDOM" && !isGroupFilter && candidates.some((t) => t.slug === sourceSlug));
+    if (!isSpecificSlug && idxMap.size > 0 && (activeDiff !== "ALL" || tagIdxInPart >= 0)) {
+      const matched = candidates.filter((t) => {
+        const row = idxMap.get(t.slug);
+        if (!row) return false;
+        if (activeDiff !== "ALL" && Number(row[diffColIdx] || 0) <= 0) return false;
+        if (tagIdxInPart >= 0 && Number(row[5]?.[String(tagIdxInPart)] || 0) <= 0) return false;
+        return true;
+      });
+      if (matched.length) candidates = matched;
     }
 
     const shuffleInPlace = (arr) => {
@@ -1834,18 +1990,35 @@ class ChamTestCenter {
       return arr;
     };
 
-    const isRandomSource = !sourceSlug || sourceSlug === "RANDOM";
+    const isRandomSource = !isSpecificSlug;
     let orderedSlugs = [];
-    if (!isRandomSource && candidates.some((t) => t.slug === sourceSlug)) {
+    if (isSpecificSlug) {
       orderedSlugs.push(sourceSlug);
+      const rest = candidates.filter((t) => t.slug !== sourceSlug).map((t) => t.slug);
+      orderedSlugs.push(...shuffleInPlace(rest));
+    } else if (unseenFirst) {
+      const unseen = [];
+      const seen = [];
       candidates.forEach((t) => {
-        if (t.slug !== sourceSlug) orderedSlugs.push(t.slug);
+        const hasAtt = (this.history.attemptsBySlug[t.slug] || []).length > 0;
+        if (hasAtt) seen.push(t.slug);
+        else unseen.push(t.slug);
       });
+      orderedSlugs = [...shuffleInPlace(unseen), ...shuffleInPlace(seen)];
     } else {
       orderedSlugs = shuffleInPlace(candidates.map((t) => t.slug));
     }
 
-    // If explicitly offline, prioritize/restrict to slugs already in memory or CacheStorage to avoid failed fetches
+    // Build set of previously answered canonical keys for smart unseen-question prioritization
+    const seenQKeySet = new Set();
+    if (unseenFirst) {
+      Object.values(this.history.attemptsBySlug || {}).forEach((atts) => {
+        (atts || []).forEach((att) => {
+          (att.answeredKeys || []).forEach((k) => seenQKeySet.add(k));
+        });
+      });
+    }
+
     const filterToCachedSlugs = async (slugs) => {
       const kept = [];
       for (const sl of slugs) {
@@ -1865,12 +2038,19 @@ class ChamTestCenter {
       orderedSlugs = await filterToCachedSlugs(orderedSlugs);
     }
 
+    const matchesFilterQ = (q) => {
+      if (activeDiff !== "ALL" && (q.difficulty || "medium") !== activeDiff) return false;
+      if (activeTag !== "ALL" && !(q.tags || []).includes(activeTag)) return false;
+      return true;
+    };
+
     const collectedGroups = [];
     let collectedCount = 0;
     let displayNum = 1;
     let hitOfflineError = false;
+    const maxTestsToScan = Math.min(orderedSlugs.length, isSpecificSlug ? 8 : 32);
 
-    for (let sIdx = 0; sIdx < orderedSlugs.length; sIdx++) {
+    for (let sIdx = 0; sIdx < maxTestsToScan; sIdx++) {
       const slug = orderedSlugs[sIdx];
       if (collectedCount >= targetCount) break;
       let testData;
@@ -1886,15 +2066,31 @@ class ChamTestCenter {
       }
       if (seq !== this._navSeq) return false;
       const partGroups = (testData.groups || []).filter((g) => Number(g.part) === partNum);
-      const iterGroups = isRandomSource ? shuffleInPlace(partGroups.slice()) : partGroups;
+      let iterGroups = isRandomSource ? shuffleInPlace(partGroups.slice()) : partGroups.slice();
+
+      // Prioritize unseen groups first when unseenFirst is enabled
+      if (unseenFirst && seenQKeySet.size > 0 && isRandomSource) {
+        iterGroups.sort((a, b) => {
+          const aSeen = (a.questions || []).some((q) => seenQKeySet.has(`${slug}:${q.num}`)) ? 1 : 0;
+          const bSeen = (b.questions || []).some((q) => seenQKeySet.has(`${slug}:${q.num}`)) ? 1 : 0;
+          return aSeen - bSeen;
+        });
+      }
+
       for (const rawGroup of iterGroups) {
         if (collectedCount >= targetCount) break;
         const rawQs = rawGroup.questions || [];
         if (!rawQs.length) continue;
-        // Keep multi-question groups (Part 3, 4, 6, 7) intact unless single-question part (Part 1, 2, 5)
+
+        // Filter single-question parts strictly; for multi-question groups (Part 3/4/6/7), include the intact passage/audio group if at least 1 question matches the difficulty+tag criteria!
+        if (activeDiff !== "ALL" || activeTag !== "ALL") {
+          const hasMatch = rawQs.some(matchesFilterQ);
+          if (!hasMatch) continue;
+        }
+
         const need = targetCount - collectedCount;
         const sliceQs = rawQs.length === 1 || rawQs.length <= need ? rawQs : (collectedGroups.length === 0 ? rawQs : null);
-        if (!sliceQs) break;
+        if (!sliceQs) continue;
         const clonedQs = sliceQs.map((q) => {
           const n = displayNum++;
           return { ...q, origSlug: slug, origNum: q.num, num: n };
@@ -1916,7 +2112,7 @@ class ChamTestCenter {
       showToast(
         hitOfflineError || (typeof navigator !== "undefined" && navigator.onLine === false)
           ? `Không thể tải câu hỏi Part ${partNum} khi ngoại tuyến (chưa có dữ liệu trong bộ nhớ đệm).`
-          : `Không thể tải câu hỏi cho Part ${partNum}.`,
+          : `Không tìm thấy câu hỏi Part ${partNum} khớp bộ lọc hiện tại. Hãy thử mở rộng bộ lọc độ khó hoặc dạng bài.`,
         "bad"
       );
       return false;
@@ -1937,11 +2133,16 @@ class ChamTestCenter {
     this.listeningReviewTab = "transcript";
     this.dictationState = {};
 
+    const diffLabelPart = activeDiff !== "ALL" ? ` · ${DIFF_TIER_META[activeDiff]?.label || activeDiff}` : "";
+    const tagShort = activeTag !== "ALL" ? ` · ${activeTag.replace(/^\[Part\s*\d\]\s*/i, "")}` : "";
+
     this.session = {
       slug: customSlug,
       isCustomPartPractice: true,
       practicePartNum: partNum,
-      title: `Luyện tập Part ${partNum} · ${PART_META[partNum]?.desc || ""} (${collectedCount} câu)`,
+      practiceDifficulty: activeDiff,
+      practiceSkillTag: activeTag,
+      title: `Part ${partNum}${diffLabelPart}${tagShort} (${collectedCount} câu)`,
       collection: "Luyện theo Part",
       mode: isTimed ? "exam" : "practice",
       strictIigMode: false,
@@ -3040,11 +3241,23 @@ class ChamTestCenter {
               </div>
             </div>
 
-            ${isGroupRevealed && q.tags && q.tags.length ? `
-              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
-                ${q.tags.map((tg) => `<span class="cham-tag">${escHtml(tg)}</span>`).join("")}
-              </div>
-            ` : ""}
+            ${(() => {
+              const qTier = q.difficulty && DIFF_TIER_META[q.difficulty] ? q.difficulty : null;
+              const qTierInfo = qTier ? DIFF_TIER_META[qTier] : null;
+              const qCefr = q.cefr || "";
+              const srcLabel = (s.isCustomPartPractice && curGroup.sourceTitle)
+                ? `${curGroup.sourceTitle}${q.origNum ? ` · Câu ${q.origNum}` : ""}`
+                : "";
+              const showTags = isGroupRevealed && q.tags && q.tags.length;
+              if (!qTierInfo && !srcLabel && !showTags) return "";
+              return `
+                <div class="v28-q-meta-bar">
+                  ${qTierInfo ? `<span class="v28-tier-pill ${qTierInfo.cls}">Độ khó: ${escHtml(qTierInfo.label)}${qCefr ? ` · ${escHtml(qCefr)}` : ""}</span>` : ""}
+                  ${srcLabel ? `<span class="v28-source-pill">Nguồn: ${escHtml(srcLabel)}</span>` : ""}
+                  ${showTags ? q.tags.map((tg) => `<span class="cham-tag">${escHtml(tg)}</span>`).join("") : ""}
+                </div>
+              `;
+            })()}
 
             <div class="cham-opt-list">
               ${(q.options || []).map((opt) => {
@@ -3394,6 +3607,17 @@ class ChamTestCenter {
           </div>
 
           <div class="cham-runner-top-right">
+            ${(() => {
+              const curFs = state.readerSettings?.fontSize || "md";
+              const fsIdx = Math.max(0, FONT_SIZE_ORDER.indexOf(curFs));
+              return `
+                <div class="v28-font-stepper" role="group" aria-label="Điều chỉnh cỡ chữ">
+                  <button type="button" class="v28-font-step-btn" id="cham-font-dec-btn" ${fsIdx <= 0 ? "disabled" : ""} title="Thu nhỏ cỡ chữ" aria-label="Thu nhỏ cỡ chữ">A-</button>
+                  <span class="v28-font-step-label" id="cham-font-size-label" title="Cỡ chữ hiện tại">${escHtml(FONT_SIZE_LABELS[curFs] || "Chuẩn")}</span>
+                  <button type="button" class="v28-font-step-btn" id="cham-font-inc-btn" ${fsIdx >= FONT_SIZE_ORDER.length - 1 ? "disabled" : ""} title="Phóng to cỡ chữ" aria-label="Phóng to cỡ chữ">A+</button>
+                </div>
+              `;
+            })()}
             <div class="cham-volume-wrap">
               <button type="button" class="cham-btn" id="cham-volume-btn" style="padding: 6px 9px;" title="Âm lượng (${Math.round((this.audioVolume ?? 1) * 100)}%)" aria-label="Âm lượng">
                 ${CHAM_SVG.volume}
@@ -4833,6 +5057,22 @@ class ChamTestCenter {
         this.render();
       });
 
+      root.querySelectorAll("[data-cham-tier]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.libState.tierFilter = btn.dataset.chamTier || "ALL";
+          this.libState.page = 1;
+          this.render();
+        });
+      });
+
+      root.querySelectorAll("[data-cham-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.libState.tagFilter = btn.dataset.chamTag || "ALL";
+          this.libState.page = 1;
+          this.render();
+        });
+      });
+
       root.querySelectorAll("[data-cham-cefr]").forEach((btn) => {
         btn.addEventListener("click", () => {
           this.libState.cefrFilter = btn.dataset.chamCefr || "ALL";
@@ -4857,6 +5097,8 @@ class ChamTestCenter {
         this.libState.partFilter = "ALL";
         this.libState.collection = "ALL";
         this.libState.statusFilter = "ALL";
+        this.libState.tierFilter = "ALL";
+        this.libState.tagFilter = "ALL";
         this.libState.cefrFilter = "ALL";
         this.libState.sortBy = "DEFAULT";
         this.libState.page = 1;
@@ -5215,6 +5457,32 @@ class ChamTestCenter {
         this.volumeMenuOpen = false;
         this.rerenderPreservingAudio();
       });
+
+      const stepRunnerFontSize = (delta) => {
+        const cur = state.readerSettings?.fontSize || "md";
+        const idx = Math.max(0, FONT_SIZE_ORDER.indexOf(cur));
+        const nextIdx = Math.max(0, Math.min(FONT_SIZE_ORDER.length - 1, idx + delta));
+        const nextSize = FONT_SIZE_ORDER[nextIdx];
+        if (!state.readerSettings) state.readerSettings = { fontSize: "md", lineHeight: "normal", reducedMotion: false };
+        state.readerSettings.fontSize = nextSize;
+        if (typeof window.applyReaderSettings === "function") {
+          window.applyReaderSettings();
+        } else {
+          [document.documentElement, document.body].forEach((el) => {
+            el.className = el.className.replace(/font-size-\w+/g, "").trim() + ` font-size-${nextSize}`;
+          });
+        }
+        saveState();
+        if (typeof window.syncAvatarMenuState === "function") window.syncAvatarMenuState();
+        const lbl = root.querySelector("#cham-font-size-label");
+        if (lbl) lbl.textContent = FONT_SIZE_LABELS[nextSize] || "Chuẩn";
+        const decBtn = root.querySelector("#cham-font-dec-btn");
+        const incBtn = root.querySelector("#cham-font-inc-btn");
+        if (decBtn) decBtn.disabled = nextIdx <= 0;
+        if (incBtn) incBtn.disabled = nextIdx >= FONT_SIZE_ORDER.length - 1;
+      };
+      root.querySelector("#cham-font-dec-btn")?.addEventListener("click", () => stepRunnerFontSize(-1));
+      root.querySelector("#cham-font-inc-btn")?.addEventListener("click", () => stepRunnerFontSize(1));
       root.querySelector("#cham-close-help-modal-btn")?.addEventListener("click", () => {
         this.showHelpModal = false;
         this.rerenderPreservingAudio();

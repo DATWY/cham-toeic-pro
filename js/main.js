@@ -12,9 +12,9 @@ import { TranscriptSync } from "./transcriptSync.js?v=27.1";
 import { ExamSimulator } from "./examSimulator.js?v=27.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=27.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=27.1";
+import { initChamTestCenter } from "./chamTestCenter.js?v=28.0";
 import { initMaterialsCenter } from "./materialsCenter.js?v=27.1";
-import { initDashboardAndPractice } from "./dashboardPractice.js?v=27.1";
+import { initDashboardAndPractice } from "./dashboardPractice.js?v=28.0";
 import { showToast, clearToasts, openGraphicLightbox, renderMasteryRing, applyHighlights, renderEvidenceAnalysis, renderVocabAndNotes, renderPart7Passages, renderReadingInspectorScript } from "./renderers.js?v=27.1";
 
 const CORE_TESTS = window.TOEIC_TESTS || [];
@@ -1294,6 +1294,11 @@ function applyReaderSettings() {
     el.classList.add(`font-size-${fontSize}`, `line-height-${lineHeight}`);
     el.classList.toggle("reduced-motion", Boolean(reducedMotion));
   });
+}
+
+if (typeof window !== "undefined") {
+  window.applyReaderSettings = applyReaderSettings;
+  window.syncAvatarMenuState = syncAvatarMenuState;
 }
 
 function openReaderSettingsModal() {

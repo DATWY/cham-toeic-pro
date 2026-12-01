@@ -297,11 +297,11 @@ select optgroup {
   background: var(--text-dim);
 }
 
-/* --- Reader Preferences Modifiers --- */
-:root.font-size-sm, body.font-size-sm { --font-size-base: 14px; }
-:root.font-size-md, body.font-size-md { --font-size-base: 15px; }
-:root.font-size-lg, body.font-size-lg { --font-size-base: 17px; }
-:root.font-size-xl, body.font-size-xl { --font-size-base: 19px; }
+/* --- Reader Preferences Modifiers (v28.0 Upgraded Readability Scale) --- */
+:root.font-size-sm, body.font-size-sm { --font-size-base: 15px; }
+:root.font-size-md, body.font-size-md { --font-size-base: 16.5px; }
+:root.font-size-lg, body.font-size-lg { --font-size-base: 18.5px; }
+:root.font-size-xl, body.font-size-xl { --font-size-base: 20.5px; }
 
 :root.line-height-compact, body.line-height-compact { --line-height-base: 1.45; --reader-line-height: 1.45; }
 :root.line-height-normal, body.line-height-normal { --line-height-base: 1.62; --reader-line-height: 1.62; }

@@ -1300,17 +1300,17 @@ body.is-cham-runner-active #cham-hub-root {
 .cham-runner-stage.is-single-col {
   overflow-y: auto;
   justify-content: center;
-  padding: 22px 20px;
+  padding: 26px 24px;
 }
 
 .cham-single-col-inner {
   width: 100%;
-  max-width: 840px;
+  max-width: 980px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   height: max-content;
-  padding-bottom: 36px;
+  padding-bottom: 40px;
 }
 
 /* Clearly Separated Left Reading/Stimulus Column */
@@ -1522,9 +1522,9 @@ body.is-cham-runner-active #cham-hub-root {
 .cham-q-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-xs);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -1537,24 +1537,24 @@ body.is-cham-runner-active #cham-hub-root {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .cham-q-num-badge {
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
   border-radius: var(--radius-full);
   background: var(--accent-soft);
   color: var(--accent);
-  border: 1px solid var(--accent-border);
+  border: 1.5px solid var(--accent-border);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  font-size: 0.84rem;
+  font-weight: 700;
+  font-size: 0.96rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1563,10 +1563,10 @@ body.is-cham-runner-active #cham-hub-root {
 
 .cham-q-stem {
   margin: 0;
-  font-size: 1.04rem;
-  font-weight: 500;
-  line-height: 1.54;
-  letter-spacing: -0.005em;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.58;
+  letter-spacing: -0.006em;
   color: var(--text);
   flex: 1;
 }
@@ -1576,14 +1576,14 @@ body.is-cham-runner-active #cham-hub-root {
   border: 1px solid var(--border);
   color: var(--text);
   border-radius: var(--radius-sm);
-  padding: 5px 9px;
+  padding: 6px 11px;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
@@ -1601,20 +1601,21 @@ body.is-cham-runner-active #cham-hub-root {
 .cham-opt-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 11px;
 }
 
 .cham-opt-row {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: 14px;
+  padding: 14px 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border);
   background: var(--surface);
   cursor: pointer;
   user-select: none;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .cham-opt-row:hover {
@@ -1631,16 +1632,16 @@ body.is-cham-runner-active #cham-hub-root {
 }
 
 .cham-opt-letter {
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   background: var(--surface-2);
-  color: var(--text-muted);
+  color: var(--text);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.94rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1650,8 +1651,8 @@ body.is-cham-runner-active #cham-hub-root {
 .cham-opt-text {
   flex: 1;
   min-width: 0;
-  font-size: 0.99rem;
-  line-height: 1.54;
+  font-size: 1.08rem;
+  line-height: 1.56;
   color: var(--text);
 }
 

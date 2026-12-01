@@ -3410,3 +3410,517 @@
     justify-content: space-between;
   }
 }
+
+/* ============================================================
+   CHAM TOEIC Pro v28.0 — Large Crisp Typography, Difficulty
+   Selector Cards, Skill Tag Pills, Test Card Tags & A-/A+ Bar
+   ============================================================ */
+
+/* 1. Global Typography Clarity Boost (All Screens Scale Cleanly with html font-size) */
+.v21-page-title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.v21-page-sub {
+  font-size: 1rem;
+  line-height: 1.62;
+}
+
+.v21-section-title {
+  font-size: 1.18rem;
+  line-height: 1.32;
+}
+
+.v21-section-sub {
+  font-size: 0.94rem;
+  line-height: 1.56;
+}
+
+.v21-part-title {
+  font-size: 1.12rem;
+}
+
+.v21-part-desc {
+  font-size: 0.94rem;
+  line-height: 1.54;
+}
+
+.v21-test-row {
+  padding: 16px 20px;
+  gap: 16px;
+}
+
+.v21-test-row-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.v21-test-row-title {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.v21-test-row-meta {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.v21-config-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.v21-seg-pill,
+.v21-filter-pill {
+  font-size: 0.92rem;
+  padding: 7px 14px;
+}
+
+.v21-select {
+  font-size: 0.96rem;
+  min-height: 42px;
+}
+
+.v21-mode-card strong {
+  font-size: 1.02rem;
+}
+
+.v21-mode-card span {
+  font-size: 0.9rem;
+  line-height: 1.52;
+}
+
+.v21-nav-item {
+  font-size: 0.97rem;
+}
+
+/* Reading passages, Transcripts & Solution Cards: Larger, Crisp Ink & Airy Line Height */
+.cham-reading-passage-box,
+.cham-transcript-box,
+.cham-explanation-box,
+.v21-expl-body {
+  font-size: 1.04rem;
+  line-height: 1.72;
+}
+
+.cham-reading-passage-box p,
+.cham-transcript-box p,
+.v21-expl-body p,
+.v21-expl-body li {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.cham-runner-topbar {
+  min-height: 58px;
+}
+
+.cham-runner-topbar .cham-btn,
+.cham-runner-footer .cham-btn {
+  font-size: 0.92rem;
+}
+
+.v21-runner-q-counter {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cham-pane-header-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.cham-pane-header-sub {
+  font-size: 0.86rem;
+}
+
+/* 2. Runner Topbar Instant Font-Size Stepper (A- / Aa / A+) */
+.v28-font-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.v28-font-step-btn {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  height: 28px;
+  min-width: 30px;
+  padding: 0 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.v28-font-step-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.v28-font-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.v28-font-step-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0 6px;
+  min-width: 44px;
+  text-align: center;
+  user-select: none;
+}
+
+/* 3. Per-Question Meta Bar Inside Runner Card (Difficulty + Source + Skill Tag) */
+.v28-q-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.v28-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.v28-tier-pill.is-easy {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-border);
+}
+
+.v28-tier-pill.is-medium {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.v28-tier-pill.is-hard {
+  background: var(--warm-soft);
+  color: var(--warm);
+  border-color: var(--warm-border);
+}
+
+.v28-source-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.v28-verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok-border);
+  white-space: nowrap;
+}
+
+/* 4. Part Practice Difficulty Selector Cards (4 Tiers with Live Counts) */
+.v28-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.v28-diff-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.v28-diff-card:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--surface-1);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+}
+
+.v28-diff-card:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.v28-diff-card.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px var(--accent-border);
+}
+
+.v28-diff-card.is-easy.is-active {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  box-shadow: 0 0 0 2px var(--ok-border);
+}
+
+.v28-diff-card.is-hard.is-active {
+  border-color: var(--warm);
+  background: var(--warm-soft);
+  box-shadow: 0 0 0 2px var(--warm-border);
+}
+
+.v28-diff-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.v28-diff-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.v28-diff-card.is-easy .v28-diff-card-title { color: var(--ok); }
+.v28-diff-card.is-medium .v28-diff-card-title { color: var(--accent); }
+.v28-diff-card.is-hard .v28-diff-card-title { color: var(--warm); }
+
+.v28-diff-card-band {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.v28-diff-card-count {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* 5. Skill Tag Filter Chips in Part Practice */
+.v28-skill-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.v28-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.v28-skill-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.v28-skill-chip.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.v28-skill-chip-cnt {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.v28-skill-chip.is-active .v28-skill-chip-cnt {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--accent-contrast);
+}
+
+/* Smart Unseen Toggle Row */
+.v28-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.v28-toggle-row input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.v28-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v28-toggle-text strong {
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.v28-toggle-text span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* Live Match Summary Strip */
+.v28-match-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 15px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--text);
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+/* 6. Rich Test Tags on Test Library Rows & Detail Header */
+.v28-test-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.v28-test-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  line-height: 1.35;
+}
+
+.v28-test-tag.is-verified {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: var(--ok-border);
+  font-weight: 600;
+}
+
+.v28-test-tag.is-highlight {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+
+/* Part Card Difficulty Mini-Bar on Practice Overview */
+.v28-part-diff-mini {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.v28-part-diff-mini span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Responsive adjustments */
+@media (max-width: 960px) {
+  .v28-diff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cham-q-card {
+    padding: 18px 16px;
+  }
+
+  .cham-q-stem {
+    font-size: 1.1rem;
+  }
+
+  .cham-opt-text {
+    font-size: 1rem;
+  }
+
+  .v28-font-step-label {
+    display: none;
+  }
+}
