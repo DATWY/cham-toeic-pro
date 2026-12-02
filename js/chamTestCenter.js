@@ -41,7 +41,7 @@ const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
 const CHAM_MISTAKE_VAULT_KEY = "neuro_cham_toeic_mistakes_v1";
 const CHAM_QNOTES_KEY = "neuro_cham_toeic_qnotes_v1";
 const CHAM_MEDIA_CACHE = "cham-toeic-offline-v1";
-const CHAM_JSON_CACHE = "cham-toeic-json-bank-v10";
+const CHAM_JSON_CACHE = "cham-toeic-json-bank-v11";
 
 const DIFF_TIER_META = {
   easy: { label: "Cơ bản", cls: "is-easy", band: "450–600" },
@@ -181,11 +181,11 @@ function cleanChamOptionText(raw = "", choice = "") {
  * map to WCAG AA-compliant theme tokens.
  */
 /**
- * Keep Part 1 explanations crisp: only Vietnamese translations (Bản Dịch),
- * Vocabulary (Từ Vựng Cần Nhớ), and concise Structure (Cấu Trúc Cần Nhớ).
- * Strips verbose strategy / photo-evidence / why-wrong blocks (even on cached offline JSON).
+ * Keep Part 1 & Part 2 explanations crisp: only Vietnamese translations (Bản Dịch),
+ * Vocabulary (Từ Vựng Cần Nhớ), and concise Structure / Question Type (Cấu Trúc Cần Nhớ).
+ * Strips verbose strategy / analysis / why-wrong blocks (even on cached offline JSON).
  */
-function trimPart1ExplanationHtml(rawHtml = "") {
+function trimPart12ExplanationHtml(rawHtml = "", partNum = 1) {
   if (!rawHtml) return "";
   const str = String(rawHtml);
   if (/cham-jm-sec/i.test(str)) {
@@ -197,7 +197,7 @@ function trimPart1ExplanationHtml(rawHtml = "") {
         const title = (hm ? hm[1] : "").trim().toLowerCase();
         if (title.includes("bản dịch") || title.includes("từ vựng")) {
           kept.push(sec);
-        } else if (title.includes("ngữ pháp") || title.includes("cấu trúc")) {
+        } else if ((title.includes("ngữ pháp") || title.includes("cấu trúc") || title.includes("dạng câu hỏi")) && !title.includes("chiến thuật")) {
           const inner = sec
             .replace(/^<div\s+class="cham-jm-sec"><h4>[\s\S]*?<\/h4>/i, "")
             .replace(/<\/div>$/i, "")
@@ -205,14 +205,15 @@ function trimPart1ExplanationHtml(rawHtml = "") {
           const ps = inner.match(/<p>[\s\S]*?<\/p>/gi);
           let chosen = "";
           if (ps && ps.length) {
-            chosen = ps.find((p) => p.toLowerCase().includes("cấu trúc")) || ps[0];
+            chosen = ps.find((p) => p.toLowerCase().includes("cấu trúc") || p.toLowerCase().includes("dạng bài")) || ps[0];
             chosen = chosen.replace(/<br\s*\/?>[\s\S]*?<\/p>$/i, "</p>");
           } else {
             const firstLine = inner.split(/<br\s*\/?>/i)[0].trim();
             chosen = firstLine ? `<p>${firstLine}</p>` : "";
           }
           if (chosen) {
-            kept.push(`<div class="cham-jm-sec"><h4>Cấu Trúc Cần Nhớ</h4>${chosen}</div>`);
+            const heading = partNum === 2 ? "Dạng Câu Hỏi &amp; Cấu Trúc" : "Cấu Trúc Cần Nhớ";
+            kept.push(`<div class="cham-jm-sec"><h4>${heading}</h4>${chosen}</div>`);
           }
         }
       }
@@ -3437,7 +3438,7 @@ class ChamTestCenter {
               if (shouldFoldGroupExpl) foldedGroupExplIntoCard = true;
               if (trapInfo.perQuestionHtml) extractedPerQCount++;
 
-              const prepExpl = (h) => sanitizeChamRichHtml(curPart === 1 ? trimPart1ExplanationHtml(h) : h);
+              const prepExpl = (h) => sanitizeChamRichHtml((curPart === 1 || curPart === 2) ? trimPart12ExplanationHtml(h, curPart) : h);
               const bodyRichHtml = q.explanation
                 ? prepExpl(q.explanation)
                 : (shouldFoldGroupExpl
@@ -3459,7 +3460,7 @@ class ChamTestCenter {
                 <div class="v21-expl-head">
                   <span class="v21-expl-title">
                     ${getIcon("sparkles", 14)}
-                    <span>${curPart === 1 ? `Bản dịch &amp; Từ vựng câu ${q.num}` : `Giải thích câu ${q.num}`}</span>
+                    <span>${(curPart === 1 || curPart === 2) ? `Bản dịch &amp; Từ vựng câu ${q.num}` : `Giải thích câu ${q.num}`}</span>
                   </span>
                 </div>
                 <div class="v21-expl-body">
@@ -3497,26 +3498,24 @@ class ChamTestCenter {
       ` : ""}
 
       ${isGroupRevealed && isDetailExplOpen && curGroup.explanationHtml && !foldedGroupExplIntoCard ? (() => {
-        const allUnpackedP6 = curPart === 6 && extractedPerQCount >= (curGroup.questions || []).length && extractedPerQCount > 0;
-        const unpackedSome = extractedPerQCount > 0;
-        if (allUnpackedP6) {
-          return `
-            <details class="cham-explanation-box v21-group-trans-details">
-              <summary class="v21-group-trans-summary">
-                ${getIcon("bookOpen", 14)}
-                <span>Xem toàn bộ giải thích gộp (Câu ${escHtml(curGroup.range)})</span>
-              </summary>
-              <div style="margin-top: 10px;">${sanitizeChamRichHtml(curGroup.explanationHtml)}</div>
-            </details>
-          `;
-        }
+        const groupTitleByPart = {
+          3: `Bản dịch hội thoại &amp; Từ vựng (Câu ${escHtml(curGroup.range)})`,
+          4: `Bản dịch bài nói &amp; Từ vựng (Câu ${escHtml(curGroup.range)})`,
+          6: `Bản dịch đoạn văn &amp; Từ vựng (Câu ${escHtml(curGroup.range)})`,
+          7: `Bản dịch bài đọc &amp; Từ vựng (Câu ${escHtml(curGroup.range)})`
+        };
+        const groupHeaderText = groupTitleByPart[curPart] || `Bản dịch &amp; Từ vựng (Câu ${escHtml(curGroup.range)})`;
         return `
-          <div class="cham-explanation-box">
-            <div style="font-weight: 500; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--accent); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-              ${getIcon("bookOpen", 14)}
-              <span>${unpackedSome ? `Bản dịch toàn bài &amp; Đối chiếu cụm (Câu ${escHtml(curGroup.range)})` : `Giải thích &amp; Bản dịch chi tiết (Câu ${escHtml(curGroup.range)})`}</span>
+          <div class="cham-explanation-box v21-expl-card">
+            <div class="v21-expl-head">
+              <span class="v21-expl-title">
+                ${getIcon("bookOpen", 14)}
+                <span>${groupHeaderText}</span>
+              </span>
             </div>
-            ${sanitizeChamRichHtml(curPart === 1 ? trimPart1ExplanationHtml(curGroup.explanationHtml) : curGroup.explanationHtml)}
+            <div class="v21-expl-body">
+              ${sanitizeChamRichHtml((curPart === 1 || curPart === 2) ? trimPart12ExplanationHtml(curGroup.explanationHtml, curPart) : curGroup.explanationHtml)}
+            </div>
           </div>
         `;
       })() : ""}

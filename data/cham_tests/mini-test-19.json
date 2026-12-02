@@ -155,7 +155,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Mr. Choi is still on leave, isn't he?</p>\n\n<p>(A) Twice a year.</p>\n\n<p>(B) He just came back.</p>\n\n<p>(C) I'll Ieave him a message.</p>",
-      "explanationHtml": "<p>Ông Choi vẫn đang nghỉ phép, đúng không?<br />\n(A) Hai lần một năm.</p><p>(B) Ông ấy vừa quay lại.</p><p>(C) Tôi sẽ để lại lời nhắn cho ông ấy.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Ông Choi vẫn đang nghỉ phép, đúng không?</p><p><strong>A.</strong> Hai lần một năm.</p><p><strong>B.</strong> Ông ấy vừa quay lại.</p><p><strong>C.</strong> Tôi sẽ để lại lời nhắn cho ông ấy.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>leave</td><td>/liːv/</td><td>rời đi, ra về</td></tr><tr><td>twice</td><td>/twaɪs/</td><td>hai lần, hai lượt</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi đuôi (Tag Question) — xác nhận thông tin (đồng tình, phủ nhận hoặc bổ sung thông tin)</p></div>",
       "questions": [
         {
           "num": 4,
@@ -192,7 +192,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Who is the woman you just talked to over there?</p>\n\n<p>(A) I think she is.</p>\n\n<p>(B) That's the new president.</p>\n\n<p>(C) His name is Bill Smith.</p>",
-      "explanationHtml": "<p>Người phụ nữ mà bạn vừa nói chuyện ở đằng kia là ai?<br />\n(A) Tôi nghĩ cô ấy như vậy </p><p>(B) Đó là vị chủ tịch mới.</p><p>(C) Tên anh ấy là Bill Smith.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Người phụ nữ mà bạn vừa nói chuyện ở đằng kia là ai?</p><p><strong>A.</strong> Tôi nghĩ cô ấy như vậy</p><p><strong>B.</strong> Đó là vị chủ tịch mới.</p><p><strong>C.</strong> Tên anh ấy là Bill Smith.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>bill</td><td>/bɪl/</td><td>hóa đơn thanh toán</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi Who (Ai) — tìm tên người, chức danh, phòng ban hoặc câu trả lời gián tiếp</p></div>",
       "questions": [
         {
           "num": 5,
@@ -229,7 +229,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>I think we should raise the salaries for new employees.</p>\n\n<p>(A)  By the end of the month.</p>\n\n<p>(B)  Can we afford to do that?</p>\n\n<p>(C)  At the orientation.</p>",
-      "explanationHtml": "<p>Tôi nghĩ chúng ta nên tăng lương cho nhân viên mới.<br />\n(A) Vào cuối tháng</p><p>(B) Chúng ta có đủ khả năng làm điều đó không?</p><p>(C) Trong buổi định hướng</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Tôi nghĩ chúng ta nên tăng lương cho nhân viên mới.</p><p><strong>A.</strong> Vào cuối tháng</p><p><strong>B.</strong> Chúng ta có đủ khả năng làm điều đó không?</p><p><strong>C.</strong> Trong buổi định hướng</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>raise</td><td>/reɪz/</td><td>giơ lên, nâng lên</td></tr><tr><td>salary</td><td>/ˈsæləri/</td><td>tiền lương</td></tr><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 6,
@@ -266,7 +266,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>The fax machine is broken again.</p>\n\n<p>(A) I know, but I can't figure out why</p><p>.</p><p>(B) I think air mail would be better</p><p>.</p><p>(C) Yes, the brakes are still broken.</p>",
-      "explanationHtml": "<p>Máy fax lại hỏng nữa rồi.<br />\n(A) Tôi biết, nhưng tôi không hiểu tại sao.</p><p>(B) Tôi nghĩ gửi thư bằng đường bưu điện sẽ tốt hơn.</p><p>(C) Vâng, phanh vẫn còn hỏng.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Máy fax lại hỏng nữa rồi.</p><p><strong>A.</strong> Tôi biết, nhưng tôi không hiểu tại sao.</p><p><strong>B.</strong> Tôi nghĩ gửi thư bằng đường bưu điện sẽ tốt hơn.</p><p><strong>C.</strong> Vâng, phanh vẫn còn hỏng.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>machine</td><td>/məˈʃiːn/</td><td>máy móc</td></tr><tr><td>broken</td><td>/ˈbroʊkən/</td><td>bị hỏng, bị vỡ</td></tr><tr><td>again</td><td>/əˈɡen/</td><td>lại, một lần nữa</td></tr><tr><td>figure</td><td>/ˈfɪɡjər/</td><td>con số, số liệu</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 7,
@@ -303,7 +303,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>I'm being transferred to headquarters.</p>\n\n<p>(A) It's located in New York</p><p>.</p><p>(B) How come?</p><p>.</p><p>(C) Yes, it will be transported by plane.</p>",
-      "explanationHtml": "<p>Tôi sẽ được điều chuyển về trụ sở chính.<br />\n(A) Nó nằm ở New York.</p><p>(B) Sao vậy?</p><p>(C) Vâng, nó sẽ được vận chuyển bằng máy bay.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Tôi sẽ được điều chuyển về trụ sở chính.</p><p><strong>A.</strong> Nó nằm ở New York.</p><p><strong>B.</strong> Sao vậy?</p><p><strong>C.</strong> Vâng, nó sẽ được vận chuyển bằng máy bay.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>transfer</td><td>/trænsˈfɜːr/</td><td>chuyển khoản, điều chuyển</td></tr><tr><td>headquarters</td><td>/ˈhedkwɔːrtərz/</td><td>trụ sở chính</td></tr><tr><td>headquarter</td><td>/ˈhedkwɔːrtər/</td><td>trụ sở chính</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 8,
@@ -340,7 +340,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>How can I book a tennis court?</p>\n\n<p>(A) He's a good player.</p>\n\n<p>(B) In the library.</p>\n\n<p>(C) You can do so online.</p>",
-      "explanationHtml": "<p><p>Làm sao tôi có thể đặt sân tennis?<br />\n(A) Anh ấy chơi giỏi.</p><p>(B) Ở thư viện.</p><p>(C) Bạn có thể đặt trực tuyến.</p>\n</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Làm sao tôi có thể đặt sân tennis?</p><p><strong>A.</strong> Anh ấy chơi giỏi.</p><p><strong>B.</strong> Ở thư viện.</p><p><strong>C.</strong> Bạn có thể đặt trực tuyến.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>online</td><td>/ˌɒnˈlaɪn/</td><td>trực tuyến</td></tr><tr><td>player</td><td>/ˈpleɪər/</td><td>thiết bị phát (nhạc, video) hoặc người chơi</td></tr><tr><td>library</td><td>/ˈlaɪbreri/</td><td>thư viện</td></tr><tr><td>book</td><td>/bʊk/</td><td>cuốn sách</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi How (Như thế nào / Bằng cách nào) — tìm phương thức, phương tiện hoặc nhận xét đánh giá</p></div>",
       "questions": [
         {
           "num": 9,
@@ -377,7 +377,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Be sure to keep your receipt.</p>\n\n<p>(A) Sure, I'll keep it a secret</p><p>.</p><p>(B) I received it yesterday</p><p>.</p><p>(C) No problem. I can do that.</p>",
-      "explanationHtml": "<p>Hãy chắc chắn giữ lại hóa đơn của bạn.<br />\n(A) Chắc rồi, tôi sẽ giữ nó bí mật.</p><p>(B) Tôi đã nhận nó hôm qua.</p><p>(C) Không vấn đề gì. Tôi có thể làm điều đó.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Hãy chắc chắn giữ lại hóa đơn của bạn.</p><p><strong>A.</strong> Chắc rồi, tôi sẽ giữ nó bí mật.</p><p><strong>B.</strong> Tôi đã nhận nó hôm qua.</p><p><strong>C.</strong> Không vấn đề gì. Tôi có thể làm điều đó.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>receipt</td><td>/rɪˈsiːt/</td><td>biên lai, hóa đơn</td></tr><tr><td>problem</td><td>/ˈprɒbləm/</td><td>vấn đề, sự cố</td></tr><tr><td>receive</td><td>/rɪˈsiːv/</td><td>nhận được</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 10,
@@ -414,7 +414,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Which position are you applying for?</p>\n\n<p>(A) Here's the application form</p><p>.</p><p>(B) I haven't decided yet</p><p>.</p><p>(C) It's in the right position.</p>",
-      "explanationHtml": "<p>Bạn đang ứng tuyển vào vị trí nào?<br />\n(A) Đây là mẫu đơn đăng ký.</p><p>(B) Tôi vẫn chưa quyết định.</p><p>(C) Nó đang ở vị trí đúng.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Bạn đang ứng tuyển vào vị trí nào?</p><p><strong>A.</strong> Đây là mẫu đơn đăng ký.</p><p><strong>B.</strong> Tôi vẫn chưa quyết định.</p><p><strong>C.</strong> Nó đang ở vị trí đúng.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>position</td><td>/pəˈzɪʃn/</td><td>vị trí (công việc)</td></tr><tr><td>apply</td><td>/əˈplaɪ/</td><td>nộp đơn, ứng tuyển</td></tr><tr><td>decide</td><td>/dɪˈsaɪd/</td><td>quyết định</td></tr><tr><td>application</td><td>/ˌæplɪˈkeɪʃn/</td><td>đơn đăng ký, hồ sơ xin việc</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi What / Which — nghe kỹ danh từ đi kèm từ để hỏi để xác định chính xác thông tin cần tìm</p></div>",
       "questions": [
         {
           "num": 11,
@@ -451,7 +451,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>I thought you worked at J&amp;D Investment.</p>\n\n<p>(A) I'm afraid it's out of stock.</p>\n\n<p>(B) Yes, but I recently started my own business.</p>\n\n<p>(C) In the property market.</p>",
-      "explanationHtml": "<p>Tôi cứ nghĩ bạn làm ở J&amp;D Investment.<br />\n(A) Tôi e rằng nó đã hết hàng.</p><p>(B) Đúng, nhưng gần đây tôi đã bắt đầu kinh doanh riêng.</p><p>(C) Trong thị trường bất động sản.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Tôi cứ nghĩ bạn làm ở J&amp;D Investment.</p><p><strong>A.</strong> Tôi e rằng nó đã hết hàng.</p><p><strong>B.</strong> Đúng, nhưng gần đây tôi đã bắt đầu kinh doanh riêng.</p><p><strong>C.</strong> Trong thị trường bất động sản.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>recently</td><td>/ˈriːsntli/</td><td>gần đây</td></tr><tr><td>stock</td><td>/stɑːk/</td><td>chất hàng lên kệ</td></tr><tr><td>property</td><td>/ˈprɑːpərti/</td><td>bất động sản, tài sản</td></tr><tr><td>market</td><td>/ˈmɑːrkɪt/</td><td>khu chợ</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 12,
@@ -488,7 +488,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Aren't you in charge of this construction project?</p>\n\n<p>(A) It sounds good.</p>\n\n<p>(B) I used to be.</p>\n\n<p>(C) It takes approximately 3 hours to recharge.</p>",
-      "explanationHtml": "<p><p>Bạn không phải là người phụ trách dự án xây dựng này sao?<br />\n(A) Nghe có vẻ tốt.</p><p>(B) Trước đây tôi từng phụ trách.</p><p>(C) Mất khoảng 3 giờ để sạc đầy.</p>\n</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Bạn không phải là người phụ trách dự án xây dựng này sao?</p><p><strong>A.</strong> Nghe có vẻ tốt.</p><p><strong>B.</strong> Trước đây tôi từng phụ trách.</p><p><strong>C.</strong> Mất khoảng 3 giờ để sạc đầy.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>charge</td><td>/tʃɑːrdʒ/</td><td>tính phí; khoản phí</td></tr><tr><td>construction</td><td>/kənˈstrʌkʃn/</td><td>công trường, xây dựng</td></tr><tr><td>project</td><td>/ˈprɒdʒ.ekt/</td><td>dự án, đề án</td></tr><tr><td>sound</td><td>/saʊnd/</td><td>nghe có vẻ, có vẻ như</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi phủ định (Negative Question) — trả lời theo sự thật thực tế (thường kèm giải thích trực tiếp)</p></div>",
       "questions": [
         {
           "num": 13,
@@ -525,7 +525,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>I think we should buy a new copier</p>\n\n<p>(A) I'd like a decaf coffee.</p>\n\n<p>(B) I knew it was his fault.</p>\n\n<p>(C) I thought you could repair the old one.</p>",
-      "explanationHtml": "<p>Tôi nghĩ chúng ta nên mua một máy photocopy mới.<br />\n(A) Tôi muốn một cốc cà phê decaf.</p><p>(B) Tôi biết đó là lỗi của anh ấy.</p><p>(C) Tôi tưởng bạn có thể sửa máy cũ.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Tôi nghĩ chúng ta nên mua một máy photocopy mới.</p><p><strong>A.</strong> Tôi muốn một cốc cà phê decaf.</p><p><strong>B.</strong> Tôi biết đó là lỗi của anh ấy.</p><p><strong>C.</strong> Tôi tưởng bạn có thể sửa máy cũ.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>copier</td><td>/ˈkɑːpiər/</td><td>máy photocopy</td></tr><tr><td>repair</td><td>/rɪˈper/</td><td>sửa chữa</td></tr><tr><td>coffee</td><td>/ˈkɔːfi/</td><td>cà phê</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu trần thuật (Statement) — tìm câu phản hồi tự nhiên (gợi ý, đồng tình, hỏi lại hoặc giải thích tiếp ý)</p></div>",
       "questions": [
         {
           "num": 14,
@@ -562,7 +562,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>Would you like me to send you a copy of the contract or should I keep it?</p>\n\n<p>(A) I'd like to keep it.</p>\n\n<p>(B) It expires on April 10.</p>\n\n<p>(C) Actually, I sent it to him last night.</p>",
-      "explanationHtml": "<p><p>Bạn có muốn tôi gửi cho bạn một bản hợp đồng hay tôi nên giữ lại?<br />\n(A) Tôi muốn giữ lại.</p><p>(B) Nó hết hạn vào ngày 10 tháng 4.</p><p>(C) Thực ra, tôi đã gửi cho anh ấy tối qua.</p>\n</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>Câu hỏi:</strong> Bạn có muốn tôi gửi cho bạn một bản hợp đồng hay tôi nên giữ lại?</p><p><strong>A.</strong> Tôi muốn giữ lại.</p><p><strong>B.</strong> Nó hết hạn vào ngày 10 tháng 4.</p><p><strong>C.</strong> Thực ra, tôi đã gửi cho anh ấy tối qua.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>copy</td><td>/ˈkɑːpi/</td><td>bản sao, bản photocopy</td></tr><tr><td>contract</td><td>/ˈkɑːntrækt/</td><td>hợp đồng</td></tr><tr><td>expire</td><td>/ɪkˈspaɪər/</td><td>hết hạn</td></tr><tr><td>last</td><td>/lɑːst/</td><td>lần cuối cùng, gần đây nhất</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Dạng Câu Hỏi &amp; Cấu Trúc</h4><p><strong>Dạng bài:</strong> Câu hỏi lựa chọn (A or B) — không trả lời Yes/No; chọn 1 trong 2 phương án hoặc nêu phương án khác</p></div>",
       "questions": [
         {
           "num": 15,
@@ -599,7 +599,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>W: George, I'm planning to go to the ballpark with Sean this Sunday. The New York Tigers are playing the Boston Eagles. Would you care to join us?</p>\n\n<p>M: I'd love to, but I need to go to the airport to pick up some clients from Japan.</p>\n\n<p>W: Oh, really? ls there anyone who can cover for you in your department? We have one free ticket and I'd really Iike you to come with us.</p>\n\n<p>M: It sounds tempting. I'd better cal Jason in Personnel and ask if he is available on Sunday.</p>",
-      "explanationHtml": "<div><b>Phụ nữ:</b> George, tôi đang dự định đi đến sân bóng với Sean vào Chủ nhật này. Đội New York Tigers sẽ đấu với đội Boston Eagles. Bạn có muốn đi cùng chúng tôi không?</div><div><b>Nam:</b> Tôi rất muốn đi, nhưng tôi cần phải ra sân bay để đón một số khách hàng từ Nhật Bản.</div><div><b>Phụ nữ:</b> Thật vậy sao? Có ai trong bộ phận của bạn có thể thay bạn không? Chúng tôi còn một vé miễn phí và tôi thực sự muốn bạn đi cùng.</div><div><b>Nam:</b> Nghe hấp dẫn đấy. Tốt hơn tôi nên gọi cho Jason ở phòng Nhân sự và hỏi xem anh ấy có rảnh vào Chủ nhật không.</div>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><div><b>Phụ nữ:</b> George, tôi đang dự định đi đến sân bóng với Sean vào Chủ nhật này. Đội New York Tigers sẽ đấu với đội Boston Eagles. Bạn có muốn đi cùng chúng tôi không?</div><div><b>Nam:</b> Tôi rất muốn đi, nhưng tôi cần phải ra sân bay để đón một số khách hàng từ Nhật Bản.</div><div><b>Phụ nữ:</b> Thật vậy sao? Có ai trong bộ phận của bạn có thể thay bạn không? Chúng tôi còn một vé miễn phí và tôi thực sự muốn bạn đi cùng.</div><div><b>Nam:</b> Nghe hấp dẫn đấy. Tốt hơn tôi nên gọi cho Jason ở phòng Nhân sự và hỏi xem anh ấy có rảnh vào Chủ nhật không.</div></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>plan</td><td>/plæn/</td><td>kế hoạch</td></tr><tr><td>play</td><td>/pleɪ/</td><td>chơi (nhạc cụ, thể thao)</td></tr><tr><td>join</td><td>/dʒɔɪn/</td><td>tham gia, đi cùng</td></tr><tr><td>airport</td><td>/ˈerpɔːrt/</td><td>sân bay</td></tr><tr><td>pick</td><td>/pɪk/</td><td>chọn, lựa chọn</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 16,
@@ -623,7 +623,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Người phụ nữ nói, <em>\"George, I'm planning to go to the ballpark with Sean this Sunday.\"</em> A <em>\"ballpark\"</em> đề cập đến sân vận động nên cô ấy sẽ đến sân vận động chứ không phải đến Nhật Bản, sân bay hay sở thú.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ nói, \"George, I'm planning to go to the ballpark with Sean this Sunday.\" A \"ballpark\" đề cập đến sân vận động nên cô ấy sẽ đến sân vận động chứ không phải đến Nhật Bản, sân bay hay sở thú.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -653,7 +653,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người phụ nữ hỏi, <em>\"Is there anyone who can cover for you in your department?\"</em> Đây là hỏi xem liệu ai đó có thể đảm nhận nhiệm vụ của người đàn ông để anh ta có thể tham gia cùng họ hay không.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ hỏi, \"Is there anyone who can cover for you in your department?\" Đây là hỏi xem liệu ai đó có thể đảm nhận nhiệm vụ của người đàn ông để anh ta có thể tham gia cùng họ hay không.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -683,7 +683,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người đàn ông nói, <em>\"I'd better call Jason in Personnel and ask if he is available on Sunday.\"</em> Điều này có nghĩa là anh ta sẽ liên hệ với Jason để kiểm tra xem Jason có thể che chở cho anh ta hay không.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"I'd better call Jason in Personnel and ask if he is available on Sunday.\" Điều này có nghĩa là anh ta sẽ liên hệ với Jason để kiểm tra xem Jason có thể che chở cho anh ta hay không.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -700,7 +700,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">M: Pardon me. When is the next train to Toronto? I'm scheduled to attend an important luncheon at 1 pm and I want to be there on time.</p>\n\n<p style=\"text-align: justify\">W: The next one is supposed to leave in 10 minutes, at 10:30 am. That's the express train and it takes less than 2 hours to get there. I'm sure you will arrive no later than 12:30 pm.</p>\n\n<p style=\"text-align: justify\">M: That's great. But isn't it a lot more expensive than the regular train?</p>\n\n<p style=\"text-align: justify\">W: Not much. It's just $60 each way, so there's a $6 difference. However, the price is going up by 20% as of next week, which is the start of the peak summer season.</p>",
-      "explanationHtml": "<p><b>Nam:</b> Xin lỗi, cho tôi hỏi chuyến tàu tiếp theo đi Toronto là khi nào? Tôi có lịch tham dự một bữa trưa quan trọng lúc 1 giờ chiều và muốn đến đúng giờ.</p><p><b>Nữ:</b> Chuyến tiếp theo sẽ khởi hành trong 10 phút nữa, vào lúc 10:30 sáng. Đó là tàu tốc hành và mất chưa đến 2 tiếng để đến nơi. Tôi chắc chắn anh sẽ đến không muộn hơn 12:30 trưa.</p><p><b>Nam:</b> Tuyệt quá. Nhưng tàu tốc hành có phải đắt hơn nhiều so với tàu thường không?</p><p><b>Nữ:</b> Không nhiều đâu. Giá chỉ 60 đô mỗi lượt, chênh lệch 6 đô so với tàu thường. Tuy nhiên, giá sẽ tăng 20% kể từ tuần sau, khi bắt đầu mùa cao điểm hè.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><p><b>Nam:</b> Xin lỗi, cho tôi hỏi chuyến tàu tiếp theo đi Toronto là khi nào? Tôi có lịch tham dự một bữa trưa quan trọng lúc 1 giờ chiều và muốn đến đúng giờ.</p><p><b>Nữ:</b> Chuyến tiếp theo sẽ khởi hành trong 10 phút nữa, vào lúc 10:30 sáng. Đó là tàu tốc hành và mất chưa đến 2 tiếng để đến nơi. Tôi chắc chắn anh sẽ đến không muộn hơn 12:30 trưa.</p><p><b>Nam:</b> Tuyệt quá. Nhưng tàu tốc hành có phải đắt hơn nhiều so với tàu thường không?</p><p><b>Nữ:</b> Không nhiều đâu. Giá chỉ 60 đô mỗi lượt, chênh lệch 6 đô so với tàu thường. Tuy nhiên, giá sẽ tăng 20% kể từ tuần sau, khi bắt đầu mùa cao điểm hè.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>train</td><td>/treɪn/</td><td>tàu hỏa</td></tr><tr><td>scheduled</td><td>/ˈʃedʒuːld/</td><td>được lên lịch, được sắp xếp</td></tr><tr><td>attend</td><td>/əˈtend/</td><td>tham dự</td></tr><tr><td>leave</td><td>/liːv/</td><td>rời đi, ra về</td></tr><tr><td>minutes</td><td>/ˈmɪnɪts/</td><td>biên bản cuộc họp</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 19,
@@ -724,7 +724,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người đàn ông nói, <em>\"I'm scheduled to attend an important luncheon at 1 pm and I want to be there on time.\"</em> Điều này cho thấy anh ta lo lắng về việc bị trễ cuộc hẹn chứ không phải về chỗ ngồi, giá vé hay việc đặt chỗ.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"I'm scheduled to attend an important luncheon at 1 pm and I want to be there on time.\" Điều này cho thấy anh ta lo lắng về việc bị trễ cuộc hẹn chứ không phải về chỗ ngồi, giá vé hay việc đặt chỗ.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -754,7 +754,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người phụ nữ nói, <em>\"The next one is supposed to leave in 10 minutes, at 10:30 am.\"</em> Cái này ghi rõ thời gian khởi hành của chuyến tàu tiếp theo.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ nói, \"The next one is supposed to leave in 10 minutes, at 10:30 am.\" Cái này ghi rõ thời gian khởi hành của chuyến tàu tiếp theo.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -784,7 +784,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Người phụ nữ đề cập, <em>\"However, the price is going up by 20% as of next week, which is the start of the peak summer season.\"</em> Điều này cho thấy giá vé sẽ tăng vào tuần tới, không phải mùa cao điểm kết thúc, bữa trưa hay không có tàu.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ đề cập, \"However, the price is going up by 20% as of next week, which is the start of the peak summer season.\" Điều này cho thấy giá vé sẽ tăng vào tuần tới, không phải mùa cao điểm kết thúc, bữa trưa hay không có tàu.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -801,7 +801,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">M: Hello, This is Carl Freeman from Blockbuster Cable. I'm at your house to install the TV cable but nobody seems to be here.</p>\n\n<p style=\"text-align: justify\">W: Oh, dear! Weren't you supposed to install our cable tomorrow afternoon? Actually, I'm out of town on business and l won't be back home until late this evening.</p>\n\n<p style=\"text-align: justify\">M: Really? Our receptionist may have confused the dates, Let me call her and see what happened. By the way, I think I can stop by your house tomorrow morning once again. Is that all rịght with you?</p>\n\n<p style=\"text-align: justify\">W: Okay, I think I'll be available then. I'm taking the day off tomorrow.</p>",
-      "explanationHtml": "<div style=\"text-align: justify\">\n<p><strong>M:</strong> Chào chị, tôi là Carl Freeman từ Blockbuster Cable. Tôi đến nhà chị để lắp cáp TV nhưng dường như không có ai ở đây.</p>\n\n<p><strong>W:</strong> Ôi trời! Chẳng phải anh dự định lắp cáp cho chúng tôi vào chiều mai sao? Thực ra, tôi đang đi công tác và sẽ không về nhà cho đến tối muộn.</p>\n\n<p><strong>M:</strong> Thật sao? Có thể lễ tân của chúng tôi đã nhầm ngày. Để tôi gọi cho cô ấy xem chuyện gì đã xảy ra. Nhân tiện, tôi nghĩ tôi có thể ghé lại nhà chị vào sáng mai. Chị thấy vậy có ổn không?</p>\n\n<p><strong>W:</strong> Được, tôi nghĩ lúc đó tôi sẽ có mặt. Tôi sẽ nghỉ cả ngày mai.</p>\n</div>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><div style=\"text-align: justify\">\n<p><strong>M:</strong> Chào chị, tôi là Carl Freeman từ Blockbuster Cable. Tôi đến nhà chị để lắp cáp TV nhưng dường như không có ai ở đây.</p>\n\n<p><strong>W:</strong> Ôi trời! Chẳng phải anh dự định lắp cáp cho chúng tôi vào chiều mai sao? Thực ra, tôi đang đi công tác và sẽ không về nhà cho đến tối muộn.</p>\n\n<p><strong>M:</strong> Thật sao? Có thể lễ tân của chúng tôi đã nhầm ngày. Để tôi gọi cho cô ấy xem chuyện gì đã xảy ra. Nhân tiện, tôi nghĩ tôi có thể ghé lại nhà chị vào sáng mai. Chị thấyó ổn không?</p>\n\n<p><strong>W:</strong> Được, tôi nghĩ lúc đó tôi sẽ có mặt. Tôi sẽ nghỉ cả ngày mai.</p>\n</div></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>cable</td><td>/ˈkeɪbl/</td><td>dây cáp</td></tr><tr><td>install</td><td>/ɪnˈstɔːl/</td><td>lắp đặt, cài đặt</td></tr><tr><td>nobody</td><td>/ˈnəʊbədi/</td><td>không một ai, không người nào</td></tr><tr><td>business</td><td>/ˈbɪz.nɪs/</td><td>công việc kinh doanh, doanh nghiệp</td></tr><tr><td>until</td><td>/ənˈtɪl/</td><td>cho đến khi (prep)</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 22,
@@ -825,7 +825,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người đàn ông nói, <em>\"I'm at your house to install the TV cable but nobody seems to be here.\"</em> Điều này cho thấy rõ ràng rằng anh ta đến để lắp đặt (thiết lập) cáp chứ không phải để thảo luận công việc, lên lịch lại hoặc báo cáo sự cố.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"I'm at your house to install the TV cable but nobody seems to be here.\" Điều này cho thấy rõ ràng rằng anh ta đến để lắp đặt (thiết lập) cáp chứ không phải để thảo luận công việc, lên lịch lại hoặc báo cáo sự cố.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -855,7 +855,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Người phụ nữ nói, <em>\"I'm out of town on business and I won't be back home until late this evening.\"</em> <em>“This evening”</em> có nghĩa là tối nay, nên câu trả lời đúng là tối nay.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ nói, \"I'm out of town on business and I won't be back home until late this evening.\" “This evening” có nghĩa là tối nay, nên câu trả lời đúng là tối nay.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -885,7 +885,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người đàn ông nói, <em>\"Let me call her and see what happened.\"</em> Điều này cho thấy hành động ngay lập tức của anh ta là thực hiện cuộc gọi. Mặc dù anh ấy cũng đề cập rằng <em>\"I think I can stop by your house tomorrow morning once again,\"</em> là một kế hoạch trong tương lai, trong khi câu hỏi tập trung vào những gì anh ấy nói rằng anh ấy sẽ làm ngay lập tức.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"Let me call her and see what happened.\" Điều này cho thấy hành động ngay lập tức của anh ta là thực hiện cuộc gọi. Mặc dù anh ấy cũng đề cập rằng \"I think I can stop by your house tomorrow morning once again,\" là một kế hoạch trong tương lai, trong khi câu hỏi tập trung vào những gì anh ấy nói rằng anh ấy sẽ làm ngay lập tức.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -902,7 +902,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">W: Hi, I'm here to pick up running shoes for myself. I'm planning to start to work out next Monday. I need something light and. comfortable.</p>\n\n<p style=\"text-align: justify\">M: Okay. How about the Zeus 300s over here? Zeus is a popular shoe brand. This model is brand new and popular with young women. Why don't you try them on?</p>\n\n<p style=\"text-align: justify\">W: They look great to me but I don't like these colors. Do they come in other colors?</p>\n\n<p style=\"text-align: justify\">M: Yes, but these are the only ones we have in stock rịght now. lf you don't mind waiting for a couple of days, we'd be delighted to place a special order for you. Let me give you our catalogue for your reference.</p>",
-      "explanationHtml": "<div style=\"text-align: justify\">\n<p><strong>W:</strong> Chào, tôi đến để mua giày chạy cho bản thân. Tôi dự định bắt đầu tập thể dục vào thứ Hai tới. Tôi cần một đôi giày nhẹ và thoải mái.</p>\n\n<p><strong>M:</strong> Được rồi. Còn đôi Zeus 300s ở đây thì sao? Zeus là một thương hiệu giày rất nổi tiếng. Mẫu này hoàn toàn mới và được các bạn trẻ nữ ưa chuộng. Sao chị không thử xem?</p>\n\n<p><strong>W:</strong> Chúng trông rất đẹp nhưng tôi không thích những màu này. Có loại nào màu khác không?</p>\n\n<p><strong>M:</strong> Có, nhưng hiện tại chúng tôi chỉ còn những đôi này trong kho thôi. Nếu chị không ngại đợi vài ngày, chúng tôi sẽ rất vui được đặt hàng đặc biệt cho chị. Để tôi đưa cho chị cuốn catalog của chúng tôi để tham khảo.</p>\n</div>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><div style=\"text-align: justify\">\n<p><strong>W:</strong> Chào, tôi đến để mua giày chạy cho bản thân. Tôi dự định bắt đầu tập thể dục vào thứ Hai tới. Tôi cần một đôi giày nhẹ và thoải mái.</p>\n\n<p><strong>M:</strong> Được rồi. Còn đôi Zeus 300s ở đây thì sao? Zeus là một thương hiệu giày rất nổi tiếng. Mẫu này hoàn toàn mới và được các bạn trẻ nữ ưa chuộng. Sao chị không thử xem?</p>\n\n<p><strong>W:</strong> Chúng trông rất đẹp nhưng tôi không thích những màu này. Có loại nào màu khác không?</p>\n\n<p><strong>M:</strong> Có, nhưng hiện tại chúng tôi chỉ còn những đôi này trong kho thôi. Nếu chị không ngại đợi vài ngày, chúng tôi sẽ rất vui được đặt hàng đặc biệt cho chị. Để tôi đưa cho chị cuốn catalog của chúng tôi để tham khảo.</p>\n</div></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>pick</td><td>/pɪk/</td><td>chọn, lựa chọn</td></tr><tr><td>run</td><td>/rʌn/</td><td>chạy bộ</td></tr><tr><td>shoe</td><td>/ʃuː/</td><td>chiếc giày</td></tr><tr><td>plan</td><td>/plæn/</td><td>kế hoạch</td></tr><tr><td>comfortable</td><td>/ˈkʌmftəbl/</td><td>thoải mái, dễ chịu (tính từ)</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 25,
@@ -926,7 +926,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Cuộc trò chuyện xoay quanh việc mua giày chạy bộ. Người đàn ông gợi ý, <em>\"How about the Zeus 300s over here?\"</em> và cũng nói, <em>\"Zeus is a popular shoe brand.\"</em> Điều này cho thấy cửa hàng bán giày (giày dép) chứ không phải phụ kiện, quần áo hay thuốc.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Cuộc trò chuyện xoay quanh việc mua giày chạy bộ. Người đàn ông gợi ý, \"How about the Zeus 300s over here?\" và cũng nói, \"Zeus is a popular shoe brand.\" Điều này cho thấy cửa hàng bán giày (giày dép) chứ không phải phụ kiện, quần áo hay thuốc.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -956,7 +956,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người phụ nữ hỏi, <em>\"Do they come in other colors?\"</em> Điều này cho thấy rõ ràng cô ấy đang hỏi về các lựa chọn màu sắc khác nhau, không phải giá cả, ưu đãi hay thời gian vận chuyển.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ hỏi, \"Do they come in other colors?\" Điều này cho thấy rõ ràng cô ấy đang hỏi về các lựa chọn màu sắc khác nhau, không phải giá cả, ưu đãi hay thời gian vận chuyển.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -986,7 +986,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người đàn ông nói, <em>\"This model is brand new and popular with young women.\"</em> Điều này trực tiếp chỉ ra rằng Zeus 300s là một sản phẩm mới, không nhất thiết phải có giá cả phải chăng, dành cho các vận động viên chuyên nghiệp hoặc chỉ giới hạn ở một màu.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"This model is brand new and popular with young women.\" Điều này trực tiếp chỉ ra rằng Zeus 300s là một sản phẩm mới, không nhất thiết phải có giá cả phải chăng, dành cho các vận động viên chuyên nghiệp hoặc chỉ giới hạn ở một màu.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1003,7 +1003,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">M: I'm sorry I didn't make it to the meeting today, Ms. Wallace. My wife complained of a stomachache and I had to take her to the hospital this morning. That made me 30 minutes late.</p>\n\n<p style=\"text-align: justify\">W: That's okay, Tony. But we need to discuss next year's budget before I go to Paris to attend a convention on Wednesday. Are you free this afternoon?</p>\n\n<p style=\"text-align: justify\">M: I'm afraid that I have to leave work early to check on my wife. But I can meet you for lunch if you're available.</p>\n\n<p style=\"text-align: justify\">W: That's great. How about we talk about it over lunch? lf you want, I can go ahead and make a lunch reservation.</p>",
-      "explanationHtml": "<p><b>Nam:</b> Tôi xin lỗi vì đã không tham dự được cuộc họp hôm nay, cô Wallace. Vợ tôi bị đau bụng nên tôi phải đưa cô ấy đến bệnh viện vào sáng nay. Vì vậy tôi đã đến muộn 30 phút.</p><p><b>Nữ:</b> Không sao đâu, Tony. Nhưng chúng ta cần thảo luận về ngân sách cho năm sau trước khi tôi đi Paris dự hội nghị vào thứ Tư. Chiều nay anh có rảnh không?</p><p><b>Nam:</b> Tôi e là tôi phải về sớm để chăm sóc vợ. Nhưng tôi có thể gặp cô vào giờ ăn trưa nếu cô rảnh.</p><p><b>Nữ:</b> Tuyệt vời. Vậy chúng ta bàn về việc này trong bữa trưa nhé? Nếu anh muốn, tôi có thể đặt bàn trước.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><p><b>Nam:</b> Tôi xin lỗi vì đã không tham dự được cuộc họp hôm nay, cô Wallace. Vợ tôi bị đau bụng nên tôi phải đưa cô ấy đến bệnh viện vào sáng nay. Vì vậy tôi đã đến muộn 30 phút.</p><p><b>Nữ:</b> Không sao đâu, Tony. Nhưng chúng ta cần thảo luận về ngân sách cho năm sau trước khi tôi đi Paris dự hội nghị vào thứ Tư. Chiều nay anh có rảnh không?</p><p><b>Nam:</b> Tôi e là tôi phải về sớm để chăm sóc vợ. Nhưng tôi có thể gặp cô vào giờ ăn trưa nếu cô rảnh.</p><p><b>Nữ:</b> Tuyệt vời.húng ta bàn về việc này trong bữa trưa nhé? Nếu anh muốn, tôi có thể đặt bàn trước.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>hospital</td><td>/ˈhɑːspɪtl/</td><td>bệnh viện</td></tr><tr><td>minutes</td><td>/ˈmɪnɪts/</td><td>biên bản cuộc họp</td></tr><tr><td>late</td><td>/leɪt/</td><td>muộn, về cuối (một khoảng thời gian)</td></tr><tr><td>discuss</td><td>/dɪˈskʌs/</td><td>thảo luận</td></tr><tr><td>budget</td><td>/ˈbʌdʒɪt/</td><td>ngân sách</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 28,
@@ -1027,7 +1027,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Người đàn ông nói, <em>\"My wife complained of a stomachache and I had to take her to the hospital this morning.\"</em> Điều này cho thấy anh ta đến muộn vì trường hợp khẩn cấp liên quan đến gia đình, không phải do giao thông, vấn đề máy móc hay thời tiết.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"My wife complained of a stomachache and I had to take her to the hospital this morning.\" Điều này cho thấy anh ta đến muộn vì trường hợp khẩn cấp liên quan đến gia đình, không phải do giao thông, vấn đề máy móc hay thời tiết.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -1057,7 +1057,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người phụ nữ cho biết, <em>\"I go to Paris to attend a convention on Wednesday.\"</em> Tham dự một hội nghị có nghĩa là cô ấy sẽ tham gia một sự kiện, không phải đến bệnh viện, nghỉ làm sớm hay thảo luận về ngân sách ngày hôm đó.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ cho biết, \"I go to Paris to attend a convention on Wednesday.\" Tham dự một hội nghị có nghĩa là cô ấy sẽ tham gia một sự kiện, không phải đến bệnh viện, nghỉ làm sớm hay thảo luận về ngân sách ngày hôm đó.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -1087,7 +1087,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người phụ nữ nói, <em>\"I can go ahead and make a lunch reservation.\"</em> Điều này ngụ ý rằng cô ấy sẽ gọi cho một nhà hàng để đặt bàn.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ nói, \"I can go ahead and make a lunch reservation.\" Điều này ngụ ý rằng cô ấy sẽ gọi cho một nhà hàng để đặt bàn.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -1104,7 +1104,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p>W1: Jenny. New employees are scheduled to visit here to attend the orientation at 11 am, but I forgot to buy snacks and drinks for them.</p>\n\n<p>W2: Don't worry, Brenda. I can swing by the convenience store on the way to the bank across the street. By the way, how many people are you expecting?</p>\n\n<p>W1: Thanks. That'll be a big help for us. Originally, 12 people were supposed to be here today, but Peter Jackson sprained his ankle and he won't be able to make it.</p>\n\n<p>W2: Okay. I'll take off now and it won't take too long. I'll be back no later than 10 am.</p>",
-      "explanationHtml": "<div><p><strong>W1:</strong> Jenny ơi, các nhân viên mới sẽ đến đây để tham dự buổi định hướng lúc 11 giờ sáng, nhưng mình quên mua đồ ăn nhẹ và nước uống cho họ rồi.</p><p><strong>W2:</strong> Đừng lo, Brenda. Mình có thể ghé qua cửa hàng tiện lợi trên đường đi ra ngân hàng đối diện. Nhân tiện, bạn dự kiến có bao nhiêu người vậy?</p><p><strong>W1:</strong> Cảm ơn nhé. Bạn giúp vậy là quý lắm. Ban đầu dự kiến có 12 người hôm nay, nhưng Peter Jackson bị bong gân mắt cá chân nên anh ấy không đến được.</p><p><strong>W2:</strong> Ừ, mình sẽ đi ngay bây giờ và sẽ không mất nhiều thời gian đâu. Mình sẽ quay lại muộn nhất là 10 giờ sáng.</p></div>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><div><p><strong>W1:</strong> Jenny ơi, các nhân viên mới sẽ đến đây để tham dự buổi định hướng lúc 11 giờ sáng, nhưng mình quên mua đồ ăn nhẹ và nước uống cho họ rồi.</p><p><strong>W2:</strong> Đừng lo, Brenda. Mình có thể ghé qua cửa hàng tiện lợi trên đường đi ra ngân hàng đối diện. Nhân tiện, bạn dự kiến có bao nhiêu người vậy?</p><p><strong>W1:</strong> Cảm ơn nhé. Bạn giúp vậy là quý lắm. Ban đầu dự kiến có 12 người hôm nay, nhưng Peter Jackson bị bong gân mắt cá chânnh ấy không đến được.</p><p><strong>W2:</strong> Ừ, mình sẽ đi ngay bây giờ và sẽ không mất nhiều thời gian đâu. Mình sẽ quay lại muộn nhất là 10 giờ sáng.</p></div></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên</td></tr><tr><td>scheduled</td><td>/ˈʃedʒuːld/</td><td>được lên lịch, được sắp xếp</td></tr><tr><td>visit</td><td>/ˈvɪzɪt/</td><td>chuyến viếng thăm, ghé chơi; viếng thăm</td></tr><tr><td>attend</td><td>/əˈtend/</td><td>tham dự</td></tr><tr><td>orientation</td><td>/ˌɔːriənˈteɪʃn/</td><td>buổi định hướng, hướng dẫn nhân viên mới</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 31,
@@ -1128,7 +1128,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Các diễn giả đề cập đến <em>\"New employees are scheduled to visit here to attend the orientation\"</em> và thảo luận về việc chuẩn bị như đồ ăn nhẹ và đồ uống. Điều này gợi ý bối cảnh nơi làm việc, vì vậy cuộc trò chuyện rất có thể diễn ra trong văn phòng chứ không phải ở cửa hàng, trên đường phố hoặc tại ngân hàng.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Các diễn giả đề cập đến \"New employees are scheduled to visit here to attend the orientation\" và thảo luận về việc chuẩn bị như đồ ăn nhẹ và đồ uống. Điều này gợi ý bối cảnh nơi làm việc, vì vậy cuộc trò chuyện rất có thể diễn ra trong văn phòng chứ không phải ở cửa hàng, trên đường phố hoặc tại ngân hàng.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1158,7 +1158,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Jenny nói, <em>\"I can swing by the convenience store on the way to the bank across the street.\"</em> Điều này cho thấy cô ấy đang đề nghị mua đồ ăn nhẹ và đồ uống (đồ uống giải khát) cho nhân viên mới.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Jenny nói, \"I can swing by the convenience store on the way to the bank across the street.\" Điều này cho thấy cô ấy đang đề nghị mua đồ ăn nhẹ và đồ uống (đồ uống giải khát) cho nhân viên mới.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -1188,7 +1188,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Brenda nói, <em>\"Originally, 12 people were supposed to be here today, but Peter Jackson... won't be able to make it.\"</em> Vậy, 12 − 1 = 11 người sẽ tham dự.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Brenda nói, \"Originally, 12 people were supposed to be here today, but Peter Jackson... won't be able to make it.\" Vậy, 12 − 1 = 11 người sẽ tham dự.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -1205,7 +1205,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">W: Hello, this is Katherine Moore from Pacific Trade. I'm calling to change the shipping address for the order I made last Monday. We moved to 340 Sunset Road and I want our order to be sent to the new location.</p>\n\n<p style=\"text-align: justify\">M: Okay, Ms. Moore. Let me check your order on the computer. It says here you ordered 20 boxes of Cannon copy paper, right?</p>\n\n<p style=\"text-align: justify\">W: Yes, but l also ordered 10 staplers and 30 markers. I told you that we needed them by this Friday at the latest.</p>\n\n<p style=\"text-align: justify\">M: Your order is all set. I'll get my assistant to call our shipping department and change the shipping address. I'm sure that all the supplies will arrive there within two days.</p>",
-      "explanationHtml": "<p><strong>W:</strong> Xin chào, tôi là Katherine Moore từ Pacific Trade. Tôi gọi để thay đổi địa chỉ giao hàng cho đơn hàng tôi đã đặt vào thứ Hai tuần trước. Chúng tôi đã chuyển đến 340 Sunset Road và tôi muốn đơn hàng được gửi đến địa chỉ mới.</p>\n\n<p><strong>M:</strong> Được rồi, bà Moore. Để tôi kiểm tra đơn hàng trên máy tính. Ở đây ghi rằng bà đã đặt 20 thùng giấy in Cannon, đúng không?</p>\n\n<p><strong>W:</strong> Đúng, nhưng tôi cũng đã đặt 10 cái dập ghim và 30 cây bút đánh dấu. Tôi đã nói rằng chúng tôi cần những thứ này muộn nhất là vào thứ Sáu tuần này.</p>\n\n<p><strong>M:</strong> Đơn hàng của bà đã được chuẩn bị xong. Tôi sẽ nhờ trợ lý gọi cho bộ phận vận chuyển để thay đổi địa chỉ giao hàng. Tôi chắc chắn rằng tất cả các vật dụng sẽ đến nơi trong vòng hai ngày.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Hội Thoại</h4><p><strong>W:</strong> Xin chào, tôi là Katherine Moore từ Pacific Trade. Tôi gọi để thay đổi địa chỉ giao hàng cho đơn hàng tôi đã đặt vào thứ Hai tuần trước. Chúng tôi đã chuyển đến 340 Sunset Road và tôi muốn đơn hàng được gửi đến địa chỉ mới.</p>\n\n<p><strong>M:</strong> Được rồi, bà Moore. Để tôi kiểm tra đơn hàng trên máy tính. Ở đây ghi rằng bà đã đặt 20 thùng giấy in Cannon, đúng không?</p>\n\n<p><strong>W:</strong> Đúng, nhưng tôi cũng đã đặt 10 cái dập ghim và 30 cây bút đánh dấu. Tôi đã nói rằng chúng tôi cần những thứ này muộn nhất là vào thứ Sáu tuần này.</p>\n\n<p><strong>M:</strong> Đơn hàng của bà đã được chuẩn bị xong. Tôi sẽ nhờ trợ lý gọi cho bộ phận vận chuyển để thay đổi địa chỉ giao hàng. Tôi chắc chắn rằng tất cả các vật dụng sẽ đến nơi trong vòng hai ngày.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>trade</td><td>/treɪd/</td><td>trao đổi, giao dịch</td></tr><tr><td>address</td><td>/əˈdres/</td><td>giải quyết vấn đề; địa chỉ</td></tr><tr><td>order</td><td>/ˈɔːrdər/</td><td>đơn đặt hàng; đặt hàng</td></tr><tr><td>last</td><td>/lɑːst/</td><td>lần cuối cùng, gần đây nhất</td></tr><tr><td>location</td><td>/loʊˈkeɪʃn/</td><td>Địa điểm, vị trí</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 34,
@@ -1229,7 +1229,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người phụ nữ nói, <em>\"We moved to 340 Sunset Road and I want our order to be sent to the new location.\"</em> Điều này cho thấy rõ ràng rằng công ty của cô ấy đã chuyển đến địa điểm mới nên cô ấy cần thay đổi địa chỉ giao hàng.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phụ nữ nói, \"We moved to 340 Sunset Road and I want our order to be sent to the new location.\" Điều này cho thấy rõ ràng rằng công ty của cô ấy đã chuyển đến địa điểm mới nên cô ấy cần thay đổi địa chỉ giao hàng.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi chi tiết"
           ],
@@ -1259,7 +1259,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Đơn đặt hàng bao gồm các mặt hàng như <em>\"20 boxes of Cannon copy paper,\"</em> <em>\"10 staplers,\"</em> và <em>\"30 markers.\"</em> Đây đều là đồ dùng văn phòng, cho biết người đàn ông làm việc tại một cửa hàng văn phòng phẩm, không phải tiệm giặt là, công ty thương mại hay công ty vận chuyển.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Đơn đặt hàng bao gồm các mặt hàng như \"20 boxes of Cannon copy paper,\" \"10 staplers,\" và \"30 markers.\" Đây đều là đồ dùng văn phòng, cho biết người đàn ông làm việc tại một cửa hàng văn phòng phẩm, không phải tiệm giặt là, công ty thương mại hay công ty vận chuyển.</p></div>",
           "tags": [
             "[Part 3] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1289,7 +1289,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người đàn ông nói, <em>\"I'll get my assistant to call our shipping department and change the shipping address.\"</em> Điều này có nghĩa là bước tiếp theo của anh ấy là nói chuyện với trợ lý (thư ký) để cô ấy có thể thực hiện cuộc gọi.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người đàn ông nói, \"I'll get my assistant to call our shipping department and change the shipping address.\" Điều này có nghĩa là bước tiếp theo của anh ấy là nói chuyện với trợ lý (thư ký) để cô ấy có thể thực hiện cuộc gọi.</p></div>",
           "tags": [
             "[Part 3] Hành động tiếp theo"
           ],
@@ -1306,7 +1306,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">Before we wrap up today's meeting, I have something to tell you. As you know, our annual sales workshop was supposed to be held at the Royal Hotel. But I was just informed by the general manager of the hotel that they have sorne problerns with their centralized air conditioning system which serves the whole building.</p><p style=\"text-align: justify\">So, We've decided to move the event to the Global Convention Center, which is located on Kimberly Road. I'll send you a map with directions by email right after the meeting. I will be held at the same time, from 9 to noon.</p><p style=\"text-align: justify\">If you don't have a ride, please call Rachel Simpson in Administration. Since there are a number of volunteers who will drive to the venue, she will be able to arrange a ride for you. If any problems come up, don't hesitate to let me know immediately.</p>",
-      "explanationHtml": "<p>Trước khi kết thúc cuộc họp hôm nay, tôi có một thông báo muốn gửi đến mọi người. Như các bạn đã biết, hội thảo bán hàng thường niên của chúng ta dự kiến sẽ được tổ chức tại khách sạn Royal. Tuy nhiên, tôi vừa nhận được thông báo từ giám đốc khách sạn rằng hệ thống điều hòa trung tâm của họ đang gặp sự cố và ảnh hưởng đến toàn bộ tòa nhà.</p><p>Vì vậy, chúng ta đã quyết định chuyển địa điểm tổ chức sự kiện sang Trung tâm Hội nghị Toàn cầu, nằm trên đường Kimberly. Tôi sẽ gửi bản đồ hướng dẫn đường đi qua email ngay sau cuộc họp. Thời gian tổ chức vẫn giữ nguyên, từ 9 giờ sáng đến 12 giờ trưa.</p><p>Nếu bạn không có phương tiện di chuyển, vui lòng liên hệ với Rachel Simpson ở bộ phận Hành chính. Vì có một số tình nguyện viên sẽ lái xe đến địa điểm mới, cô ấy sẽ giúp bạn sắp xếp phương tiện đi lại. Nếu có bất kỳ vấn đề gì phát sinh, đừng ngần ngại thông báo cho tôi ngay lập tức.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Bài Nói</h4><p>Trước khi kết thúc cuộc họp hôm nay, tôi có một thông báo muốn gửi đến mọi người. Như các bạn đã biết, hội thảo bán hàng thường niên của chúng ta dự kiến sẽ được tổ chức tại khách sạn Royal. Tuy nhiên, tôi vừa nhận được thông báo từ giám đốc khách sạn rằng hệ thống điều hòa trung tâm của họ đang gặp sự cố và ảnh hưởng đến toàn bộ tòa nhà.</p><p>húng ta đã quyết định chuyển địa điểm tổ chức sự kiện sang Trung tâm Hội nghị Toàn cầu, nằm trên đường Kimberly. Tôi sẽ gửi bản đồ hướng dẫn đường đi qua email ngay sau cuộc họp. Thời gian tổ chức vẫn giữ nguyên, từ 9 giờ sáng đến 12 giờ trưa.</p><p>Nếu bạn không có phương tiện di chuyển, vui lòng liên hệ với Rachel Simpson ở bộ phận Hành chính. Vì có một số tình nguyện viên sẽ lái xe đến địa điểm mới, cô ấy sẽ giúp bạn sắp xếp phương tiện đi lại. Nếu có bất kỳ vấn đề gì phát sinh, đừng ngần ngại thông báo cho tôi ngay lập tức.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>wrap</td><td>/ræp/</td><td>gói, bọc lại</td></tr><tr><td>annual</td><td>/ˈænjuəl/</td><td>hàng năm</td></tr><tr><td>sales</td><td>/seɪlz/</td><td>doanh số, lượng hàng bán ra</td></tr><tr><td>workshop</td><td>/ˈwɜːrkʃɑːp/</td><td>buổi tập huấn, xưởng</td></tr><tr><td>hotel</td><td>/həʊˈtel/</td><td>khách sạn</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 37,
@@ -1330,7 +1330,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Diễn giả nói: <em>\"Nhưng tôi vừa được tổng giám đốc khách sạn thông báo rằng họ gặp một số vấn đề với hệ thống điều hòa không khí tập trung... Vì vậy, chúng tôi quyết định chuyển sự kiện đến Trung tâm Hội nghị Toàn cầu.\"</em> Điều này thể hiện rõ ràng cuộc nói chuyện nhằm thông báo cho người tham gia về việc thay đổi địa điểm chứ không phải để đón khách, vinh danh nhân viên hay giới thiệu workshop mới.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Diễn giả nói: \"Nhưng tôi vừa được tổng giám đốc khách sạn thông báo rằng họ gặp một số vấn đề với hệ thống điều hòa không khí tập trung... Vì vậy, chúng tôi quyết định chuyển sự kiện đến Trung tâm Hội nghị Toàn cầu.\" Điều này thể hiện rõ ràng cuộc nói chuyện nhằm thông báo cho người tham gia về việc thay đổi địa điểm chứ không phải để đón khách, vinh danh nhân viên hay giới thiệu workshop mới.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1360,7 +1360,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Diễn giả đề cập cụ thể đến <em>\"they have some problems with their centralized air conditioning system which serves the whole building.\"</em> Điều này cho thấy vấn đề là ở hệ thống làm mát chứ không phải ở vị trí, dịch vụ đưa đón hoặc đóng cửa để cải tạo.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Diễn giả đề cập cụ thể đến \"they have some problems with their centralized air conditioning system which serves the whole building.\" Điều này cho thấy vấn đề là ở hệ thống làm mát chứ không phải ở vị trí, dịch vụ đưa đón hoặc đóng cửa để cải tạo.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1390,7 +1390,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người nói nói, <em>\"It will be held at the same time, from 9 to noon.\"</em> Khoảng thời gian từ 9:00 sáng đến 12:00 trưa là ba giờ</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói nói, \"It will be held at the same time, from 9 to noon.\" Khoảng thời gian từ 9:00 sáng đến 12:00 trưa là ba giờ</p></div>",
           "tags": [
             "[Part 4] Hành động tiếp theo"
           ],
@@ -1407,7 +1407,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">Thank you for the traffic update, Peter. Now, Iet's move on to local news. Yesterday, Paul Young, a spokesperson at Global Enterprises, announced in a press conference that they would like to acquire a restaurant called Torress, which is famous for serving authentic Spanish dishes in Tucson.</p><p style=\"text-align: justify\">He said the negotiations between the two parties are going smoothly and the deal is nearing a close. Once the agreement is made, Global plans to transform Torress into a seafood restaurant. This will come as a huge disappointment to rnany local residents who have frequented this restaurant for many years.</p><p style=\"text-align: justify\">That's it for now. This is Jane Connelly from Channel 10 headline news. Please stay tuned and I'll be right back with more local news.</p>",
-      "explanationHtml": "<p>Cảm ơn bạn đã cập nhật thông tin giao thông, Peter. Bây giờ, chúng ta hãy chuyển sang tin tức địa phương. Hôm qua, ông Paul Young, người phát ngôn của công ty Global Enterprises, đã thông báo trong một cuộc họp báo rằng họ muốn mua lại một nhà hàng có tên Torress, nổi tiếng với các món ăn Tây Ban Nha truyền thống tại Tucson.</p><p>Ông cho biết các cuộc đàm phán giữa hai bên đang diễn ra suôn sẻ và thỏa thuận sắp được hoàn tất. Sau khi đạt được thỏa thuận, Global dự định sẽ biến Torress thành một nhà hàng hải sản. Điều này sẽ là một sự thất vọng lớn đối với nhiều người dân địa phương đã thường xuyên đến nhà hàng này trong nhiều năm qua.</p><p>Đó là tất cả cho bản tin hiện tại. Tôi là Jane Connelly từ kênh tin tức Channel 10. Hãy tiếp tục theo dõi, tôi sẽ quay lại ngay với nhiều tin tức địa phương hơn.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Bài Nói</h4><p>Cảm ơn bạn đã cập nhật thông tin giao thông, Peter. Bây giờ, chúng ta hãy chuyển sang tin tức địa phương. Hôm qua, ông Paul Young, người phát ngôn của công ty Global Enterprises, đã thông báo trong một cuộc họp báo rằng họ muốn mua lại một nhà hàng có tên Torress, nổi tiếng với các món ăn Tây Ban Nha truyền thống tại Tucson.</p><p>Ông cho biết các cuộc đàm phán giữa hai bên đang diễn ra suôn sẻ và thỏa thuận sắp được hoàn tất. Sau khi đạt được thỏa thuận, Global dự định sẽ biến Torress thành một nhà hàng hải sản. Điều này sẽ là một sự thất vọng lớn đối với nhiều người dân địa phương đã thường xuyên đến nhà hàng này trong nhiều năm qua.</p><p>Đó là tất cả cho bản tin hiện tại. Tôi là Jane Connelly từ kênh tin tức Channel 10. Hãy tiếp tục theo dõi, tôi sẽ quay lại ngay với nhiều tin tức địa phương hơn.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>traffic</td><td>/ˈtræfɪk/</td><td>giao thông</td></tr><tr><td>update</td><td>/ˌʌpˈdeɪt/</td><td>cập nhật</td></tr><tr><td>local</td><td>/ˈloʊkl/</td><td>địa phương</td></tr><tr><td>spokesperson</td><td>/ˈspoʊkspɜːrsn/</td><td>người phát ngôn</td></tr><tr><td>announce</td><td>/əˈnaʊns/</td><td>công bố, thông báo</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 40,
@@ -1431,7 +1431,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Báo cáo tập trung vào các Doanh nghiệp toàn cầu mua lại một nhà hàng và phản ứng của địa phương: <em>\"Yesterday, Paul Young... announced... that they would like to acquire a restaurant called Torress\"</em> và <em>\"Once the agreement is made, Global plans to transform Torress into a seafood restaurant.\"</em> Điều này cho thấy chương trình phát sóng đang đưa tin tức về doanh nghiệp địa phương chứ không phải giao thông, một cuộc phỏng vấn hoặc quảng cáo một nhà hàng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Báo cáo tập trung vào các Doanh nghiệp toàn cầu mua lại một nhà hàng và phản ứng của địa phương: \"Yesterday, Paul Young... announced... that they would like to acquire a restaurant called Torress\" và \"Once the agreement is made, Global plans to transform Torress into a seafood restaurant.\" Điều này cho thấy chương trình phát sóng đang đưa tin tức về doanh nghiệp địa phương chứ không phải giao thông, một cuộc phỏng vấn hoặc quảng cáo một nhà hàng.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1461,7 +1461,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người phát ngôn cho biết, <em>\"they would like to acquire a restaurant called Torress\"</em> và <em>\"Once the agreement is made, Global plans to transform Torress into a seafood restaurant.\"</em> <em>“Acquire”</em> có nghĩa là mua một doanh nghiệp khác, không hợp nhất, bổ nhiệm giám đốc điều hành hoặc mở nhà hàng mới một cách độc lập.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người phát ngôn cho biết, \"they would like to acquire a restaurant called Torress\" và \"Once the agreement is made, Global plans to transform Torress into a seafood restaurant.\" “Acquire” có nghĩa là mua một doanh nghiệp khác, không hợp nhất, bổ nhiệm giám đốc điều hành hoặc mở nhà hàng mới một cách độc lập.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1491,7 +1491,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Chương trình phát sóng kết thúc bằng <em>\"This is Jane Connelly from Channel 10 headline news. Please stay tuned and I'll be right back with more local news.\"</em> Điều này cho thấy rằng cô ấy là người thông báo tin tức trình bày báo cáo, không phải là người phát ngôn, người dân địa phương hoặc người đàm phán.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Chương trình phát sóng kết thúc bằng \"This is Jane Connelly from Channel 10 headline news. Please stay tuned and I'll be right back with more local news.\" Điều này cho thấy rằng cô ấy là người thông báo tin tức trình bày báo cáo, không phải là người phát ngôn, người dân địa phương hoặc người đàm phán.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1508,7 +1508,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">May I have your attention, please? Due to the recent cold weather, the heating bill for this month turned out to be a lot higher than last month. As the cost of fuel and electricity increase, we are asked to lower our heating costs by conserving power this winter.</p><p style=\"text-align: justify\">I think we should make every effort to save energy, like turning off heaters when you leave the office and reducing the use of appliances as much as possible. Now, I'm going to hand out some forms and you can write down your own suggestions about reducing energy usage. Based on your opinions, we'll post the most valuable tips on our website soon.</p>",
-      "explanationHtml": "<p>Xin mọi người chú ý! Do thời tiết lạnh gần đây, hóa đơn sưởi ấm tháng này đã tăng cao hơn nhiều so với tháng trước. Khi chi phí nhiên liệu và điện tăng lên, chúng ta được yêu cầu giảm chi phí sưởi ấm bằng cách tiết kiệm điện trong mùa đông này.</p><p>Tôi nghĩ rằng chúng ta nên cố gắng tiết kiệm năng lượng, ví dụ như tắt máy sưởi khi rời khỏi văn phòng và hạn chế sử dụng các thiết bị điện khi không cần thiết. Bây giờ, tôi sẽ phát một số mẫu đơn để mọi người có thể ghi lại ý kiến, đề xuất của mình về việc giảm sử dụng năng lượng. Dựa trên ý kiến của các bạn, chúng tôi sẽ đăng những mẹo hữu ích nhất lên trang web trong thời gian tới.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Bài Nói</h4><p>Xin mọi người chú ý! Do thời tiết lạnh gần đây, hóa đơn sưởi ấm tháng này đã tăng cao hơn nhiều so với tháng trước. Khi chi phí nhiên liệu và điện tăng lên, chúng ta được yêu cầu giảm chi phí sưởi ấm bằng cách tiết kiệm điện trong mùa đông này.</p><p>Tôi nghĩ rằng chúng taố gắng tiết kiệm năng lượng, ví dụ như tắt máy sưởi khi rời khỏi văn phòng và hạn chế sử dụng các thiết bị điện khi không cần thiết. Bây giờ, tôi sẽ phát một số mẫu đơn để mọi người có thể ghi lại ý kiến, đề xuất của mình về việc giảm sử dụng năng lượng. Dựa trên ý kiến của các bạn, chúng tôi sẽ đăng những mẹo hữu ích nhất lên trang web trong thời gian tới.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>recent</td><td>/ˈriː.sənt/</td><td>gần đây</td></tr><tr><td>cold</td><td>/koʊld/</td><td>lạnh</td></tr><tr><td>weather</td><td>/ˈweðər/</td><td>thời tiết (danh từ)</td></tr><tr><td>bill</td><td>/bɪl/</td><td>hóa đơn thanh toán</td></tr><tr><td>turn</td><td>/tɜːrn/</td><td>xoay, rẽ, vặn</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 43,
@@ -1532,7 +1532,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Diễn giả nói, <em>\"Due to the recent cold weather, the heating bill for this month turned out to be a lot higher than last month.\"</em> Điều này cho thấy rằng hóa đơn sưởi ấm/điện nước gần đây đã tăng lên, không phải ngân sách quảng bá, bản thân việc sử dụng năng lượng hay giá máy sưởi.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Diễn giả nói, \"Due to the recent cold weather, the heating bill for this month turned out to be a lot higher than last month.\" Điều này cho thấy rằng hóa đơn sưởi ấm/điện nước gần đây đã tăng lên, không phải ngân sách quảng bá, bản thân việc sử dụng năng lượng hay giá máy sưởi.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1562,7 +1562,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Diễn giả đề cập đến <em>\"Due to the recent cold weather...\"</em> là lý do khiến hóa đơn sưởi ấm cao hơn. Điều này cho thấy thời tiết lạnh (dưới nhiệt độ trung bình) là nguyên nhân chính chứ không phải do nhân viên sơ suất, truyền đạt sai hoặc thông tin sai lệch.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Diễn giả đề cập đến \"Due to the recent cold weather...\" là lý do khiến hóa đơn sưởi ấm cao hơn. Điều này cho thấy thời tiết lạnh (dưới nhiệt độ trung bình) là nguyên nhân chính chứ không phải do nhân viên sơ suất, truyền đạt sai hoặc thông tin sai lệch.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1592,7 +1592,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Diễn giả nói, <em>\"Now, I'm going to hand out some forms and you can write down your own suggestions about reducing energy usage.\"</em> Điều này thể hiện rõ ràng các biểu mẫu dùng để thu thập ý kiến ​​(phản hồi) của nhân viên.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Diễn giả nói, \"Now, I'm going to hand out some forms and you can write down your own suggestions about reducing energy usage.\" Điều này thể hiện rõ ràng các biểu mẫu dùng để thu thập ý kiến ​​(phản hồi) của nhân viên.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1609,7 +1609,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">And now for the daily TBC weather report. Although this week's weather has been perfect for outdoor activities, it's going to be different tomorrow. As a cold front is moving into the region, temperatures wil go below freezing.</p><p style=\"text-align: justify\">What's worse, we expect a lot of snow in the mountainous areas around Denver. Heavy snow might congest major roads tomorrow morning so we advise you to give yourself more time to commute to work. Please don't go anywhere.</p><p style=\"text-align: justify\">We'll be right back with tonight's basketball scores.</p>",
-      "explanationHtml": "<p>Bây giờ là bản tin thời tiết hàng ngày của TBC. Mặc dù thời tiết tuần này rất lý tưởng cho các hoạt động ngoài trời, nhưng ngày mai sẽ khác. Một đợt không khí lạnh đang di chuyển vào khu vực này, khiến nhiệt độ sẽ xuống dưới mức đóng băng.</p><p>Tệ hơn nữa, chúng tôi dự báo sẽ có nhiều tuyết rơi ở các vùng núi quanh Denver. Tuyết rơi dày có thể gây tắc nghẽn các tuyến đường chính vào sáng mai, vì vậy chúng tôi khuyên bạn nên dành thêm thời gian để di chuyển đến nơi làm việc. Xin quý vị đừng chuyển kênh, chúng tôi sẽ quay lại ngay với kết quả các trận bóng rổ tối nay.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Bài Nói</h4><p>Bây giờ là bản tin thời tiết hàng ngày của TBC. Mặc dù thời tiết tuần này rất lý tưởng cho các hoạt động ngoài trời, nhưng ngày mai sẽ khác. Một đợt không khí lạnh đang di chuyển vào khu vực này, khiến nhiệt độ sẽ xuống dưới mức đóng băng.</p><p>Tệ hơn nữa, chúng tôi dự báo sẽ có nhiều tuyết rơi ở các vùng núi quanh Denver. Tuyết rơi dày có thể gây tắc nghẽn các tuyến đường chính vào sáng mai,húng tôi khuyên bạnành thêm thời gian để di chuyển đến nơi làm việc. Xin quý vị đừng chuyển kênh, chúng tôi sẽ quay lại ngay với kết quả các trận bóng rổ tối nay.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>daily</td><td>/ˈdeɪli/</td><td>hàng ngày, thường nhật</td></tr><tr><td>weather</td><td>/ˈweðər/</td><td>thời tiết (danh từ)</td></tr><tr><td>report</td><td>/rɪˈpɔːrt/</td><td>báo cáo</td></tr><tr><td>although</td><td>/ɔːlˈðoʊ/</td><td>mặc dù (+ S + V)</td></tr><tr><td>perfect</td><td>/ˈpɜːrfɪkt/</td><td>hoàn hảo, cực kỳ phù hợp</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 46,
@@ -1633,7 +1633,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người nói nói, <em>\"Although this week's weather has been perfect for outdoor activities...\"</em> Điều này ngụ ý thời tiết dễ chịu và có thể ấm áp, không lạnh, bão hoặc tuyết.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói nói, \"Although this week's weather has been perfect for outdoor activities...\" Điều này ngụ ý thời tiết dễ chịu và có thể ấm áp, không lạnh, bão hoặc tuyết.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1663,7 +1663,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người nói cảnh báo, <em>\"Heavy snow might congest major roads tomorrow morning so we advise you to give yourself more time to commute to work.\"</em> Điều này rõ ràng có nghĩa là người nghe nên dành thêm thời gian, tức là rời đi sớm hơn bình thường.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói cảnh báo, \"Heavy snow might congest major roads tomorrow morning so we advise you to give yourself more time to commute to work.\" Điều này rõ ràng có nghĩa là người nghe nên dành thêm thời gian, tức là rời đi sớm hơn bình thường.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1693,7 +1693,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Người nói nói, <em>\"We'll be right back with tonight's basketball scores.\"</em> Điều này cho biết phần tiếp theo sẽ là tin tức thể thao chứ không phải một bản tin thời tiết, quảng cáo hoặc cập nhật giao thông khác.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói nói, \"We'll be right back with tonight's basketball scores.\" Điều này cho biết phần tiếp theo sẽ là tin tức thể thao chứ không phải một bản tin thời tiết, quảng cáo hoặc cập nhật giao thông khác.</p></div>",
           "tags": [
             "[Part 4] Hành động tiếp theo"
           ],
@@ -1710,7 +1710,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "<p style=\"text-align: justify\">Good afternoon, ladies and gentlemen. I'd like to thank you for joining the reopening of the Chicago Civic Theater. As you can see, we completely renovated the main lobby.</p><p style=\"text-align: justify\">Also, we. increased the space between rows to allow audience members to sit more comfortably. To commemorate this expansion project, we are proud to present True Love, an award-winning play written and directed by Bruce Joel. He has written it based on Melissa Jackson's famous novel.</p><p style=\"text-align: justify\">In fact, both critics and the public have loved it after it premiered at Royal Theater last year. I'm certain that you won't be disappointed. Please note that the performances will be for two days only, May 10 and 11 at 7:30 pm.</p><p style=\"text-align: justify\">Tickets are still available at the theater's ticket booth or you can purchase them on our website.</p>",
-      "explanationHtml": "<p><span>Chào buổi chiều quý vị. Xin cảm ơn quý vị đã đến tham dự lễ khai trương lại Nhà hát Civic Chicago. Như quý vị có thể thấy, sảnh chính đã được tu sửa hoàn toàn.</p><p>Ngoài ra, chúng tôi cũng đã tăng khoảng cách giữa các hàng ghế để khán giả có thể ngồi thoải mái hơn. Để kỷ niệm dự án mở rộng này, chúng tôi tự hào giới thiệu vở kịch <b>True Love</b>, một tác phẩm từng đoạt giải thưởng do Bruce Joel viết kịch bản và đạo diễn. Ông đã sáng tác dựa trên cuốn tiểu thuyết nổi tiếng của Melissa Jackson. Thực tế, cả giới phê bình lẫn công chúng đều yêu thích vở kịch này sau buổi công diễn đầu tiên tại Nhà hát Royal vào năm ngoái.</p><p>Tôi tin chắc rằng quý vị sẽ không thất vọng. Xin lưu ý, vở diễn chỉ diễn ra trong hai ngày duy nhất, 10 và 11 tháng 5 lúc 7:30 tối. Vé vẫn còn tại quầy vé của nhà hát hoặc quý vị có thể mua trên trang web của chúng tôi.</span></p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch Bài Nói</h4><p><span>Chào buổi chiều quý vị. Xin cảm ơn quý vị đã đến tham dự lễ khai trương lại Nhà hát Civic Chicago. Như quý vị có thể thấy, sảnh chính đã được tu sửa hoàn toàn.</p><p>Ngoài ra, chúng tôi cũng đã tăng khoảng cách giữa các hàng ghế để khán giả có thể ngồi thoải mái hơn. Để kỷ niệm dự án mở rộng này, chúng tôi tự hào giới thiệu vở kịch <b>True Love</b>, một tác phẩm từng đoạt giải thưởng do Bruce Joel viết kịch bản và đạo diễn. Ông đã sáng tác dựa trên cuốn tiểu thuyết nổi tiếng của Melissa Jackson. Thực tế, cả giới phê bình lẫn công chúng đều yêu thích vở kịch này sau buổi công diễn đầu tiên tại Nhà hát Royal vào năm ngoái.</p><p>Tôi tin chắc rằng quý vị sẽ không thất vọng. Xin lưu ý, vở diễn chỉ diễn ra trong hai ngày duy nhất, 10 và 11 tháng 5 lúc 7:30 tối. Vé vẫn còn tại quầy vé của nhà hát hoặc quý vị có thể mua trên trang web của chúng tôi.</span></p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>join</td><td>/dʒɔɪn/</td><td>tham gia, đi cùng</td></tr><tr><td>reopen</td><td>/ˌriːˈoʊpən/</td><td>mở cửa trở lại</td></tr><tr><td>theater</td><td>/ˈθiːətər/</td><td>rạp hát, rạp chiếu phim</td></tr><tr><td>renovate</td><td>/ˈrenəveɪt/</td><td>cải tạo, tu sửa</td></tr><tr><td>main</td><td>/meɪn/</td><td>chính, lớn nhất, quan trọng nhất</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 49,
@@ -1734,7 +1734,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người diễn giả nói, <em>\"Also, we increased the space between rows to allow audience members to sit more comfortably.\"</em> Điều này cho thấy rằng cách sắp xếp chỗ ngồi đã được thay đổi, không phải quầy bán vé, sân khấu chính hay nhà ăn.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người diễn giả nói, \"Also, we increased the space between rows to allow audience members to sit more comfortably.\" Điều này cho thấy rằng cách sắp xếp chỗ ngồi đã được thay đổi, không phải quầy bán vé, sân khấu chính hay nhà ăn.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1764,7 +1764,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Người nói gọi nó là <em>\"an award-winning play written and directed by Bruce Joel.\"</em> Điều này cho thấy True Love đã từng đoạt giải trước đó. Các lựa chọn khác, chẳng hạn như công chiếu tại Nhà hát Chicago Civic hoặc chiếu hai lần một ngày, không được đề cập.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói gọi nó là \"an award-winning play written and directed by Bruce Joel.\" Điều này cho thấy True Love đã từng đoạt giải trước đó. Các lựa chọn khác, chẳng hạn như công chiếu tại Nhà hát Chicago Civic hoặc chiếu hai lần một ngày, không được đề cập.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi ý chính / Ngữ cảnh"
           ],
@@ -1794,7 +1794,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Người nói nói, <em>\"an award-winning play written and directed by Bruce Joel.\"</em> Điều này xác định rõ ràng Bruce Joel là đạo diễn (và biên kịch) của vở kịch.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Người nói nói, \"an award-winning play written and directed by Bruce Joel.\" Điều này xác định rõ ràng Bruce Joel là đạo diễn (và biên kịch) của vở kịch.</p></div>",
           "tags": [
             "[Part 4] Câu hỏi chi tiết"
           ],
@@ -1811,7 +1811,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>As long as: chỉ khi, với điều kiện là</p><p>Prior to: xảy ra hoặc tồn tại trước một điều gì đó hoặc trước một thời điểm cụ thể</p><p>Despite: được dùng để chỉ điều gì đó đã xảy ra hoặc là sự thật mặc dù có điều gì đó có thể đã ngăn cản nó</p><p>In order to: để làm điều gì đó</p><p>=&gt; Đáp án A có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>prior</td><td>/ˈpraɪər/</td><td>trước khi (prior to)</td></tr><tr><td>despite</td><td>/dɪˈspaɪt/</td><td>mặc dù (+ N/V-ing)</td></tr><tr><td>order</td><td>/ˈɔːrdər/</td><td>đơn đặt hàng; đặt hàng</td></tr><tr><td>promote</td><td>/prəˈmoʊt/</td><td>thăng chức; quảng bá</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 52,
@@ -1835,7 +1835,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<div><p><strong>As long as:</strong> chỉ khi, với điều kiện là</p><p><strong>Prior to:</strong> xảy ra hoặc tồn tại trước một điều gì đó hoặc trước một thời điểm cụ thể</p><p><strong>Despite:</strong> được dùng để chỉ điều gì đó đã xảy ra hoặc là sự thật mặc dù có điều gì đó có thể đã ngăn cản nó</p><p><strong>In order to:</strong> để làm điều gì đó</p><p>=&gt; Đáp án A có ý nghĩa phù hợp nhất.</p><p><strong>=&gt; Chọn A</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Giới từ"
           ],
@@ -1852,7 +1852,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>efficiency: chất lượng của việc làm điều gì đó một cách tốt mà không lãng phí thời gian hoặc tiền bạc.</p><p>demand: một yêu cầu rất mạnh mẽ cho một điều gì đó; điều gì đó mà ai đó cần.</p><p>influx: việc có rất nhiều người, tiền hoặc vật đến một nơi nào đó.</p><p>benefit: một lợi ích mà điều gì đó mang lại cho bạn.</p><p>=&gt; Đáp án B có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>demand</td><td>/dɪˈmɑːnd/</td><td>nhu cầu</td></tr><tr><td>benefit</td><td>/ˈbenɪfɪt/</td><td>phúc lợi, lợi ích</td></tr><tr><td>increase</td><td>/ɪnˈkriːs/</td><td>tăng lên</td></tr><tr><td>alternative</td><td>/ɔːlˈtɜːrnətɪv/</td><td>phương án thay thế</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 53,
@@ -1876,7 +1876,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<div><b>efficiency:</b> chất lượng của việc làm điều gì đó một cách tốt mà không lãng phí thời gian hoặc tiền bạc.<br /><b>demand:</b> một yêu cầu rất mạnh mẽ cho một điều gì đó; điều gì đó mà ai đó cần.<br /><b>influx:</b> việc có rất nhiều người, tiền hoặc vật đến một nơi nào đó.<br /><b>benefit:</b> một lợi ích mà điều gì đó mang lại cho bạn.<br /><br />=&gt; Đáp án B có ý nghĩa phù hợp nhất.<br /><b>=&gt; Chọn B</b></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -1893,7 +1893,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>little: không lớn; nhỏ (đủ để làm điều gì đó)</p><p>whoever: người hoặc những người nào; bất kỳ ai</p><p>few: một số lượng nhỏ (không đủ để làm gì đó)</p><p>so: dùng để chỉ lý do của một việc nào đó</p><p>=&gt; Đáp án C có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>although</td><td>/ɔːlˈðoʊ/</td><td>mặc dù (+ S + V)</td></tr><tr><td>role</td><td>/roʊl/</td><td>vai trò, nhiệm vụ</td></tr><tr><td>model</td><td>/ˈmɑːdl/</td><td>mẫu, kiểu dáng</td></tr><tr><td>executive</td><td>/ɪɡˈzekjətɪv/</td><td>giám đốc điều hành, cấp cao</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 54,
@@ -1917,7 +1917,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<div><p><strong>little:</strong> không lớn; nhỏ (đủ để làm điều gì đó)</p><p><strong>whoever:</strong> người hoặc những người nào; bất kỳ ai</p><p><strong>few:</strong> một số lượng nhỏ (không đủ để làm gì đó)</p><p><strong>so:</strong> dùng để chỉ lý do của một việc nào đó</p><p>=> Đáp án C có ý nghĩa phù hợp nhất.</p><p><strong>=> Chọn C</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -1934,7 +1934,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p>• the + tính từ + danh từ</p><p>• Điều này có nghĩa là chúng ta cần một tính từ đứng trước danh từ \"year\" để câu hoàn chỉnh về mặt ngữ pháp.</p><p>• Vì vậy, chọn đáp án D.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>consider</td><td>/kənˈsɪdər/</td><td>cân nhắc, xem xét kỹ lưỡng trước khi quyết định</td></tr><tr><td>size</td><td>/saɪz/</td><td>kích cỡ, kích thước</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>tremendous</td><td>/trɪˈmen.dəs/</td><td>cực kỳ tốt, to lớn, tuyệt vời</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 55,
@@ -1958,7 +1958,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p><strong>Cấu trúc:</strong> the + tính từ + danh từ</p><p>Điều này có nghĩa là chúng ta cần một tính từ đứng trước danh từ \"year\" để câu hoàn chỉnh về mặt ngữ pháp.</p><p><strong>Vì vậy, chọn đáp án D.</strong></p>",
+          "explanation": "",
           "tags": [
             "[Part 5] Thì & Dạng động từ"
           ],
@@ -1975,7 +1975,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>nor: không... cũng không...</p><p>instead of: thay cho ai đó/cái gì đó</p><p>so that: do đó, vì vậy</p><p>if: dùng để nói rằng một việc có thể, sẽ hoặc có thể xảy ra hoặc đúng, tùy thuộc vào việc khác xảy ra hoặc đúng</p><p>=&gt; Đáp án C có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>instead</td><td>/ɪnˈsted/</td><td>thay vào đó</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>register</td><td>/ˈredʒɪstər/</td><td>đăng ký; máy tính tiền</td></tr><tr><td>product</td><td>/ˈprɒdʌkt/</td><td>sản phẩm</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 56,
@@ -1999,7 +1999,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<div><p><strong>nor:</strong> không... cũng không...<br /> <strong>instead of:</strong> thay cho ai đó/cái gì đó<br /> <strong>so that:</strong> do đó, vì vậy<br /> <strong>if:</strong> dùng để nói rằng một việc có thể, sẽ hoặc có thể xảy ra hoặc đúng, tùy thuộc vào việc khác xảy ra hoặc đúng</p><p>=&gt; Đáp án C có ý nghĩa phù hợp nhất.</p><p><strong>=&gt; Chọn C</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Liên từ"
           ],
@@ -2016,7 +2016,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p>• The + Danh từ + of + Danh từ</p><p>• Trong cấu trúc này, sau \"the\" cần phải là một danh từ. Vì vậy, đáp án đúng là B.</p><p>• Hãy chú ý sử dụng đúng loại từ sau \"the\" để đảm bảo ngữ pháp chính xác.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>vessel</td><td>/ˈves.əl/</td><td>tàu, thuyền lớn</td></tr><tr><td>results</td><td>/rɪˈzʌlts/</td><td>Kết quả</td></tr><tr><td>issue</td><td>/ˈɪʃuː/</td><td>vấn đề, đề tài</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 57,
@@ -2040,7 +2040,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<div>\n  <p><strong>Cấu trúc: The + Danh từ + of + Danh từ</strong></p>\n  <p>Trong cấu trúc này, sau \"the\" cần phải là một danh từ. Vì vậy, đáp án đúng là <strong>B</strong>.</p>\n  <p>Hãy chú ý sử dụng đúng loại từ sau \"the\" để đảm bảo ngữ pháp chính xác.</p>\n</div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ loại"
           ],
@@ -2057,7 +2057,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> advocated: ủng hộ hoặc hỗ trợ công khai một điều gì đó.</p><p><strong>B.</strong> assumed: cho rằng hoặc chấp nhận điều gì là đúng mà không có bằng chứng.</p><p><strong>C.</strong> administered: quản lý và tổ chức các công việc của một công ty, tổ chức hoặc quốc gia.</p><p><strong>D.</strong> recognized: thừa nhận hoặc nhận ra rằng điều gì đó tồn tại hoặc là sự thật; tôn vinh.</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Giải thích các từ vựng:</p><p>=&gt; Đáp án D có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>fall</td><td>/fɔːl/</td><td>rơi xuống, ngã</td></tr><tr><td>conference</td><td>/ˈkɑːnfərəns/</td><td>hội nghị</td></tr><tr><td>retire</td><td>/rɪˈtaɪər/</td><td>nghỉ hưu</td></tr><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 58,
@@ -2081,7 +2081,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p><strong>Giải thích các từ vựng:</strong></p><ul><li><strong>advocated:</strong> ủng hộ hoặc hỗ trợ công khai một điều gì đó.</li><li><strong>assumed:</strong> cho rằng hoặc chấp nhận điều gì là đúng mà không có bằng chứng.</li><li><strong>administered:</strong> quản lý và tổ chức các công việc của một công ty, tổ chức hoặc quốc gia.</li><li><strong>recognized:</strong> thừa nhận hoặc nhận ra rằng điều gì đó tồn tại hoặc là sự thật; tôn vinh.</li></ul><p><strong>=> Đáp án D có ý nghĩa phù hợp nhất.</strong></p><p><strong>=> Chọn D</strong></p>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -2098,7 +2098,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Chúng ta cần một trạng từ để bổ nghĩa cho động từ \"visited\" (đã đến thăm).</p><p>Trạng từ thường được dùng để miêu tả cách thức, thời gian, tần suất hoặc mức độ của hành động. Trong trường hợp này, hãy chọn đáp án C vì đó là trạng từ phù hợp để bổ nghĩa cho \"visited\".</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>during</td><td>/ˈdʊrɪŋ/</td><td>trong suốt (+ N)</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>factory</td><td>/ˈfæktri/</td><td>nhà máy</td></tr><tr><td>local</td><td>/ˈloʊkl/</td><td>địa phương</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 59,
@@ -2122,7 +2122,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Chúng ta cần một trạng từ để bổ nghĩa cho động từ \"visited\" (đã đến thăm).</p><p>Trạng từ thường được dùng để miêu tả cách thức, thời gian, tần suất hoặc mức độ của hành động. Trong trường hợp này, hãy chọn đáp án C vì đó là trạng từ phù hợp để bổ nghĩa cho \"visited\".</p>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ loại"
           ],
@@ -2139,7 +2139,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>saved: giữ cho ai đó hoặc điều gì đó an toàn khỏi cái chết, tổn hại, mất mát, v.v.</p><p>accepted: đồng ý hoặc chấp thuận điều gì đó</p><p>provoked: gây ra một phản ứng cụ thể hoặc có một tác động cụ thể</p><p>offered: nói rằng bạn sẵn sàng cho ai đó điều gì đó</p><p>=&gt; Đáp án D có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>accept</td><td>/əkˈsept/</td><td>chấp nhận, đồng ý nhận</td></tr><tr><td>offer</td><td>/ˈɔːfər/</td><td>lời đề nghị, sự cung cấp</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>sign</td><td>/saɪn/</td><td>ký tên; biển hiệu</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 60,
@@ -2163,7 +2163,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<div><p><strong>saved:</strong> giữ cho ai đó hoặc điều gì đó an toàn khỏi cái chết, tổn hại, mất mát, v.v.</p><p><strong>accepted:</strong> đồng ý hoặc chấp thuận điều gì đó</p><p><strong>provoked:</strong> gây ra một phản ứng cụ thể hoặc có một tác động cụ thể</p><p><strong>offered:</strong> nói rằng bạn sẵn sàng cho ai đó điều gì đó</p><p>=&gt; Đáp án D có ý nghĩa phù hợp nhất.</p><p><strong>=&gt; Chọn D</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -2180,7 +2180,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> accustomed: làm cho bản thân hoặc ai đó quen với điều gì đó hoặc trở nên quen thuộc với nó.</p><p><strong>B.</strong> donated: tặng tiền, thực phẩm, quần áo, v.v. cho ai đó hoặc tổ chức nào đó, đặc biệt là từ thiện.</p><p><strong>C.</strong> distributed: phân phát đồ vật cho nhiều người; chia sẻ thứ gì đó giữa nhiều người hoặc nhóm.</p><p><strong>D.</strong> outfitted: cung cấp cho ai đó hoặc cái gì đó thiết bị hoặc quần áo cho một mục đích đặc biệt.</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Giải thích từ vựng:</p><p>=&gt; Đáp án D có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>distribute</td><td>/dɪˈstrɪbjuːt/</td><td>phân phát, phân phối</td></tr><tr><td>player</td><td>/ˈpleɪər/</td><td>thiết bị phát (nhạc, video) hoặc người chơi</td></tr><tr><td>equipment</td><td>/ɪˈkwɪpmənt/</td><td>trang thiết bị</td></tr><tr><td>include</td><td>/ɪnˈkluːd/</td><td>bao gồm</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 61,
@@ -2204,7 +2204,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p><strong>Giải thích từ vựng:</strong></p><ul><li><strong>accustomed:</strong> làm cho bản thân hoặc ai đó quen với điều gì đó hoặc trở nên quen thuộc với nó.</li><li><strong>donated:</strong> tặng tiền, thực phẩm, quần áo, v.v. cho ai đó hoặc tổ chức nào đó, đặc biệt là từ thiện.</li><li><strong>distributed:</strong> phân phát đồ vật cho nhiều người; chia sẻ thứ gì đó giữa nhiều người hoặc nhóm.</li><li><strong>outfitted:</strong> cung cấp cho ai đó hoặc cái gì đó thiết bị hoặc quần áo cho một mục đích đặc biệt.</li></ul><p><strong>=> Đáp án D có ý nghĩa phù hợp nhất.</strong></p><p><strong>=> Chọn D</strong></p>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -2221,7 +2221,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p>• A + Danh từ</p><p>• representation: hành động trình bày ai đó hoặc điều gì đó theo một cách cụ thể; điều gì đó thể hiện hoặc mô tả một sự vật, sự việc.</p><p>• representative: người được chọn để phát biểu hoặc bỏ phiếu thay cho ai đó hoặc cho một nhóm người, hoặc thay thế vị trí của ai đó.</p><p>• → Đáp án D có ý nghĩa phù hợp nhất.</p><p>• → Chọn D</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>representative</td><td>/ˌreprɪˈzentətɪv/</td><td>người đại diện</td></tr><tr><td>recent</td><td>/ˈriː.sənt/</td><td>gần đây</td></tr><tr><td>recall</td><td>/rɪˈkɔːl/</td><td>thu hồi (sản phẩm lỗi)</td></tr><tr><td>tire</td><td>/ˈtaɪər/</td><td>lốp xe</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 62,
@@ -2245,7 +2245,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<div><p><strong>Cấu trúc:</strong> A + Danh từ</p><p><strong>representation:</strong> hành động trình bày ai đó hoặc điều gì đó theo một cách cụ thể; điều gì đó thể hiện hoặc mô tả một sự vật, sự việc.</p><p><strong>representative:</strong> người được chọn để phát biểu hoặc bỏ phiếu thay cho ai đó hoặc cho một nhóm người, hoặc thay thế vị trí của ai đó.</p><p>→ Đáp án D có ý nghĩa phù hợp nhất.</p><p><strong>→ Chọn D</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ loại"
           ],
@@ -2262,7 +2262,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>bị loại vì mệnh đề này không có động từ.</p><p>bị loại vì cần một động từ chủ động.</p><p>Xét về nghĩa, đáp án D là đáp án đúng.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>board</td><td>/bɔːrd/</td><td>hội đồng quản trị; tấm bảng</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 63,
@@ -2286,7 +2286,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<div><p>Đáp án C bị loại vì mệnh đề này không có động từ.</p><p>Đáp án B bị loại vì cần một động từ chủ động.</p><p>Xét về nghĩa, đáp án D là đáp án đúng.</p><p><strong>Vậy chọn D.</strong></p></div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -2303,7 +2303,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> vacant: trống, không có người sử dụng</p><p><strong>B.</strong> scattered: rải rác, phân tán trên một khu vực rộng hoặc trong một khoảng thời gian dài</p><p><strong>C.</strong> deserted: vắng vẻ, không có người ở đó</p><p><strong>D.</strong> wasteful: lãng phí, sử dụng nhiều hơn mức cần thiết</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Giải thích từ vựng:</p><p>có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>vacant</td><td>/ˈveɪkənt/</td><td>bỏ trống</td></tr><tr><td>scatter</td><td>/ˈskætər/</td><td>rải rác, vương vãi</td></tr><tr><td>engineer</td><td>/ˌendʒɪˈnɪr/</td><td>kỹ sư</td></tr><tr><td>procedure</td><td>/prəˈsiːdʒər/</td><td>quy trình, thủ tục</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 64,
@@ -2327,7 +2327,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p><strong>Giải thích từ vựng:</strong></p><ul><li><strong>vacant:</strong> trống, không có người sử dụng</li><li><strong>scattered:</strong> rải rác, phân tán trên một khu vực rộng hoặc trong một khoảng thời gian dài</li><li><strong>deserted:</strong> vắng vẻ, không có người ở đó</li><li><strong>wasteful:</strong> lãng phí, sử dụng nhiều hơn mức cần thiết</li></ul><p><strong>Đáp án D có ý nghĩa phù hợp nhất.</strong></p><p><strong>Chọn D</strong></p>",
+          "explanation": "",
           "tags": [
             "[Part 5] Câu hỏi từ vựng"
           ],
@@ -2344,7 +2344,7 @@
       "images": [],
       "passageHtml": "",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> In order for: Dùng để chỉ mục đích, nếu bạn muốn đạt được một kết quả cụ thể.</p><p><strong>B.</strong> By the time: Là liên từ chỉ thời gian, thường dùng để diễn tả thời điểm một sự kiện hoặc hành động xảy ra.</p><p><strong>C.</strong> As much as: Có nghĩa là \"gần như\" hoặc \"hầu như\".</p><p><strong>D.</strong> Now that: Dùng để nói về một điều kiện hoặc thời điểm hiện tại so với quá khứ hoặc tương lai.</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Giải thích các liên từ:</p><p>có ý nghĩa phù hợp nhất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>order</td><td>/ˈɔːrdər/</td><td>đơn đặt hàng; đặt hàng</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>launch</td><td>/lɔːntʃ/</td><td>ra mắt, tung ra thị trường</td></tr><tr><td>product</td><td>/ˈprɒdʌkt/</td><td>sản phẩm</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 65,
@@ -2368,7 +2368,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<div>\n  <p><strong>Giải thích các liên từ:</strong></p>\n  <ul>\n    <li><strong>In order for:</strong> Dùng để chỉ mục đích, nếu bạn muốn đạt được một kết quả cụ thể.</li>\n    <li><strong>By the time:</strong> Là liên từ chỉ thời gian, thường dùng để diễn tả thời điểm một sự kiện hoặc hành động xảy ra.</li>\n    <li><strong>As much as:</strong> Có nghĩa là \"gần như\" hoặc \"hầu như\".</li>\n    <li><strong>Now that:</strong> Dùng để nói về một điều kiện hoặc thời điểm hiện tại so với quá khứ hoặc tương lai.</li>\n  </ul>\n  <p><em>Đáp án B có ý nghĩa phù hợp nhất.</em></p>\n  <p><strong>Chọn B</strong></p>\n</div>",
+          "explanation": "",
           "tags": [
             "[Part 5] Giới từ"
           ],
@@ -2385,7 +2385,7 @@
       "images": [],
       "passageHtml": "<p>Dear Mr. Needham,</p>\n\n<p style=\"text-align: justify;\">We have reviewed your company's profile and the current project that your company is running. We came to a conclusion that our ................<strong>(66)</strong> can be of vital assistance to your project. The software that our company has been developing for more than two years could greatly help your next product. ...............,<strong>(67)</strong> we also have an idea for future software you might need. If you're .................<strong>(68)</strong> in how our company can be a huge contribution to you, we can provide a thorough briefing on our technology and how it can be applied to your products.</p>\n\n<p>We look forward to hearing back from you.</p>\n\n<p>Regards,</p>\n\n<p>Michael Hudson</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>review</td><td>/rɪˈvjuː/</td><td>xem xét, đánh giá</td></tr><tr><td>company</td><td>/ˈkʌmpəni/</td><td>công ty, doanh nghiệp</td></tr><tr><td>project</td><td>/ˈprɒdʒ.ekt/</td><td>dự án, đề án</td></tr><tr><td>run</td><td>/rʌn/</td><td>chạy bộ</td></tr><tr><td>software</td><td>/ˈsɔːftwer/</td><td>phần mềm</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 66,
@@ -2409,7 +2409,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p><em>“our skills can be of vital assistance”</em> đúng vì bạn cần một danh từ sau <em>“our.”</em> <em>“skillfully”</em> (adv), <em>“skillful”</em> (adj) và <em>“skilled”</em> (adj) không phù hợp về mặt ngữ pháp ở đây.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>“our skills can be of vital assistance” đúng vì bạn cần một danh từ sau “our.” “skillfully” (adv), “skillful” (adj) và “skilled” (adj) không phù hợp về mặt ngữ pháp ở đây.</p></div>",
           "tags": [
             "[Part 6] Câu hỏi từ loại"
           ],
@@ -2439,7 +2439,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Câu này bổ sung thêm một ý tưởng khác (họ cũng có những ý tưởng về phần mềm trong tương lai) nên <em>“In addition”</em> là phù hợp nhất.</p><p>Những cái khác thể hiện sự tương phản, không phù hợp với bối cảnh.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Câu này bổ sung thêm một ý tưởng khác (họ cũng có những ý tưởng về phần mềm trong tương lai) nên “In addition” là phù hợp nhất.</p><p>Những cái khác thể hiện sự tương phản, không phù hợp với bối cảnh.</p></div>",
           "tags": [
             "[Part 6] Giới từ & Liên từ"
           ],
@@ -2469,7 +2469,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Cụm từ đúng là <em>“interested in”</em>, đây là cách sắp xếp tiêu chuẩn.</p><p>Các tùy chọn khác không phù hợp về mặt ngữ pháp hoặc ngữ cảnh.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Cụm từ đúng là “interested in”, đây là cách sắp xếp tiêu chuẩn.</p><p>Các tùy chọn khác không phù hợp về mặt ngữ pháp hoặc ngữ cảnh.</p></div>",
           "tags": [
             "[Part 6] Câu hỏi từ vựng"
           ],
@@ -2486,7 +2486,7 @@
       "images": [],
       "passageHtml": "<p>To All Teachers at Andrews School,</p>\n\n<p style=\"text-align: justify;\">On the third Saturday of July, we're holding a graduation party with parents, kids and teachers to ........<strong>(69)</strong> the 50th graduation at Andrews School. We 'd like to invite all of the teachers who made a ...............<strong>(70)</strong> contribution to the school, like ................... <strong>(71)</strong>. At the party, we'd like to take a moment to recognize all of your hard work as well. The parents' association has prepared small gifts for you as well.</p>\n\n<p>Please spare some time for this event, and we hope to see all of you at the party.</p>\n\n<p>Thank you!</p>\n\n<p>Jane Stiles</p>\n\n<p>Head of the Andrews School Parents' Association</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>teacher</td><td>/ˈtiːtʃər/</td><td>giáo viên</td></tr><tr><td>invite</td><td>/ɪnˈvaɪt/</td><td>mời, rủ</td></tr><tr><td>prepare</td><td>/prɪˈpeər/</td><td>chuẩn bị</td></tr><tr><td>event</td><td>/ɪˈvent/</td><td>sự kiện</td></tr><tr><td>hold</td><td>/hoʊld/</td><td>cầm, nắm, giữ</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 69,
@@ -2510,7 +2510,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>A. tham dự (đi dự một sự kiện) → Bạn tham dự một bữa tiệc, không tổ chức một bữa tiệc để tham dự</p><p>B. bao gồm (chứa cái gì đó như một phần của tổng thể) → không phù hợp với ý nghĩa</p><p>D. phủ nhận (từ chối hoặc nói điều gì đó không đúng) → hoàn toàn sai trong ngữ cảnh này</p><p>Câu trả lời đúng: C. ăn mừng (để tôn vinh hoặc đánh dấu một sự kiện đặc biệt)</p><p>→ Một bữa tiệc thường được tổ chức để kỷ niệm một dịp quan trọng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> tham dự (đi dự một sự kiện) → Bạn tham dự một bữa tiệc, không tổ chức một bữa tiệc để tham dự</p><p><strong>B.</strong> bao gồm (chứa cái gì đó như một phần của tổng thể) → không phù hợp với ý nghĩa</p><p><strong>D.</strong> phủ nhận (từ chối hoặc nói điều gì đó không đúng) → hoàn toàn sai trong ngữ cảnh này</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Câu trả lời đúng: C. ăn mừng (để tôn vinh hoặc đánh dấu một sự kiện đặc biệt)</p><p>→ Một bữa tiệc thường được tổ chức để kỷ niệm một dịp quan trọng.</p></div>",
           "tags": [
             "[Part 6] Câu hỏi từ vựng"
           ],
@@ -2540,7 +2540,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>A. biểu thị (động từ: có nghĩa hoặc đại diện) → sai phần của lời nói</p><p>B. đáng kể (trạng từ: một cách quan trọng) → không thể bổ nghĩa trực tiếp cho danh từ</p><p>C. ý nghĩa (danh từ: tầm quan trọng) → không thể dùng trước <em>“contribution”</em> Đáp án đúng: D. đáng kể (quan trọng, có ý nghĩa)</p><p>→ Cần một tính từ để miêu tả <em>“contribution.”</em></p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> biểu thị (động từ: có nghĩa hoặc đại diện) → sai phần của lời nói</p><p><strong>B.</strong> đáng kể (trạng từ: một cách quan trọng) → không thể bổ nghĩa trực tiếp cho danh từ</p><p><strong>C.</strong> ý nghĩa (danh từ: tầm quan trọng) → không thể dùng trước “contribution” Đáp án đúng: D. đáng kể (quan trọng, có ý nghĩa)</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>→ Cần một tính từ để miêu tả “contribution.”</p></div>",
           "tags": [
             "[Part 6] Câu hỏi từ loại"
           ],
@@ -2570,7 +2570,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>A. mình (he mình) → ám chỉ người đàn ông thứ ba</p><p>C. mình (họ mình) → không phù hợp khi xưng hô trực tiếp với người đọc</p><p>D. Myself (Bản thân tôi) → ám chỉ người nói chứ không phải người đọc</p><p>Câu trả lời đúng: B. chính bạn (dùng để chỉ người được xưng hô một cách lịch sự)</p><p>→ Đây là cách trang trọng và lịch sự để đề cập trực tiếp đến người đọc (giáo viên).</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dịch Đáp Án</h4><p><strong>A.</strong> mình (he mình) → ám chỉ người đàn ông thứ ba</p><p><strong>C.</strong> mình (họ mình) → không phù hợp khi xưng hô trực tiếp với người đọc</p><p><strong>D.</strong> Myself (Bản thân tôi) → ám chỉ người nói chứ không phải người đọc</p></div><div class=\"cham-jm-sec\"><h4>Giải Thích</h4><p>Câu trả lời đúng: B. chính bạn (dùng để chỉ người được xưng hô một cách lịch sự)</p><p>→ Đây là cách trang trọng và lịch sự để đề cập trực tiếp đến người đọc (giáo viên).</p></div>",
           "tags": [
             "[Part 6] Đại từ & Ngữ pháp"
           ],
@@ -2587,7 +2587,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: justify;\">Brussels, Belgium, August 4th - Speextreme Airways, Belgium's leading airline for the past decade, announced plans to renovate the interior of all their aircraft.</p>\n\n<p style=\"text-align: justify;\">The renovation plan will begin with planes that can seat more than 300 people. The intention of the renovation is to make traveling more enjoyable for travelers. The renovated jets will enable the airline to expand its maximum seating capacity and increase customer satisfaction</p>\n\n<p style=\"text-align: justify;\">The entire renovation process for all jets is expected to last 5 years. However, the order of the renovation is based on seating capacity. Thus, as mentioned, planes that can accommodate a minimum of 300 travelers will be worked on first.</p>\n\n<p style=\"text-align: justify;\">This renovation project will allow Speextreme Airways to become the first airline to install some of the newest technology, which is sure to please travelers.</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>lead</td><td>/liːd/</td><td>dẫn dắt, dẫn đầu</td></tr><tr><td>announce</td><td>/əˈnaʊns/</td><td>công bố, thông báo</td></tr><tr><td>plans</td><td>/plænz/</td><td>kế hoạch, dự định</td></tr><tr><td>renovate</td><td>/ˈrenəveɪt/</td><td>cải tạo, tu sửa</td></tr><tr><td>interior</td><td>/ɪnˈtɪəriər/</td><td>Phần bên trong, nội thất</td></tr><tr><td>renovation</td><td>/ˌrenəˈveɪʃn/</td><td>sự cải tạo, nâng cấp</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 72,
@@ -2611,7 +2611,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bài viết nêu rõ: <em>\"Speextreme Airways… announced plans to renovate the interior of all their aircraft.\"</em> → Mục đích chính là thông báo cho độc giả về kế hoạch cải tạo mới. Nó chủ yếu không phải là quảng cáo, cung cấp lịch sử hoặc giải quyết các nhà đầu tư.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bài viết nêu rõ: \"Speextreme Airways… announced plans to renovate the interior of all their aircraft.\" → Mục đích chính là thông báo cho độc giả về kế hoạch cải tạo mới. Nó chủ yếu không phải là quảng cáo, cung cấp lịch sử hoặc giải quyết các nhà đầu tư.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -2641,7 +2641,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bài viết viết: <em>\"Belgium's leading airline for the past decade.\"</em> → Một thập kỷ bằng 10 năm.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bài viết viết: \"Belgium's leading airline for the past decade.\" → Một thập kỷ bằng 10 năm.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -2671,7 +2671,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bài báo đề cập: <em>\"The intention of the renovation is to make traveling more enjoyable for travelers.\"</em> → Trọng tâm là cải thiện sự thoải mái của hành khách chứ không trực tiếp vào năng lực, thị phần hay duy trì thứ hạng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bài báo đề cập: \"The intention of the renovation is to make traveling more enjoyable for travelers.\" → Trọng tâm là cải thiện sự thoải mái của hành khách chứ không trực tiếp vào năng lực, thị phần hay duy trì thứ hạng.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -2688,7 +2688,7 @@
       "images": [],
       "passageHtml": "<p>Mr. Johnson Trump <br />\n40 East 29th Street <br />\nNew York, NY 10021</p>\n\n<p style=\"text-align: justify;\">Dear Mr. Trump,<br />\nAbove all, congratulations on your acceptance to Park &amp; Brothers Corporation as a full- time strategy consultant, effective Wednesday, August 15th. As a newly hired consultant, Mr. Parker will be providing you with some assistance until you fully adapt to the company. You will be reporting to the head of the consulting department, Kimberly Smith. Your duties as a strategy consultant include assisting senior consultants' work and some simple consulting work with a new company just entering the market.<br />\nYour basic wage is as mentioned on the contract that you signed last week. In addition, depending on the period and performance level of your service, we may increase your salary. As a reminder, basically the company offers you 14 days of paid leave. However, you have the right to claim payment during any leaves other than those 14 days as long as you have a reasonable excuse. Further details will be provided by a staff member from the human resources department during the new employee information session on Friday, August 17th. We are thrilled to have you on as a new consultant at Park &amp; Brothers Corporation and look forward to seeing you soon.</p>\n\n<p style=\"text-align: justify;\">Sincerely yours,<br />\n<br />\nJeff Gallalio<br />\nHead of Human Resources<br />\nPark &amp; Brothers Corporation</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>street</td><td>/striːt/</td><td>đường phố</td></tr><tr><td>above</td><td>/əˈbʌv/</td><td>Ở phía trên (không chạm trực tiếp vào bề mặt)</td></tr><tr><td>full</td><td>/fʊl/</td><td>no, đầy bụng</td></tr><tr><td>strategy</td><td>/ˈstrætədʒi/</td><td>chiến lược</td></tr><tr><td>consultant</td><td>/kənˈsʌltənt/</td><td>chuyên viên tư vấn</td></tr><tr><td>effective</td><td>/ɪˈfektɪv/</td><td>hiệu quả, có hiệu lực</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 75,
@@ -2712,7 +2712,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Bức thư bắt đầu bằng: <em>\"Above all, congratulations on your acceptance to Park &amp; Brothers Corporation…\"</em>. Nó cũng bao gồm các chi tiết về báo cáo, nhiệm vụ, tiền lương và nghỉ phép. → Mục đích chính là thông báo cho ông Trump về việc ông được chấp nhận và cung cấp những thông tin quan trọng về việc gia nhập, không chỉ về lương hay tìm kiếm thông tin.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bức thư bắt đầu bằng: \"Above all, congratulations on your acceptance to Park &amp; Brothers Corporation…\". Nó cũng bao gồm các chi tiết về báo cáo, nhiệm vụ, tiền lương và nghỉ phép. → Mục đích chính là thông báo cho ông Trump về việc ông được chấp nhận và cung cấp những thông tin quan trọng về việc gia nhập, không chỉ về lương hay tìm kiếm thông tin.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -2742,7 +2742,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Thư có chữ ký: <em>\"Jeff Gallalio, Head of Human Resources, Park &amp; Brothers Corporation.\"</em> → Điều này thể hiện rõ anh là người phụ trách nhân sự.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Thư có chữ ký: \"Jeff Gallalio, Head of Human Resources, Park &amp; Brothers Corporation.\" → Điều này thể hiện rõ anh là người phụ trách nhân sự.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -2772,7 +2772,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bức thư có nội dung: <em>\"Further details will be provided by a staff member from the human resources department during the new employee information session on Friday, August 17th.\"</em> Trước đó, nó có đề cập đến chính sách nghỉ phép. → Vì vậy, buổi họp sẽ cung cấp thông tin chi tiết về nghỉ phép và các vấn đề nhân sự khác, không chỉ là lương, mô tả công việc hay trưởng bộ phận.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bức thư có nội dung: \"Further details will be provided by a staff member from the human resources department during the new employee information session on Friday, August 17th.\" Trước đó, nó có đề cập đến chính sách nghỉ phép. → Vì vậy, buổi họp sẽ cung cấp thông tin chi tiết về nghỉ phép và các vấn đề nhân sự khác, không chỉ là lương, mô tả công việc hay trưởng bộ phận.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi suy luận"
           ],
@@ -2789,7 +2789,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: justify;\">Dear Andrew Wilson,<br />\nThis message is to express how much we appreciated your work at the Washington Customer Care Service Department. It is most regrettable that you have to resign due to your family circumstances. I sincerely hope that your father recovers soon.<br />\nIt is, indeed, challenging for me to accept the reality that you are no longer working for me. Thinking of the past, it seems as if all the work we have done together since January has been so successful. We have solved so many customer-related problems that our team was selected as the company's Annual Best Service Provider Team. Furthermore, we were able to create numerous loyal customer groups that were gratified by the services provided by our team, which in return increased the company's sales exponentially. Lastly, your work to create a friendly environment has significantly improved the working efficiency of the department. Even though I am the head of the customer care department, I freely acknowledge how much you accomplished in place of me at times.<br />\nIn short, this year has been exceptionally productive for all of us. You've been a role model for everyone in the department and the department has the highest respect for you.<br />\nPlease feel free to contact me if you wish to be reinstated or just need a friend to reach out to.<br />\nI wish your father a quick recovery!<br />\nBenjamin Warren<br />\nHead of the Customer Care Service Department</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>express</td><td>/ɪkˈspres/</td><td>hỏa tốc, chuyển phát nhanh</td></tr><tr><td>appreciate</td><td>/əˈpriːʃieɪt/</td><td>trân trọng, cảm kích</td></tr><tr><td>department</td><td>/dɪˈpɑːrtmənt/</td><td>phòng ban, bộ phận</td></tr><tr><td>resign</td><td>/rɪˈzaɪn/</td><td>từ chức, xin nghỉ việc</td></tr><tr><td>accept</td><td>/əkˈsept/</td><td>chấp nhận, đồng ý nhận</td></tr><tr><td>together</td><td>/təˈɡeðər/</td><td>cùng nhau, hợp tác</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 78,
@@ -2813,7 +2813,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Thư liên tục ca ngợi việc làm của ông Wilson: <em>\"You've been a role model for everyone in the department and the department has the highest respect for you.\"</em> → Mục đích chính là thể hiện sự đánh giá cao chứ không phải để thuyết phục hay sa thải ông.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Thư liên tục ca ngợi việc làm của ông Wilson: \"You've been a role model for everyone in the department and the department has the highest respect for you.\" → Mục đích chính là thể hiện sự đánh giá cao chứ không phải để thuyết phục hay sa thải ông.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -2843,7 +2843,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bức thư viết: <em>\"Please feel free to contact me if you wish to be reinstated or just need a friend to reach out to.\"</em> → Điều này không có nghĩa là anh ấy có ý định quay lại, chỉ đó là một lựa chọn. Các phương án khác (A, B, D) đều được nêu rõ ràng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bức thư viết: \"Please feel free to contact me if you wish to be reinstated or just need a friend to reach out to.\" → Điều này không có nghĩa là anh ấy có ý định quay lại, chỉ đó là một lựa chọn. Các phương án khác (A, B, D) đều được nêu rõ ràng.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi NOT / TRUE"
           ],
@@ -2873,7 +2873,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Văn bản có nội dung: <em>\"we were able to create numerous loyal customer groups that were gratified by the services provided by our team, which in return increased the company's sales exponentially.\"</em> → Điều này cho thấy anh ấy đã góp phần tăng trưởng doanh số bán hàng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản có nội dung: \"we were able to create numerous loyal customer groups that were gratified by the services provided by our team, which in return increased the company's sales exponentially.\" → Điều này cho thấy anh ấy đã góp phần tăng trưởng doanh số bán hàng.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -2903,7 +2903,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bức thư viết: <em>\"It is, indeed, challenging for me to accept the reality that you are no longer working for me.\"</em> → Điều này thể hiện rõ sự thất vọng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bức thư viết: \"It is, indeed, challenging for me to accept the reality that you are no longer working for me.\" → Điều này thể hiện rõ sự thất vọng.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi suy luận"
           ],
@@ -2920,7 +2920,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: center;\"><strong><span style=\"font-size:16px;\">Attention Modern Art Fans!</span></strong><br />\nAn exhibition of modern artwork portraying the reality of the 21st century!</p>\n\n<p style=\"text-align: justify;\">The exhibition is hosting Francesco Lavazza's work of art, a renowned modern artist from Spain. Although he is French by origin, he was raised and educated in Spain, where he first found his talent as an artist. When he was 15, his paintings captured the world's attention, with people calling him an &quot;artiste talentueux,&quot; or a very gifted artist. When he gained more fame, he began traveling the world looking for new inspiration vision for his work. Collectors of Lavazza's works have given consent to display their collections during the exhibition.</p>\n\n<p style=\"text-align: center;\"><u>Location</u><br />\nModern Artwork Exhibition<br />\n525 Harvard Avenue, Boston, MA <br />\n1st Floor of the Boston Art Center</p>\n\n<p style=\"text-align: center;\"><u>Exhibition Hours</u><br />\nAugust 1st to August 31st <br />\nMonday-Friday: 9:00 am to 7:00 pm <br />\nSaturday: 12:00 pm to 4:00 pm <br />\nSunday: Closed<br />\n<em>Note that the exhibition hours are different from the Boston Art Center's hours.<br />\nThe exhibition will open an hour later and close an hour earlier than the Boston Art Center.</em><br />\n<u>Admission Fees</u><br />\nOnline purchases available at www.bostonartcenter.com for $50.00 <br />\n(Tickets can be picked up at the entrance. Please bring valid ID.) <br />\nTickets can be purchased by phone at 617-298-1921. <br />\nTickets purchased at the exhibition are $75.00.<br />\n<em>Recommendation: Purchase tickets online or by phone to receive a discount.</em><br />\nFor other service matters or inquiries, contact the Boston Art Center at 212-244-5151.</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>modern</td><td>/ˈmɒdn/</td><td>hiện đại</td></tr><tr><td>fan</td><td>/fæn/</td><td>cái quạt (máy)</td></tr><tr><td>exhibition</td><td>/ˌeksɪˈbɪʃn/</td><td>cuộc triển lãm</td></tr><tr><td>artwork</td><td>/ˈɑːrtwɜːrk/</td><td>tác phẩm nghệ thuật</td></tr><tr><td>renowned</td><td>/rɪˈnaʊnd/</td><td>nổi tiếng, lừng danh</td></tr><tr><td>artist</td><td>/ˈɑːrtɪst/</td><td>họa sĩ, nghệ sĩ</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 82,
@@ -2944,7 +2944,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Văn bản mở đầu bằng <em>\"An exhibition of modern artwork portraying the reality of the 21st century!\"</em> và liên tục đề cập đến các tác phẩm của Lavazza đang được trưng bày. Mục đích chính là quảng bá triển lãm chứ không chỉ thông tin về nghệ sĩ hay trung tâm nghệ thuật.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản mở đầu bằng \"An exhibition of modern artwork portraying the reality of the 21st century!\" và liên tục đề cập đến các tác phẩm của Lavazza đang được trưng bày. Mục đích chính là quảng bá triển lãm chứ không chỉ thông tin về nghệ sĩ hay trung tâm nghệ thuật.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -2974,7 +2974,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Đoạn văn có nội dung: <em>\"people calling him an 'artiste talentueux,' or a very gifted artist.\"</em> → Chính người khác gọi anh ấy như vậy chứ không phải chính anh ấy. Các phương án khác (A, B, D) đều được đề cập rõ ràng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Đoạn văn có nội dung: \"people calling him an 'artiste talentueux,' or a very gifted artist.\" → Chính người khác gọi anh ấy như vậy chứ không phải chính anh ấy. Các phương án khác (A, B, D) đều được đề cập rõ ràng.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi NOT / TRUE"
           ],
@@ -3004,7 +3004,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Văn bản có nội dung: <em>\"Recommendation: Purchase tickets online or by phone to receive a discount.\"</em> → Điều này khuyến nghị rõ ràng việc mua hàng trực tuyến hoặc qua điện thoại, không nên gặp trực tiếp.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản có nội dung: \"Recommendation: Purchase tickets online or by phone to receive a discount.\" → Điều này khuyến nghị rõ ràng việc mua hàng trực tuyến hoặc qua điện thoại, không nên gặp trực tiếp.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3034,7 +3034,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Văn bản cho biết: <em>\"Note that the exhibition hours are different from the Boston Art Center's hours. The exhibition will open an hour later and close an hour earlier than the Boston Art Center.\"</em> → Điều này hỗ trợ trực tiếp tùy chọn D.</p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản cho biết: \"Note that the exhibition hours are different from the Boston Art Center's hours. The exhibition will open an hour later and close an hour earlier than the Boston Art Center.\" → Điều này hỗ trợ trực tiếp tùy chọn D.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -3051,7 +3051,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: center;\"><strong>MEMO</strong></p>\n\n<p>To: All employees<br />\nFrom: Eric Dash, product design team<br />\nDate: December 12<br />\nSubject: Request for product design idea</p>\n\n<p style=\"text-align: justify;\">The product design team welcomes your ideas regarding the design of new products. If you want to send us your ideas, and we hope you do, we simply request that you send them to us via email. You cannot submit an idea from someone else, though. The idea must be an original creation of the individual who signs the disclosure form and the signee must have the exclusive right to submit the idea to our company. When your idea is successfully submitted, we will conduct a preliminary evaluation on your submission. Following the preliminary evaluation, if we are interested in pursuing your project, you will be given financial compensation matching the quality of the idea. Once your idea is accepted, your submission and its content will automatically become the property of the product design team.<br />\nPlease contact me if you would like me to send you more information on submission guidelines. We look forward to your participation!</p>\n\n<hr />\n<p style=\"text-align: justify;\">To: Eric Dash<br />\nFrom: Jackie Calmes <br />\nDate: December 13<br />\nSubject: Re: Request for product design idea</p>\n\n<p style=\"text-align: justify;\">As a product development team manager, I am very interested in design and am sending you a draft of my idea in the enclosed attachment. I would like to talk with you more in detail if your team is interested in developing my idea. Please contact me at extension 539 at your earliest convenience.</p>\n\n<p style=\"text-align: justify;\">Sincerely,<br />\nJackie Calmes</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>memo</td><td>/ˈmemoʊ/</td><td>bản ghi nhớ nội bộ</td></tr><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên</td></tr><tr><td>product</td><td>/ˈprɒdʌkt/</td><td>sản phẩm</td></tr><tr><td>design</td><td>/dɪˈzaɪn/</td><td>Bản thiết kế, mẫu phác thảo</td></tr><tr><td>request</td><td>/rɪˈkwest/</td><td>yêu cầu</td></tr><tr><td>idea</td><td>/aɪˈdiː.ə/</td><td>ý tưởng, ý kiến</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 86,
@@ -3075,7 +3075,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Bản ghi nhớ bắt đầu: <em>\"The product design team welcomes your ideas regarding the design of new products. If you want to send us your ideas, and we hope you do, we simply request that you send them to us via email.\"</em> → Điều này thể hiện bản ghi nhớ khuyến khích nhân viên đưa ra ý tưởng.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bản ghi nhớ bắt đầu: \"The product design team welcomes your ideas regarding the design of new products. If you want to send us your ideas, and we hope you do, we simply request that you send them to us via email.\" → Điều này thể hiện bản ghi nhớ khuyến khích nhân viên đưa ra ý tưởng.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -3105,7 +3105,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Bản ghi nhớ nêu rõ: <em>\"if we are interested in pursuing your project, you will be given financial compensation matching the quality of the idea.\"</em> → Điều này hỗ trợ trực tiếp cho việc bồi thường tài chính.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bản ghi nhớ nêu rõ: \"if we are interested in pursuing your project, you will be given financial compensation matching the quality of the idea.\" → Điều này hỗ trợ trực tiếp cho việc bồi thường tài chính.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3135,7 +3135,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Bản ghi nhớ ghi rõ: <em>\"You cannot submit an idea from someone else, though. The idea must be an original creation of the individual who signs the disclosure form.\"</em></p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Bản ghi nhớ ghi rõ: \"You cannot submit an idea from someone else, though. The idea must be an original creation of the individual who signs the disclosure form.\"</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -3165,7 +3165,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Trong thư trả lời của mình, cô ấy nói: <em>\"I am very interested in design and am sending you a draft of my idea in the enclosed attachment.\"</em> → Cô ấy là nhân viên đưa ra ý tưởng của riêng mình, không phải là freelancer hay thành viên nhóm thiết kế.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Trong thư trả lời của mình, cô ấy nói: \"I am very interested in design and am sending you a draft of my idea in the enclosed attachment.\" → Cô ấy là nhân viên đưa ra ý tưởng của riêng mình, không phải là freelancer hay thành viên nhóm thiết kế.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3195,7 +3195,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Jackie viết: <em>\"I would like to talk with you more in detail if your team is interested in developing my idea.\"</em> → Điều này cho thấy cô ấy muốn xác nhận xem ý tưởng của cô ấy có đáp ứng được yêu cầu hay không và liệu nhóm có quan tâm hay không.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Jackie viết: \"I would like to talk with you more in detail if your team is interested in developing my idea.\" → Điều này cho thấy cô ấy muốn xác nhận xem ý tưởng của cô ấy có đáp ứng được yêu cầu hay không và liệu nhóm có quan tâm hay không.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3212,7 +3212,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: center;\"><strong>APPLICATIONS FOR CAPETECH INTERNSHIP PROGRAM NOW OPEN!</strong></p>\n\n<p style=\"text-align: justify;\">Cape Technology Solutions Ltd. is a specialized software development business that focuses on building, deploying and maintaining user-friendly applications for our customers. At Capetech, we consider our employees to be our greatest asset and vital to the company's future.<br />\nThe Capetech Internship Program is a 12-month intensive development program commencing in September each year. This program allows you to gain valuable work experience and theoretical training, while also earning a modest salary. The Capetech Internship Program is your chance to build the foundation for a successful career in the IT industry. Upon completion of the program, successful interns may have the opportunity to gain permanent employment within the company based upon their performance during the course of the internship.<br />\nApplicants must be in possession of a completed IT-related degree, with preference given to those who have previous IT-related working experience, though this is not required. Also, preference will be given to disabled applicants.<br />\nTo apply, complete the application form and submit it with your resume to recruitment@ capetech.com. Applicants will be asked to come in and complete a written technical assessment. If successful, they will be invited to attend an interview with one of our Development Managers. Successful candidates will then be sent an offer to take part in the Capetech Internship Program.</p>\n\n<hr />\n<p>To: recruitment@capetech.com<br />\nFrom: andrew@aliban.com<br />\nDate: July 20<br />\nRe: Internship opportunity</p>\n\n<p>To whom it may concern,</p>\n\n<p style=\"text-align: justify;\">My name is Andrew Martin and this e-mail is in regard to the Capetech Internship Program that was advertised on lookforintership.com. I am hereby applying for the Capetech Internship Program. I graduated from State University in June with a bachelor's degree in computer science and am interested in opportunities in the IT industry. At college, I worked in the Earth and Planetary Science Department to create a graphic user-interfacing software for viewing data sent by space. I have also worked as an intern with Lorel Imaging Systems for the past two summers in their software engineering department. This experience would be applicable to the creation of the type of user-friendly software that you are interested in.</p>\n\n<p style=\"text-align: justify;\">I believe my training has given me the skills to make me a valuable contributor, and the skills and experience I have to offer would be very useful for Capetech. If you wish to contact me, I can be reached by phone at 908-3433 or at the e-mail address above. I look forward to hearing from you.</p>\n\n<p style=\"text-align: justify;\">Sincerely,</p>\n\n<p style=\"text-align: justify;\">Andrew Martin</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>application</td><td>/ˌæplɪˈkeɪʃn/</td><td>đơn đăng ký, hồ sơ xin việc</td></tr><tr><td>program</td><td>/ˈproʊɡræm/</td><td>chương trình, lịch trình sự kiện</td></tr><tr><td>software</td><td>/ˈsɔːftwer/</td><td>phần mềm</td></tr><tr><td>development</td><td>/dɪˈveləpmənt/</td><td>sự phát triển</td></tr><tr><td>business</td><td>/ˈbɪz.nɪs/</td><td>công việc kinh doanh, doanh nghiệp</td></tr><tr><td>consider</td><td>/kənˈsɪdər/</td><td>cân nhắc, xem xét kỹ lưỡng trước khi quyết định</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 91,
@@ -3236,7 +3236,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Dòng chữ có nội dung: <em>\"Cape Technology Solutions Ltd. is a specialized software development business that focuses on building, deploying and maintaining user-friendly applications for our customers.\"</em> → Điều này cho thấy rõ đây là một công ty phát triển phần mềm.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Dòng chữ có nội dung: \"Cape Technology Solutions Ltd. is a specialized software development business that focuses on building, deploying and maintaining user-friendly applications for our customers.\" → Điều này cho thấy rõ đây là một công ty phát triển phần mềm.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3266,7 +3266,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Nội dung: <em>\"Applicants must be in possession of a completed IT-related degree, with preference given to those who have previous IT-related working experience, though this is not required.\"</em> → Yêu cầu có bằng cấp liên quan đến CNTT.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Nội dung: \"Applicants must be in possession of a completed IT-related degree, with preference given to those who have previous IT-related working experience, though this is not required.\" → Yêu cầu có bằng cấp liên quan đến CNTT.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3296,7 +3296,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Văn bản có nội dung: <em>\"If successful, they will be invited to attend an interview with one of our Development Managers.\"</em> → Điều này ngụ ý rằng cuộc phỏng vấn được thực hiện trực tiếp chứ không phải qua điện thoại.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản có nội dung: \"If successful, they will be invited to attend an interview with one of our Development Managers.\" → Điều này ngụ ý rằng cuộc phỏng vấn được thực hiện trực tiếp chứ không phải qua điện thoại.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi NOT / TRUE"
           ],
@@ -3326,7 +3326,7 @@
             }
           ],
           "answer": "A",
-          "explanation": "<p>Andrew viết: <em>\"I graduated from State University in June with a bachelor's degree in computer science\"</em> và <em>\"I have also worked as an intern with Lorel Imaging Systems for the past two summers in their software engineering department.\"</em> → Điều này cho thấy anh ấy có kiến ​​thức và kỹ năng liên quan về khoa học máy tính.</p><p><strong>→ Đáp án đúng là (A).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Andrew viết: \"I graduated from State University in June with a bachelor's degree in computer science\" và \"I have also worked as an intern with Lorel Imaging Systems for the past two summers in their software engineering department.\" → Điều này cho thấy anh ấy có kiến ​​thức và kỹ năng liên quan về khoa học máy tính.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3356,7 +3356,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Đoạn văn có nội dung: <em>\"successful interns may have the opportunity to gain permanent employment within the company based upon their performance during the course of the internship.\"</em> → Ở đây, <em>“performance”</em> đề cập đến việc họ đạt được hoặc thực hiện nhiệm vụ tốt như thế nào, nên nghĩa gần nhất là thành tích.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Đoạn văn có nội dung: \"successful interns may have the opportunity to gain permanent employment within the company based upon their performance during the course of the internship.\" → Ở đây, “performance” đề cập đến việc họ đạt được hoặc thực hiện nhiệm vụ tốt như thế nào, nên nghĩa gần nhất là thành tích.</p></div>",
           "tags": [
             "[Part 7] Từ vựng đồng nghĩa"
           ],
@@ -3373,7 +3373,7 @@
       "images": [],
       "passageHtml": "<p style=\"text-align: center;\"><strong>Opening of a Benjamin Torown Music Academy!</strong></p>\n\n<p style=\"text-align: center;\">270 South Bay Rd. Virginia, DC 71293</p>\n\n<p style=\"text-align: justify;\">The well-known conductor Benjamin Torown is back in town! After his farewell orchestra last month in Milan, Italy, he came back to home to open up his own music academy. He says that the 'opening of his own academy is to fulfill his ultimate goal, which is to cultivate as many gifted musicians as possible.&quot;</p>\n\n<p>The following classes are available:</p>\n\n<p>- Conducting Class: Mondays and Fridays from 2 p.m. to 7 p.m., Room #1</p>\n\n<p>    + Tuition Fee: $250 per month</p>\n\n<p>- Orchestra Class: Tuesday-Thursday from 9 a.m. to 3 p.m., Room #1</p>\n\n<p>    + Tuition Fee: $200 per month</p>\n\n<p>- Private Lesson: Saturdays and Sundays from 2 p.m. to 5 p.m., Room #3</p>\n\n<p>    + Tuition Fee: $100 per week</p>\n\n<p>- Consulting Service: $40 per hour</p>\n\n<p style=\"text-align: center;\">  Monday         9:00 a.m. - 11:00 a.m</p>\n\n<p style=\"text-align: center;\">   Tuesday           4:00 p.m. - 6:00 p.m.</p>\n\n<p style=\"text-align: center;\">Wednesday        No Service Hours</p>\n\n<p style=\"text-align: center;\">    Thursday          4:00 p.m. - 5:00 p.m.</p>\n\n<p style=\"text-align: center;\">        Friday               9:00 a.m. - 12:00 p.m. </p>\n\n<p style=\"text-align: center;\">     Saturday-Sunday                    Closed</p>\n\n<p style=\"text-align: justify;\">Please be advised that there is limited amount of space available for each class. Visit our academy or e-mail me at martinluke@musicacademy.com to reserve your spot as soon as possible. Furthermore, it is suggested that you receive some consulting before registering for a class.</p>\n\n<p>Hope to see you all soon!</p>\n\n<hr />\n<p>To: omarhussein@musiclover.com</p>\n\n<p>From: martinluke@musicacademy.com</p>\n\n<p>Subject: Orchestra Class full</p>\n\n<p>Dear Mr. Omar Hussein,</p>\n\n<p style=\"text-align: justify;\">Thank you for your e-mail application sent on the 10th of August.</p>\n\n<p style=\"text-align: justify;\">Unfortunately, the class you are interested in has already been filled up by other students. Due to the limited space availability, I accepted students in order of their submitted applications. However, there are still places available for the conducting class and for private lessons. Keep in mind that many musicians in the orchestra class become a conductor. If you are interested in becoming a conductor, please visit the academy during the consulting hours for more details so that we can decide whether you are suitable for the conducting class or a private lesson.</p>\n\n<p style=\"text-align: justify;\">I sincerely regret that the academy is not able to provide you with a space for the requested class and hope to see you soon during the consulting service hours.</p>\n\n<p>Sincerely,</p>\n\n<p>Martin Luke</p>",
       "transcriptHtml": "",
-      "explanationHtml": "",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>conductor</td><td>/kənˈdʌktər/</td><td>nhân viên thực thi nhiệm vụ trên tàu (soát vé, điều hành)</td></tr><tr><td>last</td><td>/lɑːst/</td><td>lần cuối cùng, gần đây nhất</td></tr><tr><td>milan</td><td>/mɪˈlæn/</td><td>thành phố Milan (Ý)</td></tr><tr><td>musician</td><td>/mjuˈzɪʃn/</td><td>nhạc công</td></tr><tr><td>possible</td><td>/ˈpɒsəbl/</td><td>khả thi, có thể</td></tr><tr><td>following</td><td>/ˈfɑːloʊɪŋ/</td><td>ngay sau khi</td></tr></tbody></table></div>",
       "questions": [
         {
           "num": 96,
@@ -3397,7 +3397,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Văn bản có nội dung: <em>\"After his farewell orchestra last month in Milan, Italy, he came back to home to open up his own music academy.\"</em> → Mục đích là quảng cáo về học viện và các lớp học của học viện.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Văn bản có nội dung: \"After his farewell orchestra last month in Milan, Italy, he came back to home to open up his own music academy.\" → Mục đích là quảng cáo về học viện và các lớp học của học viện.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi ý chính / Mục đích"
           ],
@@ -3427,7 +3427,7 @@
             }
           ],
           "answer": "C",
-          "explanation": "<p>Nội dung: <em>\"Furthermore, it is suggested that you receive some consulting before registering for a class.\"</em> → Nên tư vấn trước khi chọn lớp.</p><p><strong>→ Đáp án đúng là (C).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Nội dung: \"Furthermore, it is suggested that you receive some consulting before registering for a class.\" → Nên tư vấn trước khi chọn lớp.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
@@ -3457,7 +3457,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Dòng chữ có nội dung: <em>\"After his farewell orchestra last month in Milan, Italy...\"</em> → Ở đây, <em>“farewell”</em> đề cập đến buổi biểu diễn cuối cùng của dàn nhạc trước khi rời đi, nghĩa là tạm biệt.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Dòng chữ có nội dung: \"After his farewell orchestra last month in Milan, Italy...\" → Ở đây, “farewell” đề cập đến buổi biểu diễn cuối cùng của dàn nhạc trước khi rời đi, nghĩa là tạm biệt.</p></div>",
           "tags": [
             "[Part 7] Từ vựng đồng nghĩa"
           ],
@@ -3487,7 +3487,7 @@
             }
           ],
           "answer": "D",
-          "explanation": "<p>Email có nội dung: <em>\"Unfortunately, the class you are interested in has already been filled up by other students.\"</em> → Anh ấy không thể tham gia lớp học dàn nhạc vì đã kín chỗ.</p><p><strong>→ Đáp án đúng là (D).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Email có nội dung: \"Unfortunately, the class you are interested in has already been filled up by other students.\" → Anh ấy không thể tham gia lớp học dàn nhạc vì đã kín chỗ.</p></div>",
           "tags": [
             "[Part 7] Câu hỏi suy luận"
           ],
@@ -3517,7 +3517,7 @@
             }
           ],
           "answer": "B",
-          "explanation": "<p>Quảng cáo có nội dung: <em>\"Orchestra Class: Tuesday-Thursday from 9 a.m. to 3 p.m., Room #1 + Tuition Fee: $200 per month\"</em> → Lớp học dàn nhạc có giá 200 USD mỗi tháng.</p><p><strong>→ Đáp án đúng là (B).</strong></p>",
+          "explanation": "<div class=\"cham-jm-sec\"><h4>Dẫn Chứng &amp; Giải Thích</h4><p>Quảng cáo có nội dung: \"Orchestra Class: Tuesday-Thursday from 9 a.m. to 3 p.m., Room #1 + Tuition Fee: $200 per month\" → Lớp học dàn nhạc có giá 200 USD mỗi tháng.</p></div>",
           "tags": [
             "[Part 7] Tìm thông tin chi tiết"
           ],
