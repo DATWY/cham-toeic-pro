@@ -2021,7 +2021,7 @@ class ChamTestCenter {
       eliminations: resumeDraft?.eliminations ? { ...resumeDraft.eliminations } : {},
       flags: resumeDraft?.flags ? { ...resumeDraft.flags } : {},
       highlights: resumeDraft?.highlights ? { ...resumeDraft.highlights } : {},
-      revealedGroups: {}, // { [groupIdx]: true } for instant check in Practice
+      revealedGroups: resumeDraft?.revealedGroups ? { ...resumeDraft.revealedGroups } : {}, // { [groupIdx]: true } locked after check in Practice
       detailExplGroups: {}, // { [groupIdx]: true } for expanding detailed explanations in Practice
       peekGroups: {}, // { [groupIdx]: true } for Part 1/2 spoken text peek in Practice
       submittedResult: null
@@ -2605,7 +2605,8 @@ class ChamTestCenter {
       answers: this.session.answers,
       eliminations: this.session.eliminations,
       flags: this.session.flags,
-      highlights: this.session.highlights || {}
+      highlights: this.session.highlights || {},
+      revealedGroups: this.session.revealedGroups || {}
     });
   }
 
@@ -3433,14 +3434,14 @@ class ChamTestCenter {
                   : rawOptText;
 
                 return `
-                  <div class="cham-opt-row ${selected && !isGroupRevealed ? "is-selected" : ""} ${isRight ? "is-correct" : ""} ${isWrong ? "is-wrong" : ""} ${isElim ? "is-eliminated" : ""}"
-                       data-cham-q="${q.num}" data-cham-choice="${opt.choice}" title="Chuột trái để chọn · Chuột phải hoặc bấm ⊘ để gạch loại trừ">
-                    <input type="radio" name="cham_q_${q.num}" value="${opt.choice}" ${selected ? "checked" : ""} ${isReview ? "disabled" : ""} tabindex="-1" />
+                  <div class="cham-opt-row ${isGroupRevealed ? "is-locked" : ""} ${selected && !isGroupRevealed ? "is-selected" : ""} ${isRight ? "is-correct" : ""} ${isWrong ? "is-wrong" : ""} ${isElim ? "is-eliminated" : ""}"
+                       data-cham-q="${q.num}" data-cham-choice="${opt.choice}" ${isGroupRevealed ? 'aria-disabled="true"' : ""} title="${isGroupRevealed ? "Đáp án đã khóa sau khi kiểm tra" : "Chuột trái để chọn · Chuột phải hoặc bấm ⊘ để gạch loại trừ"}">
+                    <input type="radio" name="cham_q_${q.num}" value="${opt.choice}" ${selected ? "checked" : ""} ${isGroupRevealed ? "disabled" : ""} tabindex="-1" />
                     <span class="cham-opt-letter">${opt.choice}</span>
                     ${isBlindListening
                       ? `<span class="opt-blind-placeholder" style="flex: 1;">Chọn phương án (${opt.choice})</span><span class="cham-opt-text" style="display: none;"></span>`
                       : `<span class="cham-opt-text">${escHtml(dispText)}</span>`}
-                    ${!isReview ? `
+                    ${!isGroupRevealed ? `
                       <button type="button" class="cham-elim-btn" data-elim-q="${q.num}" data-elim-choice="${opt.choice}" title="Gạch loại trừ đáp án ${opt.choice}" aria-label="Loại trừ đáp án ${opt.choice}">${CHAM_SVG.ban}</button>
                     ` : ""}
                   </div>
@@ -3512,10 +3513,10 @@ class ChamTestCenter {
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 13px 16px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-xs);">
           <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 500;">
             ${!isGroupRevealed
-              ? "Đang ở chế độ Luyện tập: bấm kiểm tra để xem Đúng / Sai ngay."
+              ? "Đang ở chế độ Luyện tập: bấm Kiểm tra đáp án (hoặc phím Enter) để xem Đúng / Sai ngay."
               : (isDetailExplOpen
-                ? "Đang hiển thị bản dịch và giải thích chi tiết."
-                : "Đã kiểm tra Đúng / Sai. Bấm Giải chi tiết nếu muốn xem bản dịch &amp; lời giải.")}
+                ? "Đáp án đã khóa. Đang hiển thị bản dịch và giải thích chi tiết."
+                : "Đã kiểm tra &amp; khóa đáp án. Bấm Giải chi tiết nếu muốn xem bản dịch &amp; lời giải.")}
           </span>
           <div style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             ${isGroupRevealed && hasAnyGroupExpl ? `
@@ -3524,9 +3525,16 @@ class ChamTestCenter {
                 <span>${isDetailExplOpen ? "Ẩn giải chi tiết" : "Giải chi tiết"}</span>
               </button>
             ` : ""}
-            <button type="button" class="cham-btn ${isGroupRevealed ? "" : "cham-btn-primary"}" id="cham-instant-check-btn" title="${isGroupRevealed ? "Ẩn đáp án (Phím Enter hoặc K)" : "Kiểm tra đáp án ngay (Phím Enter hoặc K)"}">
-              ${isGroupRevealed ? "Ẩn đáp án" : "✓ Kiểm tra đáp án"}
-            </button>
+            ${isGroupRevealed ? `
+              <button type="button" class="cham-btn" id="cham-instant-check-btn" disabled aria-disabled="true" title="Đáp án đã được kiểm tra và khóa cứng, không thể sửa lại" style="opacity: 0.72; cursor: not-allowed;">
+                ${getIcon("lock", 14)}
+                <span>Đã khóa đáp án</span>
+              </button>
+            ` : `
+              <button type="button" class="cham-btn cham-btn-primary" id="cham-instant-check-btn" title="Kiểm tra đáp án ngay (Phím Enter hoặc K)">
+                ✓ Kiểm tra đáp án
+              </button>
+            `}
           </div>
         </div>
       ` : ""}
@@ -4814,9 +4822,11 @@ class ChamTestCenter {
       } else if (!isReview && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if ((lowerKey === "k" || (e.key === "Enter" && !e.shiftKey)) && this.session?.mode === "practice") {
           const checkBtn = this.rootEl?.querySelector("#cham-instant-check-btn");
-          if (checkBtn) {
+          if (checkBtn && !checkBtn.disabled && !this.session.revealedGroups[this.session.groupIdx]) {
             e.preventDefault();
             checkBtn.click();
+          } else if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
           }
           return;
         }
@@ -4840,6 +4850,7 @@ class ChamTestCenter {
           return;
         }
         if (curGroup && (curGroup.questions || []).length >= 1) {
+          if (this.session.revealedGroups[this.session.groupIdx]) return;
           const keyMap = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
           const ch = keyMap[lowerKey];
           if (ch) {
@@ -4964,6 +4975,7 @@ class ChamTestCenter {
 
   toggleElimination(qNum, choice, rowEl) {
     if (!this.session || !qNum || !choice) return;
+    if (this.session.revealedGroups?.[this.session.groupIdx]) return;
     if (!this.session.eliminations[qNum]) this.session.eliminations[qNum] = [];
     const arr = this.session.eliminations[qNum];
     const idx = arr.indexOf(choice);
@@ -6106,32 +6118,28 @@ class ChamTestCenter {
         });
       });
 
-      // Instant Check in Practice (shows Right/Wrong only; preserves audio position/playback)
+      // Instant Check in Practice (one-way check & hard-lock answer; preserves audio playback)
       const toggleInstantReveal = () => {
         const gIdx = this.session.groupIdx;
-        const nextVal = !this.session.revealedGroups[gIdx];
-        this.session.revealedGroups[gIdx] = nextVal;
-        if (!nextVal && this.session.detailExplGroups) {
-          this.session.detailExplGroups[gIdx] = false;
-        }
-        if (nextVal) {
-          const curGrp = this.session.groups?.[gIdx];
-          let changed = false;
-          let graduated = 0;
-          (curGrp?.questions || []).forEach((q) => {
-            const uAns = this.session.answers[q.num];
-            if (uAns) {
-              const res = this.recordMistakeOrMastery(q, curGrp.part, uAns, this.session, curGrp.sourceTitle || this.session.title);
-              if (res !== "none") changed = true;
-              if (res === "graduated") graduated++;
-            }
-          });
-          if (changed) {
-            saveMistakeVault(this.mistakeVault);
-            this.onHistoryUpdated();
-            if (graduated > 0) {
-              showToast(`Đã vượt qua ${graduated} câu sai cũ và xóa khỏi Kho câu sai!`, "success");
-            }
+        if (this.session.revealedGroups[gIdx]) return; // Already checked & locked
+        this.session.revealedGroups[gIdx] = true;
+        this.persistCurrentDraft();
+        const curGrp = this.session.groups?.[gIdx];
+        let changed = false;
+        let graduated = 0;
+        (curGrp?.questions || []).forEach((q) => {
+          const uAns = this.session.answers[q.num];
+          if (uAns) {
+            const res = this.recordMistakeOrMastery(q, curGrp.part, uAns, this.session, curGrp.sourceTitle || this.session.title);
+            if (res !== "none") changed = true;
+            if (res === "graduated") graduated++;
+          }
+        });
+        if (changed) {
+          saveMistakeVault(this.mistakeVault);
+          this.onHistoryUpdated();
+          if (graduated > 0) {
+            showToast(`Đã vượt qua ${graduated} câu sai cũ và xóa khỏi Kho câu sai!`, "success");
           }
         }
         this.rerenderPreservingAudio();
@@ -6215,16 +6223,13 @@ class ChamTestCenter {
         root.querySelectorAll(".cham-opt-row").forEach((row) => {
           row.addEventListener("click", (e) => {
             if (e.target.closest(".cham-elim-btn")) return;
+            // Hard-lock answers once checked in Practice mode
+            if (this.session.revealedGroups[this.session.groupIdx]) return;
             const qNum = Number(row.dataset.chamQ);
             const choice = row.dataset.chamChoice;
             this.session.answers[qNum] = choice;
             this.focusedQNum = qNum;
             this.persistCurrentDraft();
-
-            if (this.session.revealedGroups[this.session.groupIdx]) {
-              this.rerenderPreservingAudio();
-              return;
-            }
 
             // Fast DOM update without interrupting audio!
             const card = row.closest(".cham-q-card");

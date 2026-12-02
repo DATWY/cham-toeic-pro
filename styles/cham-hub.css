@@ -1629,9 +1629,13 @@ body.is-cham-runner-active #cham-hub-root {
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.cham-opt-row:hover {
+.cham-opt-row:not(.is-locked):hover {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.cham-opt-row.is-locked {
+  cursor: default;
 }
 
 .cham-opt-row input[type="radio"] {

@@ -629,9 +629,13 @@
   gap: 9px;
 }
 
-.opt-label:hover {
+.opt-label:not(.is-locked):hover {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.opt-label.is-locked {
+  cursor: default;
 }
 
 .opt-label input {

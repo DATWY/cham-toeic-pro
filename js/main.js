@@ -12,7 +12,7 @@ import { TranscriptSync } from "./transcriptSync.js?v=30.1";
 import { ExamSimulator } from "./examSimulator.js?v=30.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=30.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=32.2";
+import { initChamTestCenter } from "./chamTestCenter.js?v=32.3";
 import { initMaterialsCenter } from "./materialsCenter.js?v=30.1";
 import { initDashboardAndPractice } from "./dashboardPractice.js?v=31.0";
 import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=31.0";
@@ -1684,7 +1684,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=32.2", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=32.3", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }
@@ -4281,6 +4281,7 @@ function renderQuestionsHTML(talk, talkKey, isExamMode) {
         <div class="options-list">
           ${q.options.map((opt) => {
             const isCheckedOpt = userAns === opt.choice;
+            const isLockedOpt = state.mode === "practice" && isChecked;
             const isRight = isRevealed && opt.choice === q.answer;
             const isWrong = isRevealed && isCheckedOpt && opt.choice !== q.answer;
             const eliminated = isEliminated.includes(opt.choice);
@@ -4290,13 +4291,15 @@ function renderQuestionsHTML(talk, talkKey, isExamMode) {
               : applyHighlights(opt.text, userHighlights);
 
             return `
-              <label class="opt-label ${isRight ? 'is-correct' : ''} ${isWrong ? 'is-wrong' : ''} ${eliminated ? 'is-eliminated' : ''}" data-testid="${testId}" data-q="${q.num}" data-choice="${opt.choice}" title="Chuột phải hoặc bấm nút bên phải để gạch loại trừ">
-                <input type="radio" name="q_${q.num}" value="${opt.choice}" ${isCheckedOpt ? 'checked' : ''} />
+              <label class="opt-label ${isLockedOpt ? 'is-locked' : ''} ${isRight ? 'is-correct' : ''} ${isWrong ? 'is-wrong' : ''} ${eliminated ? 'is-eliminated' : ''}" data-testid="${testId}" data-q="${q.num}" data-choice="${opt.choice}" ${isLockedOpt ? 'aria-disabled="true"' : ''} title="${isLockedOpt ? 'Đáp án đã khóa sau khi kiểm tra' : 'Chuột phải hoặc bấm nút bên phải để gạch loại trừ'}">
+                <input type="radio" name="q_${q.num}" value="${opt.choice}" ${isCheckedOpt ? 'checked' : ''} ${isLockedOpt ? 'disabled' : ''} />
                 <span class="opt-key">${opt.choice}</span>
                 <span class="opt-text">${optDisplayHTML}</span>
-                <button type="button" class="opt-elim-btn" aria-pressed="${eliminated}" aria-label="Gạch loại trừ đáp án ${opt.choice}" title="Gạch loại trừ đáp án (hoặc chuột phải)">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/></svg>
-                </button>
+                ${!isLockedOpt ? `
+                  <button type="button" class="opt-elim-btn" aria-pressed="${eliminated}" aria-label="Gạch loại trừ đáp án ${opt.choice}" title="Gạch loại trừ đáp án (hoặc chuột phải)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6 18.4 18.4"/></svg>
+                  </button>
+                ` : ''}
               </label>
             `;
           }).join("")}
@@ -4336,6 +4339,7 @@ function getVisibleOptionLabelFromEvent(e) {
 }
 
 function toggleOptionEliminationUI(label) {
+  if (label.classList.contains("is-locked")) return;
   const input = label.querySelector("input");
   const testId = label.dataset.testid || state.activeTest;
   const qNum = Number(label.dataset.q || input?.name?.replace("q_", "") || 0);
@@ -4450,6 +4454,10 @@ function wireQuestionsPanel(card, talk, talkKey, isExamMode, renderCurrentTab, i
     const choice = input.value;
 
     label.addEventListener("click", (e) => {
+      if (state.mode === "practice" && state.checkedTalks[talkKey]) {
+        e.preventDefault();
+        return;
+      }
       if (e.target.closest(".opt-elim-btn")) {
         e.preventDefault();
         return;
@@ -4461,6 +4469,7 @@ function wireQuestionsPanel(card, talk, talkKey, isExamMode, renderCurrentTab, i
     });
 
     input.addEventListener("change", () => {
+      if (state.mode === "practice" && state.checkedTalks[talkKey]) return;
       const testId = talk.testId || state.activeTest;
       const oldChoice = getAnswer(testId, qNum);
       setAnswer(testId, qNum, choice);
