@@ -12,7 +12,7 @@ import { TranscriptSync } from "./transcriptSync.js?v=30.1";
 import { ExamSimulator } from "./examSimulator.js?v=30.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=30.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=31.0";
+import { initChamTestCenter } from "./chamTestCenter.js?v=31.2";
 import { initMaterialsCenter } from "./materialsCenter.js?v=30.1";
 import { initDashboardAndPractice } from "./dashboardPractice.js?v=31.0";
 import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=31.0";
@@ -1654,7 +1654,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=31.1", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=31.2", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }

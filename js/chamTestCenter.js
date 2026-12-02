@@ -41,7 +41,7 @@ const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
 const CHAM_MISTAKE_VAULT_KEY = "neuro_cham_toeic_mistakes_v1";
 const CHAM_QNOTES_KEY = "neuro_cham_toeic_qnotes_v1";
 const CHAM_MEDIA_CACHE = "cham-toeic-offline-v1";
-const CHAM_JSON_CACHE = "cham-toeic-json-bank-v8";
+const CHAM_JSON_CACHE = "cham-toeic-json-bank-v9";
 
 const DIFF_TIER_META = {
   easy: { label: "Cơ bản", cls: "is-easy", band: "450–600" },
@@ -180,6 +180,51 @@ function cleanChamOptionText(raw = "", choice = "") {
  * so neutral black/tiny-font spans never break Dark/Sepia themes while semantic highlights
  * map to WCAG AA-compliant theme tokens.
  */
+/**
+ * Keep Part 1 explanations crisp: only Vietnamese translations (Bản Dịch),
+ * Vocabulary (Từ Vựng Cần Nhớ), and concise Structure (Cấu Trúc Cần Nhớ).
+ * Strips verbose strategy / photo-evidence / why-wrong blocks (even on cached offline JSON).
+ */
+function trimPart1ExplanationHtml(rawHtml = "") {
+  if (!rawHtml) return "";
+  const str = String(rawHtml);
+  if (/cham-jm-sec/i.test(str)) {
+    const secs = str.match(/<div\s+class="cham-jm-sec">[\s\S]*?<\/div>/gi);
+    if (secs && secs.length) {
+      const kept = [];
+      for (const sec of secs) {
+        const hm = sec.match(/<h4>([\s\S]*?)<\/h4>/i);
+        const title = (hm ? hm[1] : "").trim().toLowerCase();
+        if (title.includes("bản dịch") || title.includes("từ vựng")) {
+          kept.push(sec);
+        } else if (title.includes("ngữ pháp") || title.includes("cấu trúc")) {
+          const inner = sec
+            .replace(/^<div\s+class="cham-jm-sec"><h4>[\s\S]*?<\/h4>/i, "")
+            .replace(/<\/div>$/i, "")
+            .trim();
+          const ps = inner.match(/<p>[\s\S]*?<\/p>/gi);
+          let chosen = "";
+          if (ps && ps.length) {
+            chosen = ps.find((p) => p.toLowerCase().includes("cấu trúc")) || ps[0];
+            chosen = chosen.replace(/<br\s*\/?>[\s\S]*?<\/p>$/i, "</p>");
+          } else {
+            const firstLine = inner.split(/<br\s*\/?>/i)[0].trim();
+            chosen = firstLine ? `<p>${firstLine}</p>` : "";
+          }
+          if (chosen) {
+            kept.push(`<div class="cham-jm-sec"><h4>Cấu Trúc Cần Nhớ</h4>${chosen}</div>`);
+          }
+        }
+      }
+      if (kept.length) return kept.join("");
+    }
+  }
+  return str
+    .replace(/<p>\s*<(?:em|i|strong|b)>Giải thích:?<\/(?:em|i|strong|b)>[\s\S]*?<\/p>/gi, "")
+    .replace(/\s*<em>\s*\(Khớp chính xác[^)]*\)\s*<\/em>/gi, "")
+    .replace(/Bản dịch\s*&amp;\s*Giải thích[^<:]*:?/gi, "Bản dịch:");
+}
+
 function sanitizeChamRichHtml(rawHtml = "") {
   if (!rawHtml) return "";
   const cleaned = String(rawHtml)
@@ -3392,11 +3437,12 @@ class ChamTestCenter {
               if (shouldFoldGroupExpl) foldedGroupExplIntoCard = true;
               if (trapInfo.perQuestionHtml) extractedPerQCount++;
 
+              const prepExpl = (h) => sanitizeChamRichHtml(curPart === 1 ? trimPart1ExplanationHtml(h) : h);
               const bodyRichHtml = q.explanation
-                ? sanitizeChamRichHtml(q.explanation)
+                ? prepExpl(q.explanation)
                 : (shouldFoldGroupExpl
-                  ? sanitizeChamRichHtml(curGroup.explanationHtml)
-                  : (trapInfo.perQuestionHtml ? sanitizeChamRichHtml(trapInfo.perQuestionHtml) : ""));
+                  ? prepExpl(curGroup.explanationHtml)
+                  : (trapInfo.perQuestionHtml ? prepExpl(trapInfo.perQuestionHtml) : ""));
 
               const hasEvidence = !q.explanation && !shouldFoldGroupExpl && Boolean(trapInfo.evidenceQuote || trapInfo.evidenceVi);
               const evidenceBlock = hasEvidence ? `
@@ -3413,7 +3459,7 @@ class ChamTestCenter {
                 <div class="v21-expl-head">
                   <span class="v21-expl-title">
                     ${getIcon("sparkles", 14)}
-                    <span>Giải thích câu ${q.num}</span>
+                    <span>${curPart === 1 ? `Bản dịch &amp; Từ vựng câu ${q.num}` : `Giải thích câu ${q.num}`}</span>
                   </span>
                 </div>
                 <div class="v21-expl-body">
@@ -3470,7 +3516,7 @@ class ChamTestCenter {
               ${getIcon("bookOpen", 14)}
               <span>${unpackedSome ? `Bản dịch toàn bài &amp; Đối chiếu cụm (Câu ${escHtml(curGroup.range)})` : `Giải thích &amp; Bản dịch chi tiết (Câu ${escHtml(curGroup.range)})`}</span>
             </div>
-            ${sanitizeChamRichHtml(curGroup.explanationHtml)}
+            ${sanitizeChamRichHtml(curPart === 1 ? trimPart1ExplanationHtml(curGroup.explanationHtml) : curGroup.explanationHtml)}
           </div>
         `;
       })() : ""}

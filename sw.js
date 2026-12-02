@@ -1,6 +1,6 @@
-const CACHE_NAME = "neuro-toeic-pro-v31.1";
+const CACHE_NAME = "neuro-toeic-pro-v31.2";
 const CHAM_OFFLINE_CACHE = "cham-toeic-offline-v1";
-const CHAM_JSON_CACHE = "cham-toeic-json-bank-v8";
+const CHAM_JSON_CACHE = "cham-toeic-json-bank-v9";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -22,11 +22,11 @@ const APP_SHELL = [
   "./js/toeicMaterialsData.js?v=19.3",
   "./data/cham_tests/test-au-vao-01.json",
   "./manifest.json",
-  "./js/main.js?v=31.1",
+  "./js/main.js?v=31.2",
   "./js/authLeaderboard.js?v=31.0",
   "./js/communityCenter.js?v=31.0",
   "./js/dashboardPractice.js?v=31.0",
-  "./js/chamTestCenter.js?v=31.0",
+  "./js/chamTestCenter.js?v=31.2",
   "./assets/icons/og-banner.png",
   "./js/toeicTrapEngine.js?v=25.4",
   "./js/materialsCenter.js?v=30.1",
