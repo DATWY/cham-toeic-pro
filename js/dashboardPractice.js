@@ -17,13 +17,15 @@ import {
   getTodayStudyMinutes,
   isDailyTaskDone,
   setDailyTaskDone
-} from "./store.js?v=27.1";
+} from "./store.js?v=30.0";
 import { getIcon } from "./uiIcons.js";
 import {
   estimateListeningScaledScore,
   estimateReadingScaledScore,
   mapTotalScoreToCEFR
 } from "./examSimulator.js?v=27.1";
+import { getCommentCountForTest } from "./communityCenter.js?v=30.0";
+import { getCurrentUser } from "./authLeaderboard.js?v=30.0";
 
 const CHAM_STORAGE_KEY = "neuro_cham_toeic_history_v1";
 const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
@@ -554,20 +556,56 @@ export function initDashboardAndPractice(options = {}) {
     const doneTaskCount = tasks.filter((t) => t.done).length;
 
     const goalPresets = [500, 600, 650, 700, 750, 800, 850, 900, 950];
+    const currentUser = getCurrentUser();
+    const hourNow = new Date().getHours();
+    const greetingPrefix = hourNow < 12 ? "Chào buổi sáng" : (hourNow < 18 ? "Chào buổi chiều" : "Chào buổi tối");
+    const greetingText = currentUser?.name
+      ? `${greetingPrefix}, ${currentUser.name.split(/\s+/).slice(-2).join(" ")}`
+      : `${greetingPrefix} · Lộ trình TOEIC`;
+
+    const ringRadius = 38;
+    const ringCircumference = 2 * Math.PI * ringRadius;
+    const ringOffset = ringCircumference * (1 - (progressPct / 100));
+
+    // Curated hot tests strip with real organic comment counts
+    const catalogTests = window.CHAM_TOEIC_CATALOG?.tests || [];
+    const hotSlugs = ["ets-2026-test-1", "ets-2024-test1", "test-au-vao-01"];
+    const featuredTests = hotSlugs
+      .map((sl) => catalogTests.find((t) => t.slug === sl))
+      .filter(Boolean);
 
     homeRoot.innerHTML = `
       <div class="v21-container">
-        <!-- 1. Goal & Primary Continue Hero -->
-        <section class="v21-card v21-goal-card" aria-label="Mục tiêu điểm TOEIC">
+        <!-- 1. Flagship Goal & Readiness Hero Cockpit (v30.0) -->
+        <section class="v21-card v21-goal-card v30-hero-card" aria-label="Mục tiêu điểm TOEIC">
+          <div class="v30-hero-ring-wrap" aria-hidden="true">
+            <svg class="v30-score-ring" viewBox="0 0 92 92" width="92" height="92">
+              <defs>
+                <linearGradient id="v30RingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#2563eb" />
+                </linearGradient>
+              </defs>
+              <circle class="v30-ring-bg" cx="46" cy="46" r="${ringRadius}" />
+              <circle class="v30-ring-fg" cx="46" cy="46" r="${ringRadius}" stroke="url(#v30RingGrad)"
+                stroke-dasharray="${ringCircumference.toFixed(1)}"
+                stroke-dashoffset="${ringOffset.toFixed(1)}" />
+            </svg>
+            <div class="v30-ring-center tabular-nums">
+              <strong>${summary.estimatedTotal !== null ? `${progressPct}%` : "0%"}</strong>
+              <span>Mục tiêu</span>
+            </div>
+          </div>
+
           <div class="v21-goal-main">
             <div class="v21-goal-eyebrow-row">
-              <span class="v21-eyebrow">Lộ trình học TOEIC</span>
+              <span class="v21-eyebrow">${esc(greetingText)}</span>
               ${summary.cefrCode
                 ? `<span class="cefr-badge ${getCefrToneClass(summary.cefrCode)}">${esc(summary.cefrCode)}</span>`
                 : `<span class="v21-neutral-pill">Chưa định vị CEFR</span>`}
               ${(summary.streakDays > 0 || summary.todayMinutes > 0) ? `
                 <span class="v21-streak-pill tabular-nums" title="Chuỗi ngày học liên tiếp và thời lượng luyện tập hôm nay">
-                  ${summary.streakDays > 0 ? `Chuỗi ${summary.streakDays} ngày` : "Học hôm nay"}${summary.todayMinutes > 0 ? ` · ${summary.todayMinutes} phút` : ""}
+                  🔥 ${summary.streakDays > 0 ? `Chuỗi ${summary.streakDays} ngày` : "Học hôm nay"}${summary.todayMinutes > 0 ? ` · ${summary.todayMinutes} phút` : ""}
                 </span>
               ` : ""}
             </div>
@@ -643,20 +681,22 @@ export function initDashboardAndPractice(options = {}) {
               </div>
             </div>
 
-            <div class="v21-part-bars" role="list">
+            <div class="v21-part-bars v30-part-bars" role="list">
+              <div class="v30-chart-threshold-line" aria-hidden="true"><span>70%</span></div>
               ${summary.parts.map((p) => {
                 const hasAns = p.answered > 0;
                 const pct = hasAns ? p.accuracyPct : 0;
                 const isWeak = hasAns && pct < 70;
-                const barH = hasAns ? Math.max(10, pct) : 6;
+                const barH = hasAns ? Math.max(12, pct) : 8;
+                const isReading = p.section === "Reading";
                 return `
-                  <button type="button" class="v21-bar-col ${isWeak ? "is-weak" : (hasAns ? "is-good" : "is-empty")}" data-home-part="${p.part}" role="listitem" title="Part ${p.part} (${p.name}): ${hasAns ? `${p.correct}/${p.answered} câu đúng (${pct}%)` : "Chưa có dữ liệu"} — Bấm để luyện">
+                  <button type="button" class="v21-bar-col ${isWeak ? "is-weak" : (hasAns ? "is-good" : "is-empty")} ${isReading ? "is-reading" : "is-listening"}" data-home-part="${p.part}" role="listitem" title="Part ${p.part} (${p.name}): ${hasAns ? `${p.correct}/${p.answered} câu đúng (${pct}%)` : "Chưa có dữ liệu"} — Bấm để luyện">
                     <span class="v21-bar-val tabular-nums">${hasAns ? `${pct}%` : "—"}</span>
                     <div class="v21-bar-track">
                       <span class="v21-bar-fill" style="height: ${barH}%;"></span>
                     </div>
                     <span class="v21-bar-label">P${p.part}</span>
-                    <span class="v21-bar-name">${esc(p.section === "Listening" ? "Nghe" : "Đọc")}</span>
+                    <span class="v21-bar-name">${esc(isReading ? "Đọc" : "Nghe")}</span>
                   </button>
                 `;
               }).join("")}
@@ -670,7 +710,7 @@ export function initDashboardAndPractice(options = {}) {
               </div>
             ` : (!summary.hasData ? `
               <div class="v21-empty-hint">
-                <span>Chưa có dữ liệu làm bài. Hãy bắt đầu bằng Test Đầu Vào hoặc luyện 10 câu ở một Part bất kỳ.</span>
+                <span>Chưa có dữ liệu làm bài. Hãy bắt đầu bằng Test Đầu Vào hoặc nhấn trực tiếp vào 1 cột Part ở trên để luyện 10 câu.</span>
               </div>
             ` : `
               <div class="v21-good-hint">
@@ -685,14 +725,17 @@ export function initDashboardAndPractice(options = {}) {
                 <h2 class="v21-section-title">Nhiệm vụ hôm nay</h2>
                 <p class="v21-section-sub">Duy trì đều 30–45 phút mỗi ngày</p>
               </div>
-              <span class="v21-task-counter tabular-nums">${doneTaskCount}/3</span>
+              <span class="v21-task-counter tabular-nums ${doneTaskCount === 3 ? "is-complete" : ""}">${doneTaskCount}/3${doneTaskCount === 3 ? " ✓" : ""}</span>
             </div>
 
             <div class="v21-task-list">
-              ${tasks.map((t) => `
+              ${tasks.map((t) => {
+                const taskIcon = t.id === "vocab" ? "📚" : (t.id === "part5" ? "⚡" : "🎧");
+                return `
                 <div class="v21-task-row ${t.done ? "is-done" : ""}">
                   <label class="v21-task-check-wrap">
                     <input type="checkbox" class="v21-task-checkbox" data-task-toggle="${esc(t.id)}" ${t.done ? "checked" : ""} aria-label="Đánh dấu hoàn thành: ${esc(t.title)}" />
+                    <span class="v30-task-ico" aria-hidden="true">${taskIcon}</span>
                     <span class="v21-task-text">
                       <span class="v21-task-title">${esc(t.title)}</span>
                       <span class="v21-task-sub">${esc(t.sub)}</span>
@@ -700,24 +743,81 @@ export function initDashboardAndPractice(options = {}) {
                   </label>
                   <button type="button" class="v21-task-go-btn" data-task-go="${esc(t.id)}">${esc(t.btnLabel)}</button>
                 </div>
-              `).join("")}
+              `;
+              }).join("")}
             </div>
           </section>
         </div>
 
-        <!-- 3. Quiet Quick-Summary Strip (No Heavy KPI Cards) -->
-        <section class="v21-quick-strip" aria-label="Lối tắt nhanh">
-          <button type="button" class="v21-quick-item" id="v21-quick-tests">
-            <span class="v21-quick-label">Đề thi thử</span>
-            <span class="v21-quick-val tabular-nums">${summary.completedTestCount}/${summary.totalCatalogTests} đề đã làm</span>
+        ${featuredTests.length > 0 ? `
+          <!-- 2.5. Trending / Hot Tests Showcase with Real Organic Comment Counts -->
+          <section class="v30-hot-section" aria-label="Đề thi nổi bật hôm nay">
+            <div class="v30-hot-head">
+              <div>
+                <h2 class="v21-section-title" style="margin:0;">Đề thi nổi bật &amp; Thảo luận sôi nổi</h2>
+                <p class="v21-section-sub" style="margin:3px 0 0;">Bộ đề ETS chuẩn IIG được cộng đồng luyện nhiều nhất tuần này</p>
+              </div>
+              <button type="button" class="v21-text-btn" id="v30-hot-view-all">Xem tất cả ${summary.totalCatalogTests} đề →</button>
+            </div>
+            <div class="v30-hot-grid">
+              ${featuredTests.map((ft) => {
+                const cmtCnt = getCommentCountForTest(ft.slug, ft);
+                const attStr = Number(ft.attemptCount || 0) >= 1000
+                  ? `${(Number(ft.attemptCount) / 1000).toFixed(1).replace(/\.0$/, "")}K`
+                  : String(ft.attemptCount || 0);
+                const tierMap = { easy: ["Cơ bản", "is-easy"], medium: ["Trung bình", "is-medium"], hard: ["Nâng cao", "is-hard"] };
+                const [tLbl, tCls] = tierMap[ft.difficultyTier || "medium"] || tierMap.medium;
+                return `
+                  <button type="button" class="v21-card v30-hot-card" data-home-open-slug="${esc(ft.slug)}">
+                    <div class="v30-hot-card-top">
+                      <span class="v30-hot-col-pill">${esc(ft.collection)}</span>
+                      <span class="v28-tier-pill ${tCls}">${esc(tLbl)} · ${esc(ft.cefr || "B1")}</span>
+                    </div>
+                    <strong class="v30-hot-title">${esc(ft.title)}</strong>
+                    <div class="v30-hot-meta tabular-nums">
+                      <span>${ft.duration} phút · ${ft.totalQuestions} câu</span>
+                    </div>
+                    <div class="v30-hot-foot tabular-nums">
+                      <span class="v30-hot-stat">💬 ${cmtCnt} bình luận</span>
+                      ${Number(ft.attemptCount || 0) > 0 ? `<span class="v30-hot-stat">👥 ${attStr} lượt thi</span>` : ""}
+                      <span class="v30-hot-go">Làm ngay →</span>
+                    </div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        <!-- 3. Elevated Quick-Summary Navigation Strip -->
+        <section class="v21-quick-strip v30-quick-strip" aria-label="Lối tắt nhanh">
+          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-tests">
+            <span class="v30-quick-ico is-blue" aria-hidden="true">📝</span>
+            <span class="v30-quick-body">
+              <span class="v21-quick-label">Đề thi thử ETS</span>
+              <span class="v21-quick-val tabular-nums">${summary.completedTestCount}/${summary.totalCatalogTests} đề đã làm</span>
+            </span>
           </button>
-          <button type="button" class="v21-quick-item" id="v21-quick-practice">
-            <span class="v21-quick-label">Câu đã luyện</span>
-            <span class="v21-quick-val tabular-nums">${summary.totalAnswered.toLocaleString("vi-VN")} câu</span>
+          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-practice">
+            <span class="v30-quick-ico is-indigo" aria-hidden="true">🎯</span>
+            <span class="v30-quick-body">
+              <span class="v21-quick-label">Câu đã luyện</span>
+              <span class="v21-quick-val tabular-nums">${summary.totalAnswered.toLocaleString("vi-VN")} câu</span>
+            </span>
           </button>
-          <button type="button" class="v21-quick-item" id="v21-quick-materials">
-            <span class="v21-quick-label">Tài liệu Hackers &amp; ETS</span>
-            <span class="v21-quick-val">6 giáo trình · 8 chuyên đề ngữ pháp</span>
+          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-materials">
+            <span class="v30-quick-ico is-emerald" aria-hidden="true">📖</span>
+            <span class="v30-quick-body">
+              <span class="v21-quick-label">Tài liệu Hackers &amp; ETS</span>
+              <span class="v21-quick-val">6 giáo trình · 8 chuyên đề</span>
+            </span>
+          </button>
+          <button type="button" class="v21-quick-item v30-quick-item" id="v30-quick-leaderboard">
+            <span class="v30-quick-ico is-amber" aria-hidden="true">🏆</span>
+            <span class="v30-quick-body">
+              <span class="v21-quick-label">Bảng xếp hạng</span>
+              <span class="v21-quick-val">Đua Top 990 &amp; Streak</span>
+            </span>
           </button>
         </section>
 
@@ -822,9 +922,19 @@ export function initDashboardAndPractice(options = {}) {
     });
 
     homeRoot.querySelector("#v21-home-goto-tests")?.addEventListener("click", () => options.onOpenTests?.());
+    homeRoot.querySelector("#v30-hot-view-all")?.addEventListener("click", () => options.onOpenTests?.());
+    homeRoot.querySelectorAll("[data-home-open-slug]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sl = btn.dataset.homeOpenSlug;
+        if (sl) options.onOpenTestDetail?.(sl);
+      });
+    });
     homeRoot.querySelector("#v21-quick-tests")?.addEventListener("click", () => options.onOpenTests?.());
     homeRoot.querySelector("#v21-quick-practice")?.addEventListener("click", () => options.onOpenPractice?.());
     homeRoot.querySelector("#v21-quick-materials")?.addEventListener("click", () => options.onOpenMaterials?.("books"));
+    homeRoot.querySelector("#v30-quick-leaderboard")?.addEventListener("click", () => {
+      window.location.hash = "#/leaderboard";
+    });
     homeRoot.querySelector("#v21-recent-open-analytics")?.addEventListener("click", () => options.onOpenAnalytics?.());
     homeRoot.querySelector("#v27-home-review-mistakes-btn")?.addEventListener("click", async (e) => {
       const btn = e.currentTarget;
@@ -905,6 +1015,16 @@ export function initDashboardAndPractice(options = {}) {
     const listeningParts = summary.parts.filter((p) => p.section === "Listening");
     const readingParts = summary.parts.filter((p) => p.section === "Reading");
 
+    const PART_ICONS = {
+      1: "🖼️",
+      2: "💬",
+      3: "🎧",
+      4: "🎙️",
+      5: "✍️",
+      6: "📄",
+      7: "📚"
+    };
+
     const renderPartCard = (p) => {
       const hasAns = p.answered > 0;
       const isWeak = hasAns && p.accuracyPct < 70;
@@ -912,21 +1032,26 @@ export function initDashboardAndPractice(options = {}) {
       const donePct = p.totalInBank > 0 ? Math.min(100, Math.round((shownDone / p.totalInBank) * 100)) : 0;
       const pIdx = window.PART_PRACTICE_INDEX?.parts?.[String(p.part)];
       const cnts = pIdx?.counts || null;
+      const isListening = p.section === "Listening";
       return `
-        <button type="button" class="v21-card v21-part-card ${isWeak ? "is-weak-part" : ""}" data-practice-part="${p.part}">
+        <button type="button" class="v21-card v21-part-card v30-part-card ${isListening ? "is-listening" : "is-reading"} ${isWeak ? "is-weak-part" : ""}" data-practice-part="${p.part}">
           <div class="v21-part-card-top">
-            <span class="v21-part-num">Part ${p.part}</span>
+            <span class="v30-part-badge-wrap">
+              <span class="v30-part-ico" aria-hidden="true">${PART_ICONS[p.part] || "📘"}</span>
+              <span class="v21-part-num">Part ${p.part}</span>
+            </span>
             ${isWeak
               ? `<span class="v21-weak-pill">Cần luyện · ${p.accuracyPct}%</span>`
               : (hasAns ? `<span class="v21-acc-pill">${p.accuracyPct}% đúng</span>` : `<span class="v21-muted-pill">Chưa luyện</span>`)}
           </div>
           <h3 class="v21-part-title">${esc(p.name)}</h3>
+          <span class="v30-part-en">${esc(p.enName)}</span>
           <p class="v21-part-desc">${esc(p.format)}</p>
           ${cnts ? `
             <div class="v28-part-diff-mini tabular-nums" aria-label="Phân bổ độ khó Part ${p.part}">
-              <span>Cơ bản: ${cnts.easy}</span>
-              <span>TB: ${cnts.medium}</span>
-              <span>Nâng cao: ${cnts.hard}</span>
+              <span class="is-easy">Cơ bản: ${cnts.easy}</span>
+              <span class="is-medium">TB: ${cnts.medium}</span>
+              <span class="is-hard">Nâng cao: ${cnts.hard}</span>
             </div>
           ` : ""}
           <div class="v21-part-footer">

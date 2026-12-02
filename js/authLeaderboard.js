@@ -6,9 +6,9 @@
  *   Per-Test Top 5 widget, and optional Supabase Cloud Sync for multi-user scale.
  */
 
-import { getStudyStreakDays, getTargetScore } from "./store.js?v=27.1";
+import { getStudyStreakDays, getTargetScore } from "./store.js?v=30.0";
 import { showToast } from "./renderers.js?v=27.1";
-import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=28.0";
+import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=30.0";
 
 const AUTH_USER_KEY = "cham_toeic_auth_user_v1";
 const FB_APPID_OVERRIDE_KEY = "cham_toeic_fb_appid_v1";
@@ -803,19 +803,29 @@ export function initLeaderboardHub(options = {}) {
         </div>
 
         <!-- Top 3 Podium -->
-        <section class="v29-podium-grid" aria-label="Top 3 dẫn đầu">
+        <section class="v29-podium-grid v30-podium-grid" aria-label="Top 3 dẫn đầu">
           ${podiumOrder.map((entry) => {
             const rank = rows.indexOf(entry) + 1;
             const medal = rank === 1 ? "👑 Hạng 1" : (rank === 2 ? "🥈 Hạng 2" : "🥉 Hạng 3");
+            const lcPct = Math.min(100, Math.round((Number(entry.lc || 0) / 495) * 100));
+            const rcPct = Math.min(100, Math.round((Number(entry.rc || 0) / 495) * 100));
             return `
               <article class="v21-card v29-podium-card is-rank-${rank} ${entry.isMe ? "is-me" : ""}">
                 <span class="v29-podium-medal">${medal}</span>
-                <img src="${esc(entry.avatar)}" alt="${esc(entry.name)}" class="v29-podium-avatar" />
+                <div class="v30-podium-av-ring is-rank-${rank}">
+                  <img src="${esc(entry.avatar)}" alt="${esc(entry.name)}" class="v29-podium-avatar" />
+                </div>
                 <h3 class="v29-podium-name">${esc(entry.name)}</h3>
                 <span class="v29-podium-sub">${esc(entry.fbTag || "Học viên TOEIC")}</span>
                 <div class="v29-podium-metric tabular-nums">${esc(fmtMetric(entry))}</div>
+                ${activeBoard === "score" ? `
+                  <div class="v30-podium-bars tabular-nums">
+                    <div class="v30-pbar-row"><span>LC ${entry.lc}</span><i class="v30-pbar"><b style="width:${lcPct}%"></b></i></div>
+                    <div class="v30-pbar-row"><span>RC ${entry.rc}</span><i class="v30-pbar is-rc"><b style="width:${rcPct}%"></b></i></div>
+                  </div>
+                ` : ""}
                 <div class="v29-podium-meta tabular-nums">
-                  <span>CEFR ${esc(entry.cefr || "B1")}</span> · <span>${entry.testsDone} đề</span> · <span>${entry.streak} ngày</span>
+                  <span>CEFR ${esc(entry.cefr || "B1")}</span> · <span>${entry.testsDone} đề</span> · <span>🔥 ${entry.streak} ngày</span>
                 </div>
               </article>
             `;

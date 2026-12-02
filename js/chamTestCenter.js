@@ -14,12 +14,12 @@
  */
 
 import { getIcon } from "./uiIcons.js";
-import { state, saveState, recordActiveTime } from "./store.js?v=27.1";
+import { state, saveState, recordActiveTime } from "./store.js?v=30.0";
 import { estimateListeningScaledScore, estimateReadingScaledScore, mapTotalScoreToCEFR } from "./examSimulator.js?v=27.1";
 import { openGraphicLightbox, showToast, clearToasts } from "./renderers.js?v=27.1";
 import { analyzeQuestionTrapsAndTips, decodeRichEntities, stripPart12SpeakerTags } from "./toeicTrapEngine.js?v=25.4";
-import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=29.0";
-import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=29.2";
+import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=30.0";
+import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=30.0";
 
 const CHAM_SVG = {
   users: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -807,9 +807,11 @@ class ChamTestCenter {
 
   cycleTheme() {
     state.theme = state.theme === "light" ? "dark" : "light";
+    state.userPickedTheme = true;
     document.documentElement.setAttribute("data-theme", state.theme);
     saveState();
-    const themeNames = { light: "Xanh Sáng (Light Blue)", dark: "Tối Slate" };
+    window.dispatchEvent(new CustomEvent("cham:theme-changed", { detail: { theme: state.theme } }));
+    const themeNames = { light: "Sáng (Porcelain Studio)", dark: "Tối (Obsidian Pro)" };
     showToast(`Giao diện: ${themeNames[state.theme] || state.theme.toUpperCase()}`);
   }
 
@@ -940,6 +942,8 @@ class ChamTestCenter {
       list.sort((a, b) => (getChamDifficultyMeta(b.slug)?.difficultyScore ?? 60) - (getChamDifficultyMeta(a.slug)?.difficultyScore ?? 60));
     } else if (sortBy === "POPULAR") {
       list.sort((a, b) => (b.attemptCount || 0) - (a.attemptCount || 0));
+    } else if (sortBy === "COMMENTS_DESC") {
+      list.sort((a, b) => getCommentCountForTest(b.slug, b) - getCommentCountForTest(a.slug, a));
     }
     return list;
   }
@@ -1175,9 +1179,10 @@ class ChamTestCenter {
                 <label class="v21-sort-label" for="cham-sort-select">Sắp xếp:</label>
                 <select id="cham-sort-select" class="v21-select v21-select-inline" aria-label="Sắp xếp danh sách đề thi">
                   <option value="DEFAULT" ${this.libState.sortBy === "DEFAULT" ? "selected" : ""}>Mặc định</option>
+                  <option value="COMMENTS_DESC" ${this.libState.sortBy === "COMMENTS_DESC" ? "selected" : ""}>Nhiều bình luận nhất</option>
+                  <option value="POPULAR" ${this.libState.sortBy === "POPULAR" ? "selected" : ""}>Phổ biến nhất</option>
                   <option value="DIFF_ASC" ${this.libState.sortBy === "DIFF_ASC" ? "selected" : ""}>Độ khó: Dễ → Khó</option>
                   <option value="DIFF_DESC" ${this.libState.sortBy === "DIFF_DESC" ? "selected" : ""}>Độ khó: Khó → Dễ</option>
-                  <option value="POPULAR" ${this.libState.sortBy === "POPULAR" ? "selected" : ""}>Phổ biến nhất</option>
                 </select>
               </div>
             </div>
@@ -1212,6 +1217,11 @@ class ChamTestCenter {
                     tg !== "Listening 100 câu" &&
                     !tg.startsWith("Chuyên đề Part ")
                   ).slice(0, 4);
+                  const cmtCount = getCommentCountForTest(t.slug, t);
+                  const attemptNum = Number(t.attemptCount || 0);
+                  const attemptLabel = attemptNum >= 1000
+                    ? `${(attemptNum / 1000).toFixed(attemptNum >= 10000 ? 1 : 1).replace(/\.0$/, "")}K lượt thi`
+                    : (attemptNum > 0 ? `${attemptNum} lượt thi` : "");
                   return `
                     <div class="v21-test-row" role="listitem" data-test-slug="${escHtml(t.slug)}" data-cefr="${escHtml(cefrCode)}" data-tier="${escHtml(tierCode)}" data-test-type="${escHtml(t.testType || "full")}">
                       <div class="v21-test-row-main">
@@ -1220,7 +1230,18 @@ class ChamTestCenter {
                           <span class="v21-fmt-badge ${fmtBadge.cls}">${escHtml(fmtBadge.label)}</span>
                           <span class="v28-tier-pill ${tierInfo.cls}">${escHtml(tierInfo.label)} · ${escHtml(cefrCode)}</span>
                         </div>
-                        <span class="v21-test-row-meta tabular-nums">${escHtml(t.collection)} · ${t.duration} phút · ${t.totalQuestions} câu · Band ${escHtml(t.toeicBand || diff?.toeicBand || "550–780")}đ</span>
+                        <div class="v21-test-row-meta tabular-nums">
+                          <span>${escHtml(t.collection)}</span>
+                          <span>·</span>
+                          <span>${t.duration} phút</span>
+                          <span>·</span>
+                          <span>${t.totalQuestions} câu</span>
+                          <span>·</span>
+                          <span>Band ${escHtml(t.toeicBand || diff?.toeicBand || "550–780")}đ</span>
+                          <span>·</span>
+                          <span class="v30-row-cmt-stat ${cmtCount >= 18 ? "is-hot" : (cmtCount === 0 ? "is-quiet" : "")}" title="${cmtCount} bình luận học viên">💬 ${cmtCount}</span>
+                          ${attemptLabel ? `<span>·</span><span class="v30-row-att-stat">👥 ${escHtml(attemptLabel)}</span>` : ""}
+                        </div>
                         ${extraTags.length ? `
                           <div class="v28-test-tags-row">
                             ${extraTags.map((tg) => {
@@ -1234,7 +1255,7 @@ class ChamTestCenter {
                       <div class="v21-test-row-right">
                         <span class="v21-test-row-score tabular-nums ${bestAttempt ? "is-done" : ""}">${escHtml(scoreDisplay)}</span>
                         <button type="button" class="cham-btn v21-row-btn cham-open-detail-btn" data-slug="${escHtml(t.slug)}">
-                          Làm bài
+                          Làm bài →
                         </button>
                       </div>
                     </div>

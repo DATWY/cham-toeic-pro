@@ -8,7 +8,20 @@
   <meta name="keywords" content="luyện thi TOEIC online, đề thi TOEIC ETS 2026, đề thi TOEIC ETS 2024, thi thử TOEIC chuẩn IIG, luyện TOEIC theo part, luyện Part 5 theo độ khó, bảng xếp hạng TOEIC, CHAM TOEIC Pro" />
   <meta name="author" content="CHAM TOEIC Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#0369a1" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem("neuro_toeic_part4_state_v3");
+        var parsed = raw ? JSON.parse(raw) : null;
+        var theme = (parsed && parsed.userPickedTheme && (parsed.theme === "dark" || parsed.theme === "light"))
+          ? parsed.theme
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://datwy.github.io/cham-toeic-pro/" />
 
   <!-- Open Graph / Facebook / Zalo SEO -->
@@ -94,12 +107,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   
-  <link rel="stylesheet" href="styles/tokens.css?v=28.0" />
+  <link rel="stylesheet" href="styles/tokens.css?v=30.0" />
   <link rel="stylesheet" href="styles/base.css?v=28.0" />
   <link rel="stylesheet" href="styles/layout.css?v=21.0" />
   <link rel="stylesheet" href="styles/components.css?v=27.1" />
-  <link rel="stylesheet" href="styles/cham-hub.css?v=29.0" />
-  <link rel="stylesheet" href="styles/v21-remake.css?v=29.2" />
+  <link rel="stylesheet" href="styles/cham-hub.css?v=30.0" />
+  <link rel="stylesheet" href="styles/v21-remake.css?v=30.0" />
 </head>
 <body data-studio-view="home">
   <!-- Unified Global Navigation & Focused Studio Runner Header (v21.0) -->
@@ -108,10 +121,13 @@
     <div class="topbar-global-bar">
       <div class="topbar-global-inner">
         <div class="topbar-global-left">
-          <button type="button" class="logo-brand" id="studio-brand-logo" title="Về Trang chủ Lộ trình TOEIC">
-            <span class="logo-mark" aria-hidden="true">CHAM TOEIC</span>
-            <span class="brand-text">
-              <span class="brand-title">Luyện Thi TOEIC</span>
+          <button type="button" class="logo-brand v30-logo-brand" id="studio-brand-logo" title="Về Trang chủ Lộ trình TOEIC">
+            <span class="v30-brand-emblem" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <span class="v30-brand-words">
+              <span class="v30-brand-name">CHAM TOEIC</span>
+              <span class="v30-brand-pro-badge">PRO</span>
             </span>
           </button>
 
@@ -140,6 +156,10 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span class="v27-search-btn-text">Tìm nhanh</span>
             <span class="kbd-badge v27-search-kbd">Ctrl K</span>
+          </button>
+
+          <button type="button" id="topbar-theme-quick-btn" class="v30-topbar-icon-btn" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện Sáng / Tối">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
 
           <!-- Avatar Account & Utilities Dropdown Menu -->
@@ -701,6 +721,30 @@
     </div>
   </noscript>
 
+  <!-- Mobile App-Like Bottom Navigation Bar (v30.0) -->
+  <nav class="v30-mobile-bottom-nav" id="v30-mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+    <button type="button" class="v30-mbnav-item is-active" data-mobile-nav="home">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Trang chủ</span>
+    </button>
+    <button type="button" class="v30-mbnav-item" data-mobile-nav="practice">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>Luyện tập</span>
+    </button>
+    <button type="button" class="v30-mbnav-item" data-mobile-nav="tests">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Thi thử</span>
+    </button>
+    <button type="button" class="v30-mbnav-item" data-mobile-nav="leaderboard">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>BXH</span>
+    </button>
+    <button type="button" class="v30-mbnav-item" data-mobile-nav="materials">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Tài liệu</span>
+    </button>
+  </nav>
+
   <script src="js/cloudConfig.js?v=29.0"></script>
   <script src="data.js?v=19.0"></script>
   <script src="js/part7Data.js?v=19.0"></script>
@@ -711,6 +755,6 @@
   <script src="js/toeicMaterialsData.js?v=19.3"></script>
   <script src="js/toeicVocabData.js?v=19.0"></script>
   <script src="js/toeicStrategyData.js?v=19.4"></script>
-  <script type="module" src="js/main.js?v=29.2"></script>
+  <script type="module" src="js/main.js?v=30.0"></script>
 </body>
 </html>

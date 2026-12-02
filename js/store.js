@@ -106,6 +106,12 @@ export function loadState() {
         // Ignore storage quota / privacy mode errors
       }
     }
+    // v30.0: Respect OS / browser dark mode automatically unless the user explicitly picked a theme
+    if (!state.userPickedTheme && typeof window !== "undefined" && window.matchMedia) {
+      try {
+        state.theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      } catch {}
+    }
     // Ensure nested objects exist
     state.currentIndex = { ...getInitialState().currentIndex, ...(state.currentIndex || {}) };
     state.readerSettings = { ...getInitialState().readerSettings, ...(state.readerSettings || {}) };

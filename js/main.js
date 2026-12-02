@@ -4,7 +4,7 @@
  */
 
 import { icons, getIcon } from "./uiIcons.js";
-import { state, saveState, subscribe, updateMastery, recordActiveTime, getMasteryScore, getAnswer, setAnswer, deleteAnswer, getConfidence, setConfidence, deleteConfidence, getEliminations, toggleElimination, deleteEliminations } from "./store.js?v=27.1";
+import { state, saveState, subscribe, updateMastery, recordActiveTime, getMasteryScore, getAnswer, setAnswer, deleteAnswer, getConfidence, setConfidence, deleteConfidence, getEliminations, toggleElimination, deleteEliminations } from "./store.js?v=30.0";
 import { getAllFlashcards, saveFlashcard } from "./idb.js";
 import { AudioEngine, ambientSoundscape } from "./audioEngine.js?v=27.1";
 import { VoiceStudio } from "./voiceStudio.js?v=27.1";
@@ -12,10 +12,10 @@ import { TranscriptSync } from "./transcriptSync.js?v=27.1";
 import { ExamSimulator } from "./examSimulator.js?v=27.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=27.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=29.2";
+import { initChamTestCenter } from "./chamTestCenter.js?v=30.0";
 import { initMaterialsCenter } from "./materialsCenter.js?v=27.1";
-import { initDashboardAndPractice } from "./dashboardPractice.js?v=28.0";
-import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=29.0";
+import { initDashboardAndPractice } from "./dashboardPractice.js?v=30.0";
+import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=30.0";
 import { showToast, clearToasts, openGraphicLightbox, renderMasteryRing, applyHighlights, renderEvidenceAnalysis, renderVocabAndNotes, renderPart7Passages, renderReadingInspectorScript } from "./renderers.js?v=27.1";
 
 const CORE_TESTS = window.TOEIC_TESTS || [];
@@ -315,6 +315,13 @@ function setStudioView(view) {
     el.classList.toggle("is-active", isAct);
     if (isAct) el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
+  });
+
+  document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
+    const isAct = btn.dataset.mobileNav === activeKey;
+    btn.classList.toggle("is-active", isAct);
+    if (isAct) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
   });
 }
 
@@ -1209,8 +1216,18 @@ document.addEventListener("DOMContentLoaded", () => {
    Theme & Reader Settings
    ============================================================ */
 function syncAvatarMenuState() {
+  const isDark = state.theme === "dark";
   const themeLbl = document.getElementById("menu-theme-label");
-  if (themeLbl) themeLbl.textContent = state.theme === "dark" ? "Tối" : "Sáng";
+  if (themeLbl) themeLbl.textContent = isDark ? "Tối" : "Sáng";
+  const quickThemeBtn = document.getElementById("topbar-theme-quick-btn");
+  if (quickThemeBtn) {
+    quickThemeBtn.setAttribute("data-current-theme", state.theme || "light");
+    quickThemeBtn.title = isDark ? "Chuyển sang giao diện Sáng" : "Chuyển sang giao diện Tối";
+    quickThemeBtn.setAttribute("aria-label", quickThemeBtn.title);
+    quickThemeBtn.innerHTML = isDark
+      ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  }
   const goalLbl = document.getElementById("menu-target-score-val");
   if (goalLbl) goalLbl.textContent = String(state.targetScore || 750);
   document.querySelectorAll("[data-quick-fontsize]").forEach((btn) => {
@@ -1226,13 +1243,13 @@ function closeAvatarMenu() {
 }
 
 function cycleStudioTheme() {
-  // Toggle: light (Light Blue) <-> dark
   state.theme = state.theme === "light" ? "dark" : "light";
+  state.userPickedTheme = true;
 
   document.documentElement.setAttribute("data-theme", state.theme);
   saveState();
   syncAvatarMenuState();
-  const themeNames = { light: "Xanh Sáng (Light Blue)", dark: "Tối Slate" };
+  const themeNames = { light: "Sáng (Porcelain Studio)", dark: "Tối (Obsidian Pro)" };
   showToast(`Đã chuyển sang giao diện: ${themeNames[state.theme] || state.theme.toUpperCase()}`);
 }
 
@@ -1244,7 +1261,11 @@ function initThemeAndReader() {
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
     cycleStudioTheme();
   });
+  document.getElementById("topbar-theme-quick-btn")?.addEventListener("click", () => {
+    cycleStudioTheme();
+  });
   document.getElementById("theme-toggle-runner")?.addEventListener("click", cycleStudioTheme);
+  window.addEventListener("cham:theme-changed", () => syncAvatarMenuState());
 
   // Quick font size buttons inside avatar menu
   document.querySelectorAll("[data-quick-fontsize]").forEach((btn) => {
@@ -1386,11 +1407,12 @@ function openReaderSettingsModal() {
       btn.classList.toggle("is-active", btn.dataset.themeVal === state.theme);
       btn.onclick = () => {
         state.theme = btn.dataset.themeVal === "dark" ? "dark" : "light";
+        state.userPickedTheme = true;
         document.documentElement.setAttribute("data-theme", state.theme);
         saveState();
         syncAvatarMenuState();
         themeGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.themeVal === state.theme));
-        const themeNames = { light: "Xanh Sáng (Light Blue)", dark: "Tối Slate" };
+        const themeNames = { light: "Sáng (Porcelain Studio)", dark: "Tối (Obsidian Pro)" };
         showToast(`Đã áp dụng giao diện: ${themeNames[state.theme] || state.theme.toUpperCase()}`);
       };
     });
@@ -1949,6 +1971,17 @@ function initTopBarControls() {
   document.getElementById("nav-materials-btn")?.addEventListener("click", () => {
     closeAvatarMenu();
     openMaterialsHub("books");
+  });
+  document.querySelectorAll("[data-mobile-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeAvatarMenu();
+      const target = btn.dataset.mobileNav;
+      if (target === "home") openHomeDashboard();
+      else if (target === "practice") openPracticeHub(null);
+      else if (target === "tests") openChamHub();
+      else if (target === "leaderboard") openLeaderboardHub();
+      else if (target === "materials") openMaterialsHub("books");
+    });
   });
   document.getElementById("open-auth-modal-btn")?.addEventListener("click", () => {
     closeAvatarMenu();
