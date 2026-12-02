@@ -3524,7 +3524,7 @@ class ChamTestCenter {
                 <span>${isDetailExplOpen ? "Ẩn giải chi tiết" : "Giải chi tiết"}</span>
               </button>
             ` : ""}
-            <button type="button" class="cham-btn ${isGroupRevealed ? "" : "cham-btn-primary"}" id="cham-instant-check-btn">
+            <button type="button" class="cham-btn ${isGroupRevealed ? "" : "cham-btn-primary"}" id="cham-instant-check-btn" title="${isGroupRevealed ? "Ẩn đáp án (Phím Enter hoặc K)" : "Kiểm tra đáp án ngay (Phím Enter hoặc K)"}">
               ${isGroupRevealed ? "Ẩn đáp án" : "✓ Kiểm tra đáp án"}
             </button>
           </div>
@@ -3650,7 +3650,7 @@ class ChamTestCenter {
               <div class="cham-shortcut-row"><kbd>Chuột phải / ⊘</kbd><span>Gạch loại trừ phương án nhiễu (Strike-through elimination)</span></div>
               <div class="cham-shortcut-row"><kbd>← / →</kbd><span>Chuyển nhanh sang câu / cụm câu trước hoặc tiếp theo (mọi Part 1–7)</span></div>
               <div class="cham-shortcut-row"><kbd>Space</kbd> · <kbd>J</kbd>/<kbd>L</kbd> · <kbd>R</kbd><span>Phát/Dừng · Tua ±5s (hoặc <kbd>Shift + ←/→</kbd>) · Lặp đoạn A-B</span></div>
-              <div class="cham-shortcut-row"><kbd>K</kbd> / <kbd>G</kbd> / <kbd>F</kbd> / <kbd>N</kbd><span>Kiểm tra đáp án / Giải chi tiết / Gắn cờ / Ghi chú câu hiện tại</span></div>
+              <div class="cham-shortcut-row"><kbd>Enter</kbd> / <kbd>K</kbd> · <kbd>G</kbd> · <kbd>F</kbd> · <kbd>N</kbd><span>Kiểm tra đáp án / Giải chi tiết / Gắn cờ / Ghi chú câu hiện tại</span></div>
               <div class="cham-shortcut-row"><kbd>V</kbd> / <kbd>+ Lưu từ</kbd><span>Bôi đen từ vựng bất kỳ để lưu nhanh vào Flashcard SM-2</span></div>
             </div>
           </div>
@@ -4812,7 +4812,7 @@ class ChamTestCenter {
           }
         }
       } else if (!isReview && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (lowerKey === "k" && this.session?.mode === "practice") {
+        if ((lowerKey === "k" || (e.key === "Enter" && !e.shiftKey)) && this.session?.mode === "practice") {
           const checkBtn = this.rootEl?.querySelector("#cham-instant-check-btn");
           if (checkBtn) {
             e.preventDefault();

@@ -12,7 +12,7 @@ import { TranscriptSync } from "./transcriptSync.js?v=30.1";
 import { ExamSimulator } from "./examSimulator.js?v=30.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=30.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=32.1";
+import { initChamTestCenter } from "./chamTestCenter.js?v=32.2";
 import { initMaterialsCenter } from "./materialsCenter.js?v=30.1";
 import { initDashboardAndPractice } from "./dashboardPractice.js?v=31.0";
 import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=31.0";
@@ -1684,7 +1684,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=32.1", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=32.2", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }
@@ -2776,6 +2776,12 @@ function initGlobalShortcuts() {
     if (inWorkspace && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       e.preventDefault();
       navigatePrevNextTalk(e.key === "ArrowRight" ? 1 : -1);
+    } else if (inWorkspace && state.mode === "practice" && !examSimulator?.isActive && e.key === "Enter" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      const checkBtn = document.querySelector(".check-talk-btn");
+      if (checkBtn) {
+        e.preventDefault();
+        checkBtn.click();
+      }
     } else if (inWorkspace && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "f" || e.key === "F")) {
       e.preventDefault();
       toggleFocusMode();
@@ -3515,7 +3521,7 @@ function renderTalkCard(talk, talkKey, index, totalTalks, isExamMode = false) {
           ${isChecked ? `<span>Đã kiểm tra: <strong>${correctCount}/${qTotal} câu đúng</strong></span>` : `<span>Làm xong ${qTotal} câu? Kiểm tra để xem đáp án &amp; giải thích!</span>`}
         </div>
         <div class="check-talk-actions" style="display: flex; align-items: center; gap: 8px;">
-          <button type="button" class="check-talk-btn ${isChecked ? 'is-checked' : ''}">
+          <button type="button" class="check-talk-btn ${isChecked ? 'is-checked' : ''}" title="Kiểm tra đáp án (Phím Enter)">
             ${isChecked ? `${getIcon("checkCircle", 15)} <span>Đã kiểm tra (${correctCount}/${qTotal})</span>` : `${getIcon("check", 15)} <span>Kiểm tra bài này</span>`}
           </button>
           ${isChecked ? `
