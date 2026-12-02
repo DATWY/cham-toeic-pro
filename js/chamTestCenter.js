@@ -2036,7 +2036,7 @@ class ChamTestCenter {
     this.startSessionClock();
     this.render();
     this.preloadNextGroupAudio();
-    this.autoPlayIfExam();
+    this.scheduleListeningAutoPlay(1500);
   }
 
   /**
@@ -2323,7 +2323,7 @@ class ChamTestCenter {
     this.startSessionClock();
     this.render();
     this.preloadNextGroupAudio();
-    if (isTimed) this.autoPlayIfExam();
+    this.scheduleListeningAutoPlay(1500);
     return true;
   }
 
@@ -2394,6 +2394,7 @@ class ChamTestCenter {
     this.startSessionClock();
     this.render();
     this.preloadNextGroupAudio();
+    this.scheduleListeningAutoPlay(1500);
     showToast(`Bắt đầu làm lại ${totalQ} câu sai / bỏ qua!`, "info");
   }
 
@@ -2553,6 +2554,7 @@ class ChamTestCenter {
     this.startSessionClock();
     this.render();
     this.preloadNextGroupAudio();
+    this.scheduleListeningAutoPlay(1500);
     const skipNote = offlineSkipped > 0
       ? ` (bỏ qua ${offlineSkipped} đề chưa tải offline)`
       : "";
@@ -2712,28 +2714,46 @@ class ChamTestCenter {
     }, 1000);
   }
 
-  autoPlayIfExam() {
+  clearListeningAutoPlay() {
     if (this.autoPlayTimer) {
       clearTimeout(this.autoPlayTimer);
       this.autoPlayTimer = null;
     }
-    if (!this.session || this.view !== "runner" || this.session.mode !== "exam") return;
+  }
+
+  scheduleListeningAutoPlay(delayMs = 1500) {
+    this.clearListeningAutoPlay();
+    if (!this.session || (this.view !== "runner" && this.view !== "review")) return;
     const expectedGroupIdx = this.session.groupIdx;
+    const expectedView = this.view;
     const curGroup = this.session.groups[expectedGroupIdx];
-    if (curGroup && curGroup.audio && this.activeAudioEl) {
+    const curPart = Number(curGroup?.part || 0);
+    if (curGroup && curPart <= 4 && curGroup.audio && this.activeAudioEl) {
       const targetAudio = this.activeAudioEl;
       this.autoPlayTimer = setTimeout(() => {
         this.autoPlayTimer = null;
         if (
           this.isActive &&
-          this.view === "runner" &&
+          this.view === expectedView &&
           this.session?.groupIdx === expectedGroupIdx &&
-          this.activeAudioEl === targetAudio
+          this.activeAudioEl === targetAudio &&
+          !this.showSectionGate &&
+          !this.showReviewModal &&
+          !this.showHelpModal &&
+          !this.vocabSaveDraft &&
+          targetAudio.paused
         ) {
+          if (targetAudio.error) {
+            try { targetAudio.load(); } catch (_) {}
+          }
           targetAudio.play().catch(() => {});
         }
-      }, 300);
+      }, delayMs);
     }
+  }
+
+  autoPlayIfExam() {
+    this.scheduleListeningAutoPlay(1500);
   }
 
   doesQuestionMatchReviewFilter(q, filter = this.reviewFilter) {
@@ -2779,9 +2799,26 @@ class ChamTestCenter {
     const clamped = Math.max(0, Math.min(this.session.groups.length - 1, newIdx));
     const targetGroup = this.session.groups[clamped];
 
+    if (clamped === this.session.groupIdx) {
+      if (scrollQNum) {
+        this.focusedQNum = scrollQNum;
+        this.setFocusedQuestionInPlace(scrollQNum);
+        requestAnimationFrame(() => {
+          const card = document.querySelector(`.cham-q-card[data-qnum="${scrollQNum}"]`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("is-jump-highlight");
+            setTimeout(() => card.classList.remove("is-jump-highlight"), 1400);
+          }
+        });
+      }
+      return;
+    }
+
     if (this.view === "runner" && this.session.strictIigMode && targetGroup) {
       if (!this.session.listeningLocked && targetGroup.part >= 5) {
         this.clearAutoAdvance();
+        this.clearListeningAutoPlay();
         if (this.activeAudioEl) {
           try { this.activeAudioEl.pause(); } catch {}
         }
@@ -2796,10 +2833,7 @@ class ChamTestCenter {
     }
 
     this.clearAutoAdvance();
-    if (this.autoPlayTimer) {
-      clearTimeout(this.autoPlayTimer);
-      this.autoPlayTimer = null;
-    }
+    this.clearListeningAutoPlay();
     if (this.activeAudioEl) {
       try { this.activeAudioEl.pause(); } catch (_) {}
       this.activeAudioEl = null;
@@ -2820,8 +2854,8 @@ class ChamTestCenter {
     this.render();
     this.preloadNextGroupAudio();
 
-    if (this.view === "runner") {
-      this.autoPlayIfExam();
+    if (this.view === "runner" || this.view === "review") {
+      this.scheduleListeningAutoPlay(1500);
     }
 
     if (scrollQNum) {
@@ -3206,8 +3240,8 @@ class ChamTestCenter {
             ${getIcon("play", 16)}
           </button>
           ${!isStrictLockedScrub ? `
-            <button type="button" class="cham-btn cham-audio-seek-btn" id="cham-audio-back5-btn" title="Tua lùi 5 giây (Phím J hoặc ←)" aria-label="Tua lùi 5 giây">-5s</button>
-            <button type="button" class="cham-btn cham-audio-seek-btn" id="cham-audio-fwd5-btn" title="Tua tới 5 giây (Phím L hoặc →)" aria-label="Tua tới 5 giây">+5s</button>
+            <button type="button" class="cham-btn cham-audio-seek-btn" id="cham-audio-back5-btn" title="Tua lùi 5 giây (Phím J hoặc Shift + ←)" aria-label="Tua lùi 5 giây">-5s</button>
+            <button type="button" class="cham-btn cham-audio-seek-btn" id="cham-audio-fwd5-btn" title="Tua tới 5 giây (Phím L hoặc Shift + →)" aria-label="Tua tới 5 giây">+5s</button>
           ` : ""}
           <input type="range" class="cham-audio-scrubber" id="cham-audio-scrubber" min="0" max="100" step="0.1" value="0" ${isStrictLockedScrub ? "disabled" : ""} aria-label="Thanh tua âm thanh" title="${isStrictLockedScrub ? "Chuẩn thi IIG: không tua lại băng Listening" : "Kéo để tua băng nghe"}" />
           <span id="cham-audio-time" style="font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); min-width: 88px; text-align: center;">00:00 / 00:00</span>
@@ -3614,8 +3648,8 @@ class ChamTestCenter {
               <div class="cham-shortcut-row"><kbd>A / B / C / D</kbd><span>Hoặc phím <kbd>1–4</kbd>: Chọn nhanh đáp án mọi Part 1–7 (tự nhảy câu tiếp trong nhóm)</span></div>
               <div class="cham-shortcut-row"><kbd>↑ / ↓</kbd><span>Di chuyển nhanh giữa các câu hỏi trong cùng một nhóm (Part 3, 4, 6, 7)</span></div>
               <div class="cham-shortcut-row"><kbd>Chuột phải / ⊘</kbd><span>Gạch loại trừ phương án nhiễu (Strike-through elimination)</span></div>
-              <div class="cham-shortcut-row"><kbd>Alt + ← / →</kbd><span>Chuyển cụm câu trước / sau (phần Đọc Part 5–7 dùng thẳng <kbd>← / →</kbd>)</span></div>
-              <div class="cham-shortcut-row"><kbd>Space</kbd> · <kbd>J</kbd>/<kbd>L</kbd> · <kbd>R</kbd><span>Phát/Dừng · Tua ±5s · Lặp đoạn A-B (Luyện tập &amp; Chữa bài)</span></div>
+              <div class="cham-shortcut-row"><kbd>← / →</kbd><span>Chuyển nhanh sang câu / cụm câu trước hoặc tiếp theo (mọi Part 1–7)</span></div>
+              <div class="cham-shortcut-row"><kbd>Space</kbd> · <kbd>J</kbd>/<kbd>L</kbd> · <kbd>R</kbd><span>Phát/Dừng · Tua ±5s (hoặc <kbd>Shift + ←/→</kbd>) · Lặp đoạn A-B</span></div>
               <div class="cham-shortcut-row"><kbd>K</kbd> / <kbd>G</kbd> / <kbd>F</kbd> / <kbd>N</kbd><span>Kiểm tra đáp án / Giải chi tiết / Gắn cờ / Ghi chú câu hiện tại</span></div>
               <div class="cham-shortcut-row"><kbd>V</kbd> / <kbd>+ Lưu từ</kbd><span>Bôi đen từ vựng bất kỳ để lưu nhanh vào Flashcard SM-2</span></div>
             </div>
@@ -3717,8 +3751,8 @@ class ChamTestCenter {
 
           <div class="cham-runner-part-pills">
             <span class="v21-runner-q-counter tabular-nums" id="v21-runner-q-counter">${escHtml(runnerQCounterText)}</span>
-            <button type="button" class="cham-btn" id="cham-prev-group-top" ${!canGoPrev ? "disabled" : ""} style="padding: 5px 10px;" title="Câu trước (Alt + ←)">‹</button>
-            <button type="button" class="cham-btn" id="cham-next-group-top" ${!canGoNext ? "disabled" : ""} style="padding: 5px 10px;" title="Câu tiếp (Alt + →)">›</button>
+            <button type="button" class="cham-btn" id="cham-prev-group-top" ${!canGoPrev ? "disabled" : ""} style="padding: 5px 10px;" title="Câu trước (Phím ←)">‹</button>
+            <button type="button" class="cham-btn" id="cham-next-group-top" ${!canGoNext ? "disabled" : ""} style="padding: 5px 10px;" title="Câu tiếp (Phím →)">›</button>
             ${s.parts.length > 1 ? s.parts.map((p) => {
               const partDisabledInStrict = Boolean(
                 !isReview &&
@@ -3918,7 +3952,7 @@ class ChamTestCenter {
 
         <footer class="cham-runner-footer-bar">
           <div class="cham-footer-left">
-            <button type="button" class="cham-btn" id="cham-prev-group-bottom" ${!canGoPrev ? "disabled" : ""}>← Câu trước</button>
+            <button type="button" class="cham-btn" id="cham-prev-group-bottom" ${!canGoPrev ? "disabled" : ""} title="Câu trước (Phím ←)">← Câu trước</button>
             <span class="cham-footer-group-info">Nhóm ${s.groupIdx + 1}/${s.groups.length} · Câu ${escHtml(curGroup.range)}</span>
           </div>
           <div class="cham-footer-right">
@@ -3932,9 +3966,9 @@ class ChamTestCenter {
               <button type="button" class="cham-btn" id="cham-footer-review-btn">Rà soát (${unansweredCount} trống)</button>
             ` : ""}
             ${isLastListeningGroup ? `
-              <button type="button" class="cham-btn cham-btn-primary" id="cham-next-group-bottom">Chuyển sang Phần II: Reading →</button>
+              <button type="button" class="cham-btn cham-btn-primary" id="cham-next-group-bottom" title="Chuyển sang Phần II: Reading (Phím →)">Chuyển sang Phần II: Reading →</button>
             ` : `
-              <button type="button" class="cham-btn cham-btn-primary" id="cham-next-group-bottom" ${!canGoNext ? "disabled" : ""}>Câu tiếp →</button>
+              <button type="button" class="cham-btn cham-btn-primary" id="cham-next-group-bottom" ${!canGoNext ? "disabled" : ""} title="Câu tiếp (Phím →)">Câu tiếp →</button>
             `}
           </div>
         </footer>
@@ -4727,16 +4761,10 @@ class ChamTestCenter {
       const isStrictLockedScrub = Boolean(!isReview && (this.session?.strictIigMode || this.session?.strictListeningOnly) && !this.session?.listeningLocked && curPart <= 4);
       const lowerKey = String(e.key || "").toLowerCase();
 
-      if (e.altKey && e.key === "ArrowRight") {
+      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === "ArrowRight") {
         e.preventDefault();
         this.stepGroup(1);
-      } else if (e.altKey && e.key === "ArrowLeft") {
-        e.preventDefault();
-        this.stepGroup(-1);
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && !this.activeAudioEl && e.key === "ArrowRight") {
-        e.preventDefault();
-        this.stepGroup(1);
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && !this.activeAudioEl && e.key === "ArrowLeft") {
+      } else if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.key === "ArrowLeft") {
         e.preventDefault();
         this.stepGroup(-1);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown") && (curGroup?.questions || []).length > 1) {
@@ -4753,17 +4781,16 @@ class ChamTestCenter {
       } else if (e.code === "Space" && this.activeAudioEl && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         this.clearAutoAdvance();
-        if (this.autoPlayTimer) {
-          clearTimeout(this.autoPlayTimer);
-          this.autoPlayTimer = null;
-        }
+        this.clearListeningAutoPlay();
         if (this.activeAudioEl.paused) this.activeAudioEl.play().catch(() => {});
         else this.activeAudioEl.pause();
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && this.activeAudioEl && !isStrictLockedScrub && (lowerKey === "j" || e.key === "ArrowLeft")) {
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && this.activeAudioEl && !isStrictLockedScrub && (lowerKey === "j" || (e.shiftKey && e.key === "ArrowLeft"))) {
         e.preventDefault();
+        this.clearListeningAutoPlay();
         this.activeAudioEl.currentTime = Math.max(0, (this.activeAudioEl.currentTime || 0) - 5);
-      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && this.activeAudioEl && !isStrictLockedScrub && (lowerKey === "l" || e.key === "ArrowRight")) {
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey && this.activeAudioEl && !isStrictLockedScrub && (lowerKey === "l" || (e.shiftKey && e.key === "ArrowRight"))) {
         e.preventDefault();
+        this.clearListeningAutoPlay();
         const dur = Number.isFinite(this.activeAudioEl.duration) ? this.activeAudioEl.duration : (this.activeAudioEl.currentTime + 5);
         this.activeAudioEl.currentTime = Math.min(dur, (this.activeAudioEl.currentTime || 0) + 5);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey && this.activeAudioEl && !isStrictLockedScrub && lowerKey === "r") {
@@ -6284,10 +6311,12 @@ class ChamTestCenter {
 
         back5Btn?.addEventListener("click", () => {
           if (strictNoScrub) return;
+          this.clearListeningAutoPlay();
           audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 5);
         });
         fwd5Btn?.addEventListener("click", () => {
           if (strictNoScrub) return;
+          this.clearListeningAutoPlay();
           const dur = Number.isFinite(audioEl.duration) ? audioEl.duration : ((audioEl.currentTime || 0) + 5);
           audioEl.currentTime = Math.min(dur, (audioEl.currentTime || 0) + 5);
         });
@@ -6377,6 +6406,7 @@ class ChamTestCenter {
         });
 
         audioEl.addEventListener("play", () => {
+          this.clearListeningAutoPlay();
           if (fallbackBar) fallbackBar.hidden = true;
           if (playBtn) playBtn.innerHTML = getIcon("pause", 16);
         }, audioSig);
@@ -6409,6 +6439,7 @@ class ChamTestCenter {
         }, audioSig);
 
         scrubber?.addEventListener("input", () => {
+          this.clearListeningAutoPlay();
           const dur = audioEl.duration || 0;
           if (dur > 0) {
             audioEl.currentTime = (Number(scrubber.value) / 100) * dur;

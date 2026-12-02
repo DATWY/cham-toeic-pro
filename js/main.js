@@ -12,7 +12,7 @@ import { TranscriptSync } from "./transcriptSync.js?v=30.1";
 import { ExamSimulator } from "./examSimulator.js?v=30.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
 import { AnalyticsEngine } from "./analytics.js?v=30.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=32.0";
+import { initChamTestCenter } from "./chamTestCenter.js?v=32.1";
 import { initMaterialsCenter } from "./materialsCenter.js?v=30.1";
 import { initDashboardAndPractice } from "./dashboardPractice.js?v=31.0";
 import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=31.0";
@@ -1004,8 +1004,38 @@ function bindStudioDetailEvents(root, testId) {
   });
 }
 let activeAudio = null;
+let studioAutoPlayTimer = null;
+
+function clearStudioAutoPlay() {
+  if (studioAutoPlayTimer) {
+    clearTimeout(studioAutoPlayTimer);
+    studioAutoPlayTimer = null;
+  }
+}
+
+function scheduleStudioAutoPlay(delayMs = 1500) {
+  clearStudioAutoPlay();
+  if (studioLobbyState.view !== "workspace") return;
+  if (chamCenter?.isActive || materialsCenter?.isActive?.()) return;
+  const targetAudio = activeAudio;
+  if (!targetAudio) return;
+  studioAutoPlayTimer = setTimeout(() => {
+    studioAutoPlayTimer = null;
+    if (
+      studioLobbyState.view === "workspace" &&
+      !chamCenter?.isActive &&
+      !materialsCenter?.isActive?.() &&
+      activeAudio === targetAudio &&
+      !document.querySelector("dialog[open]") &&
+      targetAudio.paused
+    ) {
+      targetAudio.play().catch(() => {});
+    }
+  }, delayMs);
+}
 
 export function pauseActiveAudio() {
+  clearStudioAutoPlay();
   if (activeAudio && !activeAudio.paused) {
     try { activeAudio.pause(); } catch (_) {}
   }
@@ -1654,7 +1684,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=32.0", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=32.1", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }
@@ -2267,6 +2297,7 @@ function initFocusTheaterBar() {
       state.currentIndex[state.activeTest] = curIdx - 1;
       saveState();
       renderAll();
+      scheduleStudioAutoPlay(1500);
       updateFocusTheaterBar();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2280,6 +2311,7 @@ function initFocusTheaterBar() {
       state.currentIndex[state.activeTest] = curIdx + 1;
       saveState();
       renderAll();
+      scheduleStudioAutoPlay(1500);
       updateFocusTheaterBar();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -2656,6 +2688,7 @@ function navigatePrevNextTalk(delta) {
     if (nextExamIdx >= 0 && nextExamIdx < examSimulator.examTalks.length) {
       pauseActiveAudio();
       examSimulator.goToTalk(nextExamIdx);
+      scheduleStudioAutoPlay(1500);
     }
     return;
   }
@@ -2667,6 +2700,7 @@ function navigatePrevNextTalk(delta) {
     state.currentIndex[state.activeTest] = nextIdx;
     saveState();
     renderAll();
+    scheduleStudioAutoPlay(1500);
     if (state.focusMode) updateFocusTheaterBar();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2739,7 +2773,7 @@ function initGlobalShortcuts() {
 
     const inWorkspace = studioLobbyState.view === "workspace";
 
-    if (inWorkspace && e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    if (inWorkspace && !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
       e.preventDefault();
       navigatePrevNextTalk(e.key === "ArrowRight" ? 1 : -1);
     } else if (inWorkspace && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "f" || e.key === "F")) {
@@ -2748,6 +2782,7 @@ function initGlobalShortcuts() {
     } else if (inWorkspace && e.code === "Space" && !e.ctrlKey && !e.metaKey && !e.altKey) {
       if (activeAudio) {
         e.preventDefault();
+        clearStudioAutoPlay();
         if (activeAudio.paused) activeAudio.play().catch(() => {});
         else activeAudio.pause();
       }
@@ -3421,6 +3456,7 @@ function renderAll() {
       state.currentIndex[state.activeTest] = idx;
       saveState();
       renderAll();
+      scheduleStudioAutoPlay(1500);
     });
   });
 
@@ -3793,6 +3829,7 @@ function wireTalkCard(mountEl, talk, talkKey, isExamMode = false) {
 
     // Play Button with 5s Pre-Listen Skim Drill check
     playBtn?.addEventListener("click", () => {
+      clearStudioAutoPlay();
       if (audioEl.paused) {
         if (state.audioSettings.preListenSkim && Math.floor(audioEl.currentTime) === 0) {
           startSkimDrillCountdown(card, audioEl);
@@ -3803,6 +3840,7 @@ function wireTalkCard(mountEl, talk, talkKey, isExamMode = false) {
         audioEl.pause();
       }
     });
+    audioEl.addEventListener("play", () => clearStudioAutoPlay());
 
     // 5s Skim Drill Toggle Button
     const skimBtn = card.querySelector(".skim-drill-btn");
@@ -4157,6 +4195,7 @@ function wireTalkCard(mountEl, talk, talkKey, isExamMode = false) {
       state.currentIndex[state.activeTest] = curIdx - 1;
       saveState();
       renderAll();
+      scheduleStudioAutoPlay(1500);
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   });
@@ -4166,6 +4205,7 @@ function wireTalkCard(mountEl, talk, talkKey, isExamMode = false) {
       state.currentIndex[state.activeTest] = curIdx + 1;
       saveState();
       renderAll();
+      scheduleStudioAutoPlay(1500);
       window.scrollTo({ top: 0, behavior: "instant" });
     }
   });
