@@ -17,15 +17,15 @@ import {
   getTodayStudyMinutes,
   isDailyTaskDone,
   setDailyTaskDone
-} from "./store.js?v=30.0";
+} from "./store.js?v=30.1";
 import { getIcon } from "./uiIcons.js";
 import {
   estimateListeningScaledScore,
   estimateReadingScaledScore,
   mapTotalScoreToCEFR
-} from "./examSimulator.js?v=27.1";
-import { getCommentCountForTest } from "./communityCenter.js?v=30.0";
-import { getCurrentUser } from "./authLeaderboard.js?v=30.0";
+} from "./examSimulator.js?v=30.1";
+import { getCommentCountForTest } from "./communityCenter.js?v=30.1";
+import { getCurrentUser } from "./authLeaderboard.js?v=30.1";
 
 const CHAM_STORAGE_KEY = "neuro_cham_toeic_history_v1";
 const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
@@ -534,7 +534,7 @@ export function initDashboardAndPractice(options = {}) {
       {
         id: "vocab",
         title: "Ôn 20 từ vựng SRS",
-        sub: "Flashcard ngắt quãng SM-2 · Ghi nhớ dài hạn",
+        sub: "Flashcard SM-2 · Ghi nhớ dài hạn",
         btnLabel: "Ôn ngay",
         done: isDailyTaskDone("vocab", todayKey)
       },
@@ -567,12 +567,20 @@ export function initDashboardAndPractice(options = {}) {
     const ringCircumference = 2 * Math.PI * ringRadius;
     const ringOffset = ringCircumference * (1 - (progressPct / 100));
 
-    // Curated hot tests strip with real organic comment counts
+    // Curated hot tests strip with real organic comment counts (pick genuinely active discussions)
     const catalogTests = window.CHAM_TOEIC_CATALOG?.tests || [];
-    const hotSlugs = ["ets-2026-test-1", "ets-2024-test1", "test-au-vao-01"];
-    const featuredTests = hotSlugs
-      .map((sl) => catalogTests.find((t) => t.slug === sl))
-      .filter(Boolean);
+    const pickHottest = (pred, fallbackSlug) => {
+      const candidates = catalogTests.filter(pred);
+      if (candidates.length) {
+        return candidates.slice().sort((a, b) => getCommentCountForTest(b.slug, b) - getCommentCountForTest(a.slug, a))[0];
+      }
+      return catalogTests.find((t) => t.slug === fallbackSlug) || null;
+    };
+    const featuredTests = [
+      pickHottest((t) => t.testType === "full" && /ETS\s*2026/i.test(t.collection || ""), "ets-2026-test-1"),
+      pickHottest((t) => t.testType === "full" && /ETS\s*202[34]/i.test(t.collection || ""), "ets-2024-test6"),
+      catalogTests.find((t) => t.slug === "test-au-vao-01") || pickHottest((t) => t.testType === "mini", "mini-test-03")
+    ].filter(Boolean);
 
     homeRoot.innerHTML = `
       <div class="v21-container">

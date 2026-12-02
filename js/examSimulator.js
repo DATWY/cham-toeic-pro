@@ -5,7 +5,7 @@
  * Time-per-Question Pacing Telemetry & Answer-Change Analytics
  */
 
-import { state, saveState, notify, getAnswer } from "./store.js?v=30.0";
+import { state, saveState, notify, getAnswer } from "./store.js?v=30.1";
 import { getIcon } from "./uiIcons.js";
 
 const LISTENING_CURVE = [

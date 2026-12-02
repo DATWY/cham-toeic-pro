@@ -379,9 +379,9 @@ body.is-cham-runner-active #cham-hub-root {
 }
 
 #cham-resume-draft-btn {
-  max-width: 215px;
-  padding: 7px 11px;
-  font-size: 12.8px;
+  max-width: 340px;
+  padding: 7px 12px;
+  font-size: 13px;
   min-width: 0;
 }
 

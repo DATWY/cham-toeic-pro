@@ -4,19 +4,19 @@
  */
 
 import { icons, getIcon } from "./uiIcons.js";
-import { state, saveState, subscribe, updateMastery, recordActiveTime, getMasteryScore, getAnswer, setAnswer, deleteAnswer, getConfidence, setConfidence, deleteConfidence, getEliminations, toggleElimination, deleteEliminations } from "./store.js?v=30.0";
+import { state, saveState, subscribe, updateMastery, recordActiveTime, getMasteryScore, getAnswer, setAnswer, deleteAnswer, getConfidence, setConfidence, deleteConfidence, getEliminations, toggleElimination, deleteEliminations } from "./store.js?v=30.1";
 import { getAllFlashcards, saveFlashcard } from "./idb.js";
-import { AudioEngine, ambientSoundscape } from "./audioEngine.js?v=27.1";
-import { VoiceStudio } from "./voiceStudio.js?v=27.1";
-import { TranscriptSync } from "./transcriptSync.js?v=27.1";
-import { ExamSimulator } from "./examSimulator.js?v=27.1";
+import { AudioEngine, ambientSoundscape } from "./audioEngine.js?v=30.1";
+import { VoiceStudio } from "./voiceStudio.js?v=30.1";
+import { TranscriptSync } from "./transcriptSync.js?v=30.1";
+import { ExamSimulator } from "./examSimulator.js?v=30.1";
 import { VocabSRS } from "./vocabSrs.js?v=19.4";
-import { AnalyticsEngine } from "./analytics.js?v=27.1";
-import { initChamTestCenter } from "./chamTestCenter.js?v=30.0";
-import { initMaterialsCenter } from "./materialsCenter.js?v=27.1";
-import { initDashboardAndPractice } from "./dashboardPractice.js?v=30.0";
-import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=30.0";
-import { showToast, clearToasts, openGraphicLightbox, renderMasteryRing, applyHighlights, renderEvidenceAnalysis, renderVocabAndNotes, renderPart7Passages, renderReadingInspectorScript } from "./renderers.js?v=27.1";
+import { AnalyticsEngine } from "./analytics.js?v=30.1";
+import { initChamTestCenter } from "./chamTestCenter.js?v=30.1";
+import { initMaterialsCenter } from "./materialsCenter.js?v=30.1";
+import { initDashboardAndPractice } from "./dashboardPractice.js?v=30.1";
+import { initLeaderboardHub, openAuthModal, syncHeaderUserUI, syncUserProfileToCloud } from "./authLeaderboard.js?v=30.1";
+import { showToast, clearToasts, openGraphicLightbox, renderMasteryRing, applyHighlights, renderEvidenceAnalysis, renderVocabAndNotes, renderPart7Passages, renderReadingInspectorScript } from "./renderers.js?v=30.1";
 
 const CORE_TESTS = window.TOEIC_TESTS || [];
 const EXTRA_PART56_TESTS = Array.isArray(window.TOEIC_PART56_TESTS)
@@ -247,6 +247,12 @@ function setStudioView(view) {
   studioLobbyState.view = view;
   document.body.dataset.studioView = view;
 
+  // Close transient overlays when switching top-level views
+  const cmdPalette = document.querySelector(".command-palette-backdrop");
+  if (cmdPalette && cmdPalette.style.display !== "none") cmdPalette.style.display = "none";
+  const authModal = document.getElementById("v29-auth-modal-backdrop");
+  if (authModal) authModal.remove();
+
   const homeRoot = document.getElementById("v21-home-root");
   const practiceRoot = document.getElementById("v21-practice-root");
   const lbRoot = document.getElementById("v29-leaderboard-root");
@@ -368,6 +374,10 @@ function openHomeDashboard(opts = {}) {
   if (!opts.skipHash) {
     syncStudioHash("#/", Boolean(opts.replaceHash));
   }
+  updatePageSEO(
+    "CHAM TOEIC Pro — Luyện Thi TOEIC Online Miễn Phí Chuẩn IIG (302 Đề ETS 2022–2026)",
+    "Luyện thi TOEIC Online chuẩn IIG miễn phí với 302 bộ đề ETS 2022–2026, 17.603 câu hỏi đã rà soát đáp án, chọn độ khó A1–C2 theo từng Part 1–7, Bảng xếp hạng & thảo luận từng đề."
+  );
   dashboardPractice?.renderHome();
   if (opts.scrollTop !== false) {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -386,6 +396,12 @@ function openPracticeHub(partNum = null, opts = {}) {
     const targetHash = validPart ? `#/practice/part/${validPart}` : "#/practice";
     syncStudioHash(targetHash, Boolean(opts.replaceHash));
   }
+  updatePageSEO(
+    validPart
+      ? `Luyện TOEIC Part ${validPart} theo độ khó & dạng bài | CHAM TOEIC Pro`
+      : "Luyện tập TOEIC theo Part 1–7 (Chọn độ khó Cơ bản / TB / Nâng cao) | CHAM TOEIC Pro",
+    "Luyện TOEIC chuyên sâu theo từng Part 1–7 với lọc độ khó Cơ bản / Trung bình / Nâng cao, dạng bài cụ thể và giải thích chi tiết."
+  );
   dashboardPractice?.renderPractice(validPart);
   if (opts.scrollTop !== false) {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -405,6 +421,10 @@ function openMaterialsHub(tab = "books", opts = {}) {
     return;
   }
   setStudioView("materials");
+  updatePageSEO(
+    "Tài liệu Ôn thi TOEIC — Giáo trình Hackers, Ngữ pháp & Paraphrase ETS | CHAM TOEIC Pro",
+    "Kho tài liệu luyện thi TOEIC chọn lọc: giáo trình Hackers & ETS, chuyên đề ngữ pháp Part 5–6 có quiz chấm tức thì, từ điển Paraphrase và lộ trình 30 ngày."
+  );
   materialsCenter?.open(tab, Boolean(opts.fromHashChange));
 }
 
@@ -414,6 +434,12 @@ function openChamHub(slug = null, subRoute = null) {
   if (state.focusMode) toggleFocusMode();
   if (examSimulator?.isActive) examSimulator.exitEarly();
   setStudioView("cham");
+  if (!slug) {
+    updatePageSEO(
+      "Thi thử TOEIC Online — Kho 302 Đề ETS 2022–2026 | CHAM TOEIC Pro",
+      "Kho 302 bộ đề thi TOEIC ETS 2022–2026 (52 Full Test 200 câu, 21 Mini Test 100 câu, 229 đề thi lẻ Part 1–7) đã rà soát đáp án và gắn thẻ độ khó."
+    );
+  }
   chamCenter?.open(slug, subRoute);
 }
 
@@ -1242,11 +1268,23 @@ function closeAvatarMenu() {
   if (trg) trg.setAttribute("aria-expanded", "false");
 }
 
+function applyDocumentTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  // Prevent Chromium / Cốc Cốc Force Dark from inverting explicit Porcelain Light Mode
+  document.documentElement.style.colorScheme = isDark ? "dark" : "only light";
+  const mCs = document.querySelector('meta[name="color-scheme"]');
+  if (mCs) mCs.setAttribute("content", isDark ? "dark" : "only light");
+  const mTc = document.querySelector('meta[name="theme-color"]');
+  if (mTc) mTc.setAttribute("content", isDark ? "#070c17" : "#f3f7fc");
+}
+if (typeof window !== "undefined") window.applyDocumentTheme = applyDocumentTheme;
+
 function cycleStudioTheme() {
   state.theme = state.theme === "light" ? "dark" : "light";
   state.userPickedTheme = true;
 
-  document.documentElement.setAttribute("data-theme", state.theme);
+  applyDocumentTheme(state.theme);
   saveState();
   syncAvatarMenuState();
   const themeNames = { light: "Sáng (Porcelain Studio)", dark: "Tối (Obsidian Pro)" };
@@ -1254,7 +1292,7 @@ function cycleStudioTheme() {
 }
 
 function initThemeAndReader() {
-  document.documentElement.setAttribute("data-theme", state.theme);
+  applyDocumentTheme(state.theme);
   applyReaderSettings();
   syncAvatarMenuState();
 
@@ -1266,6 +1304,14 @@ function initThemeAndReader() {
   });
   document.getElementById("theme-toggle-runner")?.addEventListener("click", cycleStudioTheme);
   window.addEventListener("cham:theme-changed", () => syncAvatarMenuState());
+  window.addEventListener("cham:comments-changed", (ev) => {
+    const slug = ev?.detail?.slug;
+    const count = ev?.detail?.count;
+    const badge = document.getElementById("cham-detail-cmt-count");
+    if (badge && slug && badge.dataset.slug === slug && typeof count === "number") {
+      badge.textContent = `💬 ${count} bình luận`;
+    }
+  });
 
   // Quick font size buttons inside avatar menu
   document.querySelectorAll("[data-quick-fontsize]").forEach((btn) => {
@@ -1408,7 +1454,7 @@ function openReaderSettingsModal() {
       btn.onclick = () => {
         state.theme = btn.dataset.themeVal === "dark" ? "dark" : "light";
         state.userPickedTheme = true;
-        document.documentElement.setAttribute("data-theme", state.theme);
+        applyDocumentTheme(state.theme);
         saveState();
         syncAvatarMenuState();
         themeGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.themeVal === state.theme));
@@ -1608,7 +1654,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=25.4", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=30.1", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }
@@ -2767,11 +2813,12 @@ function openCommandPalette() {
       { label: `Luyện tập theo Part 1–7 (Ngân hàng ${totalAllBanks} bộ đề)`, action: () => openPracticeHub(null) },
       { label: `Thi thử TOEIC: Kho ${chamList.length} Đề Full Test, Mini Test & Đề lẻ`, action: () => openChamHub() },
       { label: "Làm Test Đầu Vào (Định vị trình độ A1–C1)", action: () => openChamHub("test-au-vao-01") },
+      { label: "Bảng xếp hạng TOEIC (Top Điểm 990 & Streak)", action: () => openLeaderboardHub() },
       { label: "Tài liệu Hackers & ETS (Giáo trình, Ngữ pháp, Paraphrase)", action: () => openMaterialsHub("books") },
       { label: `Thống kê năng lực & Ma trận độ khó CEFR (${totalAllBanks} đề)`, action: () => openAnalyticsModal("matrix") },
       { label: "Mở kho thẻ Flashcard SM-2", action: () => openFlashcardModal() },
       { label: "Chiến lược bứt phá TOEIC 900+", action: () => openStrategyModal() },
-      { label: "Đổi giao diện (Light Blue / Tối Slate)", action: () => document.getElementById("theme-toggle")?.click() },
+      { label: "Đổi giao diện Sáng / Tối (Porcelain / Obsidian)", action: () => document.getElementById("theme-toggle")?.click() },
       { label: "Cài đặt hiển thị & Lưu Cache Offline", action: () => openReaderSettingsModal() },
       { label: "Bảng phím tắt thao tác nhanh (Keyboard Shortcuts - Phím ?)", action: () => openShortcutsModal() },
       { label: "Chấm điểm toàn bộ đề thi (Studio)", action: () => { if (studioLobbyState.view !== "workspace") enterStudioWorkspace(state.activeTest); gradeCurrentTest(); } },

@@ -14,12 +14,12 @@
  */
 
 import { getIcon } from "./uiIcons.js";
-import { state, saveState, recordActiveTime } from "./store.js?v=30.0";
-import { estimateListeningScaledScore, estimateReadingScaledScore, mapTotalScoreToCEFR } from "./examSimulator.js?v=27.1";
-import { openGraphicLightbox, showToast, clearToasts } from "./renderers.js?v=27.1";
+import { state, saveState, recordActiveTime } from "./store.js?v=30.1";
+import { estimateListeningScaledScore, estimateReadingScaledScore, mapTotalScoreToCEFR } from "./examSimulator.js?v=30.1";
+import { openGraphicLightbox, showToast, clearToasts } from "./renderers.js?v=30.1";
 import { analyzeQuestionTrapsAndTips, decodeRichEntities, stripPart12SpeakerTags } from "./toeicTrapEngine.js?v=25.4";
-import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=30.0";
-import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=30.0";
+import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=30.1";
+import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=30.1";
 
 const CHAM_SVG = {
   users: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -808,7 +808,11 @@ class ChamTestCenter {
   cycleTheme() {
     state.theme = state.theme === "light" ? "dark" : "light";
     state.userPickedTheme = true;
-    document.documentElement.setAttribute("data-theme", state.theme);
+    if (typeof window.applyDocumentTheme === "function") {
+      window.applyDocumentTheme(state.theme);
+    } else {
+      document.documentElement.setAttribute("data-theme", state.theme);
+    }
     saveState();
     window.dispatchEvent(new CustomEvent("cham:theme-changed", { detail: { theme: state.theme } }));
     const themeNames = { light: "Sáng (Porcelain Studio)", dark: "Tối (Obsidian Pro)" };
@@ -870,6 +874,10 @@ class ChamTestCenter {
     }
     this.view = "library";
     this.syncUrlHash("#/tests", replaceHash);
+    window.updatePageSEO?.(
+      "Thi thử TOEIC Online — Kho 302 Đề ETS 2022–2026 | CHAM TOEIC Pro",
+      "Kho 302 bộ đề thi TOEIC ETS 2022–2026 (52 Full Test 200 câu, 21 Mini Test 100 câu, 229 đề thi lẻ Part 1–7) đã rà soát đáp án và gắn thẻ độ khó."
+    );
     this.render();
     window.scrollTo({ top: 0, behavior: "instant" });
   }
@@ -1505,7 +1513,7 @@ class ChamTestCenter {
               <span>·</span>
               <span>${meta.totalQuestions} câu hỏi</span>
               <span>·</span>
-              <span>💬 ${getCommentCountForTest(slug, meta)} bình luận</span>
+              <span id="cham-detail-cmt-count" data-slug="${escHtml(slug)}">💬 ${getCommentCountForTest(slug, meta)} bình luận</span>
               ${Number(meta.attemptCount || 0) > 0 ? `<span>·</span><span>${Number(meta.attemptCount).toLocaleString("vi-VN")} lượt thi</span>` : ""}
               ${diff ? `<span>·</span><span>Độ khó ${diffScore}/100 (Band ${escHtml(diff.toeicBand || "550–780")}đ)</span>` : ""}
             </div>

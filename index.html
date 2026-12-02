@@ -9,7 +9,7 @@
   <meta name="author" content="CHAM TOEIC Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#0369a1" />
+  <meta name="theme-color" content="#f3f7fc" />
   <script>
     (function () {
       try {
@@ -18,7 +18,13 @@
         var theme = (parsed && parsed.userPickedTheme && (parsed.theme === "dark" || parsed.theme === "light"))
           ? parsed.theme
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var isDark = theme === "dark";
         document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = isDark ? "dark" : "only light";
+        var mCs = document.querySelector('meta[name="color-scheme"]');
+        if (mCs) mCs.setAttribute("content", isDark ? "dark" : "only light");
+        var mTc = document.querySelector('meta[name="theme-color"]');
+        if (mTc) mTc.setAttribute("content", isDark ? "#070c17" : "#f3f7fc");
       } catch (e) {}
     })();
   </script>
@@ -107,12 +113,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
   
-  <link rel="stylesheet" href="styles/tokens.css?v=30.0" />
+  <link rel="stylesheet" href="styles/tokens.css?v=30.1" />
   <link rel="stylesheet" href="styles/base.css?v=28.0" />
-  <link rel="stylesheet" href="styles/layout.css?v=21.0" />
+  <link rel="stylesheet" href="styles/layout.css?v=30.1" />
   <link rel="stylesheet" href="styles/components.css?v=27.1" />
-  <link rel="stylesheet" href="styles/cham-hub.css?v=30.0" />
-  <link rel="stylesheet" href="styles/v21-remake.css?v=30.0" />
+  <link rel="stylesheet" href="styles/cham-hub.css?v=30.1" />
+  <link rel="stylesheet" href="styles/v21-remake.css?v=30.1" />
 </head>
 <body data-studio-view="home">
   <!-- Unified Global Navigation & Focused Studio Runner Header (v21.0) -->
@@ -755,6 +761,6 @@
   <script src="js/toeicMaterialsData.js?v=19.3"></script>
   <script src="js/toeicVocabData.js?v=19.0"></script>
   <script src="js/toeicStrategyData.js?v=19.4"></script>
-  <script type="module" src="js/main.js?v=30.0"></script>
+  <script type="module" src="js/main.js?v=30.1"></script>
 </body>
 </html>

@@ -5093,6 +5093,7 @@ body {
 .v30-part-bars {
   position: relative;
   padding-top: 8px;
+  padding-right: 44px;
 }
 
 .v30-chart-threshold-line {
@@ -5394,11 +5395,7 @@ body {
 
 /* --- Test Library (#/tests) Polish + Organic Comment Count Badges --- */
 .v21-tests-sidebar {
-  position: sticky;
-  top: 78px;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
-  scrollbar-width: thin;
+  align-self: start;
 }
 
 .v21-test-row {
@@ -5788,14 +5785,20 @@ body {
     box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
   }
 
-  body.cham-in-runner .v30-mobile-bottom-nav,
-  body.focus-mode .v30-mobile-bottom-nav,
+  body.is-cham-runner-active .v30-mobile-bottom-nav,
+  body.is-focus-mode .v30-mobile-bottom-nav,
   body[data-studio-view="workspace"] .v30-mobile-bottom-nav {
     display: none !important;
   }
 
   body {
     padding-bottom: 68px;
+  }
+
+  body.is-cham-runner-active,
+  body.is-focus-mode,
+  body[data-studio-view="workspace"] {
+    padding-bottom: 0;
   }
 
   .v30-mbnav-item {

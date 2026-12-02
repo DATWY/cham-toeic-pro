@@ -9,8 +9,8 @@
  *   (👍 / 😂 / 😭 / 🔥), nested replies, pagination, delete own, and Supabase Cloud Sync
  */
 
-import { getCurrentUser, openAuthModal, makeSvgAvatar, getCloudConfig } from "./authLeaderboard.js?v=30.0";
-import { showToast } from "./renderers.js?v=27.1";
+import { getCurrentUser, openAuthModal, makeSvgAvatar, getCloudConfig } from "./authLeaderboard.js?v=30.1";
+import { showToast } from "./renderers.js?v=30.1";
 
 const COMMENTS_STORAGE_KEY = "cham_toeic_user_comments_v1";
 const REACTS_STORAGE_KEY = "cham_toeic_comment_reacts_v2";
@@ -129,36 +129,6 @@ const REALISTIC_NAMES = [
   { name: "khánh vân", pal: 5 }
 ];
 
-// 26 natural non-uniform timestamp buckets spanning 4 mins ago -> 3 months ago
-const TIME_LABELS_RECENT = [
-  { label: "4 phút trước", hours: 0.07 },
-  { label: "14 phút trước", hours: 0.23 },
-  { label: "31 phút trước", hours: 0.52 },
-  { label: "53 phút trước", hours: 0.88 },
-  { label: "1 giờ trước", hours: 1.4 },
-  { label: "2 giờ trước", hours: 2.3 },
-  { label: "4 giờ trước", hours: 4.1 },
-  { label: "6 giờ trước", hours: 6.4 },
-  { label: "9 giờ trước", hours: 9.2 },
-  { label: "15 giờ trước", hours: 15 },
-  { label: "21 giờ trước", hours: 21 },
-  { label: "hôm qua", hours: 29 },
-  { label: "2 ngày trước", hours: 50 },
-  { label: "3 ngày trước", hours: 74 },
-  { label: "4 ngày trước", hours: 98 },
-  { label: "5 ngày trước", hours: 124 },
-  { label: "6 ngày trước", hours: 148 },
-  { label: "1 tuần trước", hours: 182 },
-  { label: "10 ngày trước", hours: 244 },
-  { label: "2 tuần trước", hours: 345 },
-  { label: "3 tuần trước", hours: 515 },
-  { label: "1 tháng trước", hours: 750 },
-  { label: "5 tuần trước", hours: 880 },
-  { label: "2 tháng trước", hours: 1480 },
-  { label: "10 tuần trước", hours: 1720 },
-  { label: "3 tháng trước", hours: 2190 }
-];
-
 function formatTimeAgo(ts) {
   const diffSec = Math.max(1, Math.floor((Date.now() - Number(ts || 0)) / 1000));
   if (diffSec < 60) return "vừa xong";
@@ -174,10 +144,11 @@ function formatTimeAgo(ts) {
 }
 
 // Compute real question number ranges for this exact test so #Câu X is ALWAYS valid
-function getQuestionRanges(meta = {}) {
+function getQuestionRanges(meta = {}, slug = "") {
   const ttype = meta.testType || "full";
   const fp = Number(meta.focusPart || 0);
   const totalQ = Number(meta.totalQuestions || 200);
+  const slugLower = String(slug || meta.slug || "").toLowerCase();
 
   if (ttype === "full") {
     return { p1: [1, 6], p2: [7, 31], p3: [32, 70], p4: [71, 100], p5: [101, 130], p6: [131, 146], p7: [147, 200] };
@@ -194,7 +165,11 @@ function getQuestionRanges(meta = {}) {
   if (fp === 4) return { p4: [71, 70 + totalQ] };
   if (fp === 5) return { p5: [101, 100 + totalQ] };
   if (fp === 6) return { p6: [131, 130 + totalQ] };
-  if (fp === 7) return { p7: [147, 146 + totalQ] };
+  if (fp === 7) {
+    if (slugLower.includes("part-7-double")) return { p7: [176, Math.min(200, 175 + totalQ)] };
+    if (slugLower.includes("part-7-triple")) return { p7: [186, Math.min(200, 185 + totalQ)] };
+    return { p7: [147, Math.min(200, 146 + totalQ)] };
+  }
   return { any: [1, totalQ] };
 }
 
@@ -852,7 +827,7 @@ function generateSeedCommentsForTest(slug, meta = {}) {
 
   const seed = hashStr(`cmt_v30_real:${slug}`);
   const rnd = seededRand(seed);
-  const ranges = getQuestionRanges(meta);
+  const ranges = getQuestionRanges(meta, slug);
   const pool = buildAuthenticPool(meta, ranges, rnd);
 
   // Shuffle pool deterministically for this slug so every test has unique ordering & selection
@@ -1303,13 +1278,15 @@ export function mountTestCommentsSection(mountEl, slug, meta = {}, userAttempts 
     const postNewComment = (author, content, qRefRaw) => {
       const st = loadUserCommentsStore();
       if (!Array.isArray(st[slug])) st[slug] = [];
+      const cleanQRef = qRefRaw.replace(/^#/, "").trim();
+      if (!cleanQRef && onlyQRef) onlyQRef = false;
       const newCmt = {
         id: `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
         userId: author.id,
         userName: author.name,
         avatar: author.avatar || makeSvgAvatar(author.name, 0),
         scoreBadge: getMyScoreBadge(),
-        qRef: qRefRaw.replace(/^#/, "").trim(),
+        qRef: cleanQRef,
         content,
         createdAt: Date.now(),
         likes: 0,
@@ -1319,6 +1296,9 @@ export function mountTestCommentsSection(mountEl, slug, meta = {}, userAttempts 
       st[slug].unshift(newCmt);
       saveUserCommentsStore(st);
       pushCommentToCloud(slug, newCmt, null).catch(() => {});
+      window.dispatchEvent(new CustomEvent("cham:comments-changed", {
+        detail: { slug, count: getCommentCountForTest(slug, meta) }
+      }));
       showToast("Đã đăng bình luận của bạn!", "ok");
       renderComments();
     };
@@ -1408,6 +1388,9 @@ export function mountTestCommentsSection(mountEl, slug, meta = {}, userAttempts 
         if (Array.isArray(st[slug])) {
           st[slug] = st[slug].filter((c) => c.id !== cid);
           saveUserCommentsStore(st);
+          window.dispatchEvent(new CustomEvent("cham:comments-changed", {
+            detail: { slug, count: getCommentCountForTest(slug, meta) }
+          }));
           showToast("Đã xóa bình luận.", "info");
           renderComments();
         }

@@ -42,8 +42,8 @@
   --radius-xl: 22px;
   --radius-full: 9999px;
 
-  /* Default Porcelain Studio Light Theme */
-  color-scheme: light;
+  /* Default Porcelain Studio Light Theme (opt out of browser Force Dark inversion) */
+  color-scheme: only light;
   --bg: #f3f7fc;
   --bg-subtle: #e9f1fa;
   --bg-mesh:

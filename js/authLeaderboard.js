@@ -6,9 +6,9 @@
  *   Per-Test Top 5 widget, and optional Supabase Cloud Sync for multi-user scale.
  */
 
-import { getStudyStreakDays, getTargetScore } from "./store.js?v=30.0";
-import { showToast } from "./renderers.js?v=27.1";
-import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=30.0";
+import { getStudyStreakDays, getTargetScore } from "./store.js?v=30.1";
+import { showToast } from "./renderers.js?v=30.1";
+import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=30.1";
 
 const AUTH_USER_KEY = "cham_toeic_auth_user_v1";
 const FB_APPID_OVERRIDE_KEY = "cham_toeic_fb_appid_v1";

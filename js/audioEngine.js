@@ -5,7 +5,7 @@
  */
 
 import { getCachedWaveform, setCachedWaveform } from "./idb.js";
-import { recordActiveTime } from "./store.js?v=30.0";
+import { recordActiveTime } from "./store.js?v=30.1";
 
 let sharedAudioCtx = null;
 function getAudioContext() {
