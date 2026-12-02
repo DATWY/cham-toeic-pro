@@ -5638,7 +5638,15 @@ body {
   padding: 3px;
   border-radius: 50%;
   display: inline-flex;
-  margin: 4px auto;
+  align-items: center;
+  justify-content: center;
+  margin: 6px auto 2px;
+}
+
+.v30-podium-av-ring .v29-podium-avatar {
+  margin-top: 0 !important;
+  border: 3px solid var(--surface) !important;
+  display: block;
 }
 
 .v30-podium-av-ring.is-rank-1 {
@@ -5836,5 +5844,359 @@ body {
   }
   .v30-quick-strip {
     grid-template-columns: 1fr !important;
+  }
+}
+
+/* ============================================================
+   CHAM TOEIC Pro v31.0 — Simplified UX & Pixel-Precise UI
+   - Fast 3-step above-the-fold Part Practice layout
+   - Collapsible Advanced Filters (Part Practice & Tests Sidebar)
+   - Compact 7-Part Cards & Clean Aside Switcher Tabs
+   ============================================================ */
+
+/* Compact 7-Part Cards so Listening & Reading sit cleanly in viewport */
+.v30-part-card {
+  padding: 16px 18px !important;
+}
+
+.v30-part-card .v21-part-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.v30-part-card .v21-part-desc {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.v30-part-card .v28-part-diff-mini {
+  margin: 0 0 10px;
+}
+
+.v30-part-card .v21-part-footer {
+  padding-top: 10px;
+}
+
+/* Part Practice Config (#/practice/part/:n) — Above-the-fold 3-step layout */
+.v31-config-card {
+  padding: 22px 24px !important;
+}
+
+.v31-config-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.v31-config-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.v31-config-stat-pill strong {
+  color: var(--text);
+}
+
+.v31-compact-group {
+  margin-bottom: 16px !important;
+}
+
+.v31-inline-config-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.v31-inline-config-grid .v21-seg-row {
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.v31-inline-config-grid .v21-seg-pill {
+  padding: 8px 12px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.v31-mode-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.v31-mode-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: calc(var(--radius-md) - 3px);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.v31-mode-btn:hover {
+  color: var(--text);
+}
+
+.v31-mode-btn.is-active {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.v31-mode-hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.v31-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.v31-cta-row .v21-primary-cta {
+  width: auto !important;
+  flex: 1 1 280px;
+}
+
+.v31-ready-meta {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.v31-ready-meta strong {
+  color: var(--text);
+}
+
+/* Collapsible Advanced Filters inside Part Practice */
+.v31-adv-wrap {
+  margin-top: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.v31-adv-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.v31-adv-toggle:hover {
+  background: var(--surface-2);
+}
+
+.v31-adv-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v31-adv-sub {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.v31-adv-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.v31-adv-chev {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.v31-adv-body {
+  padding: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--surface);
+}
+
+.v31-adv-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.v31-adv-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.v31-compact-toggle {
+  padding: 10px 12px !important;
+}
+
+/* Right Aside Tabs inside Part Practice */
+.v31-aside-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.v31-aside-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: calc(var(--radius-md) - 3px);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.v31-aside-tab:hover {
+  color: var(--text);
+}
+
+.v31-aside-tab.is-active {
+  background: var(--surface) !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-border) !important;
+  box-shadow: var(--shadow-xs) !important;
+}
+
+.v31-aside-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Simplified Tests Library Sidebar (#/tests) */
+.v31-side-more-btn {
+  margin-top: 4px;
+  padding: 6px 10px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.v31-side-more-btn:hover {
+  background: var(--accent-soft);
+}
+
+.v31-status-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.v31-side-adv {
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.v31-side-adv-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.v31-side-adv-toggle:hover {
+  background: var(--surface-2);
+  border-color: var(--accent-border);
+}
+
+.v31-side-adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .v31-inline-config-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .v31-inline-config-grid .v21-seg-row {
+    flex-wrap: wrap;
   }
 }

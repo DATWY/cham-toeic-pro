@@ -24,8 +24,8 @@ import {
   estimateReadingScaledScore,
   mapTotalScoreToCEFR
 } from "./examSimulator.js?v=30.1";
-import { getCommentCountForTest } from "./communityCenter.js?v=30.1";
-import { getCurrentUser } from "./authLeaderboard.js?v=30.1";
+import { getCommentCountForTest } from "./communityCenter.js?v=31.0";
+import { getCurrentUser } from "./authLeaderboard.js?v=31.0";
 
 const CHAM_STORAGE_KEY = "neuro_cham_toeic_history_v1";
 const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
@@ -483,6 +483,8 @@ export function initDashboardAndPractice(options = {}) {
     difficulty: "ALL", // 'ALL' | 'easy' | 'medium' | 'hard'
     skillTag: "ALL", // 'ALL' | canonical tag string
     unseenFirst: true,
+    showAdvancedPartOpts: false,
+    asideTab: "partTests", // 'partTests' | 'studio'
     mistakePartFilter: "ALL" // 'ALL' | '1'..'7'
   };
 
@@ -797,38 +799,6 @@ export function initDashboardAndPractice(options = {}) {
           </section>
         ` : ""}
 
-        <!-- 3. Elevated Quick-Summary Navigation Strip -->
-        <section class="v21-quick-strip v30-quick-strip" aria-label="Lối tắt nhanh">
-          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-tests">
-            <span class="v30-quick-ico is-blue" aria-hidden="true">📝</span>
-            <span class="v30-quick-body">
-              <span class="v21-quick-label">Đề thi thử ETS</span>
-              <span class="v21-quick-val tabular-nums">${summary.completedTestCount}/${summary.totalCatalogTests} đề đã làm</span>
-            </span>
-          </button>
-          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-practice">
-            <span class="v30-quick-ico is-indigo" aria-hidden="true">🎯</span>
-            <span class="v30-quick-body">
-              <span class="v21-quick-label">Câu đã luyện</span>
-              <span class="v21-quick-val tabular-nums">${summary.totalAnswered.toLocaleString("vi-VN")} câu</span>
-            </span>
-          </button>
-          <button type="button" class="v21-quick-item v30-quick-item" id="v21-quick-materials">
-            <span class="v30-quick-ico is-emerald" aria-hidden="true">📖</span>
-            <span class="v30-quick-body">
-              <span class="v21-quick-label">Tài liệu Hackers &amp; ETS</span>
-              <span class="v21-quick-val">6 giáo trình · 8 chuyên đề</span>
-            </span>
-          </button>
-          <button type="button" class="v21-quick-item v30-quick-item" id="v30-quick-leaderboard">
-            <span class="v30-quick-ico is-amber" aria-hidden="true">🏆</span>
-            <span class="v30-quick-body">
-              <span class="v21-quick-label">Bảng xếp hạng</span>
-              <span class="v21-quick-val">Đua Top 990 &amp; Streak</span>
-            </span>
-          </button>
-        </section>
-
         ${summary.mistakeVault.total > 0 ? `
           <section class="v21-card v27-mistake-banner" id="v27-home-mistake-banner" aria-label="Kho câu sai tích lũy">
             <div class="v27-mistake-banner-main">
@@ -1036,10 +1006,11 @@ export function initDashboardAndPractice(options = {}) {
     const renderPartCard = (p) => {
       const hasAns = p.answered > 0;
       const isWeak = hasAns && p.accuracyPct < 70;
-      const shownDone = Number.isFinite(p.uniqueAnswered) ? p.uniqueAnswered : Math.min(p.totalInBank, p.answered);
-      const donePct = p.totalInBank > 0 ? Math.min(100, Math.round((shownDone / p.totalInBank) * 100)) : 0;
       const pIdx = window.PART_PRACTICE_INDEX?.parts?.[String(p.part)];
       const cnts = pIdx?.counts || null;
+      const canonicalTotal = Number(cnts?.ALL || p.totalInBank || 0);
+      const shownDone = Math.min(canonicalTotal, Number.isFinite(p.uniqueAnswered) ? p.uniqueAnswered : Math.min(canonicalTotal, p.answered));
+      const donePct = canonicalTotal > 0 ? Math.min(100, Math.round((shownDone / canonicalTotal) * 100)) : 0;
       const isListening = p.section === "Listening";
       return `
         <button type="button" class="v21-card v21-part-card v30-part-card ${isListening ? "is-listening" : "is-reading"} ${isWeak ? "is-weak-part" : ""}" data-practice-part="${p.part}">
@@ -1053,19 +1024,18 @@ export function initDashboardAndPractice(options = {}) {
               : (hasAns ? `<span class="v21-acc-pill">${p.accuracyPct}% đúng</span>` : `<span class="v21-muted-pill">Chưa luyện</span>`)}
           </div>
           <h3 class="v21-part-title">${esc(p.name)}</h3>
-          <span class="v30-part-en">${esc(p.enName)}</span>
           <p class="v21-part-desc">${esc(p.format)}</p>
           ${cnts ? `
             <div class="v28-part-diff-mini tabular-nums" aria-label="Phân bổ độ khó Part ${p.part}">
-              <span class="is-easy">Cơ bản: ${cnts.easy}</span>
-              <span class="is-medium">TB: ${cnts.medium}</span>
-              <span class="is-hard">Nâng cao: ${cnts.hard}</span>
+              <span class="is-easy">Cơ bản ${cnts.easy}</span>
+              <span class="is-medium">TB ${cnts.medium}</span>
+              <span class="is-hard">Nâng cao ${cnts.hard}</span>
             </div>
           ` : ""}
           <div class="v21-part-footer">
             <div class="v21-part-progress">
               <div class="v21-mini-track"><span style="width: ${donePct}%;"></span></div>
-              <span class="v21-part-count tabular-nums">Đã làm ${shownDone.toLocaleString("vi-VN")} / ${p.totalInBank.toLocaleString("vi-VN")} câu</span>
+              <span class="v21-part-count tabular-nums">Đã làm ${shownDone.toLocaleString("vi-VN")} / ${canonicalTotal.toLocaleString("vi-VN")} câu</span>
             </div>
             <span class="v21-part-cta">Luyện →</span>
           </div>
@@ -1073,8 +1043,9 @@ export function initDashboardAndPractice(options = {}) {
       `;
     };
 
-    const totalBankTests = (window.CHAM_TOEIC_CATALOG?.tests || []).length + (getTests() || []).length;
-    const totalBankQs = summary.parts.reduce((acc, p) => acc + (p.totalInBank || 0), 0);
+    const catalogList = window.CHAM_TOEIC_CATALOG?.tests || [];
+    const totalBankTests = catalogList.length || 302;
+    const totalBankQs = Number(window.CHAM_TOEIC_CATALOG?.totalQuestions || catalogList.reduce((acc, t) => acc + Number(t.totalQuestions || 0), 0));
     const mv = summary.mistakeVault || { total: 0, byPart: {} };
     if (uiState.mistakePartFilter !== "ALL" && !mv.byPart?.[Number(uiState.mistakePartFilter)]) {
       uiState.mistakePartFilter = "ALL";
@@ -1088,7 +1059,7 @@ export function initDashboardAndPractice(options = {}) {
         <div class="v21-page-head">
           <div>
             <h1 class="v21-page-title">Luyện tập theo Part</h1>
-            <p class="v21-page-sub">Chọn kỹ năng cần cải thiện từ tổng ngân hàng <strong>${totalBankTests} bộ đề</strong> (${totalBankQs.toLocaleString("vi-VN")} câu hỏi) gồm Full Test, Mini Test &amp; Đề thi lẻ từng Part.</p>
+            <p class="v21-page-sub">Chọn 1 trong 7 Part để luyện theo độ khó từ kho <strong>${totalBankTests} bộ đề</strong> (${totalBankQs.toLocaleString("vi-VN")} câu hỏi chuẩn ETS).</p>
           </div>
         </div>
 
@@ -1242,17 +1213,40 @@ export function initDashboardAndPractice(options = {}) {
       : singlePartTestsAll.filter((t) => (t.difficultyTier || "medium") === activeDiff);
 
     const historyMap = readChamHistory().attemptsBySlug || {};
+    const canonicalPartTotal = Number(tierCounts.ALL || partInfo.totalInBank || 0);
+    const shownPartDone = Math.min(canonicalPartTotal, partInfo.uniqueAnswered || 0);
     const effectiveCount = availableCount > 0 ? Math.min(uiState.questionCount, availableCount) : uiState.questionCount;
     const estMinutes = Math.max(3, Math.round((effectiveCount * partInfo.secPerQ) / 60));
 
     const diffCards = [
-      { id: "ALL", title: "Tất cả", band: "450–990", cls: "is-all", count: activeTagObj ? activeTagObj.all : tierCounts.ALL },
-      { id: "easy", title: "Cơ bản", band: "450–600 · A1–A2", cls: "is-easy", count: activeTagObj ? activeTagObj.easy : tierCounts.easy },
-      { id: "medium", title: "Trung bình", band: "600–780 · B1–B2", cls: "is-medium", count: activeTagObj ? activeTagObj.medium : tierCounts.medium },
-      { id: "hard", title: "Nâng cao", band: "785–990 · C1–C2", cls: "is-hard", count: activeTagObj ? activeTagObj.hard : tierCounts.hard }
+      { id: "ALL", title: "Tất cả", band: "450–990", cls: "is-all", count: activeTagObj ? activeTagObj.all : canonicalPartTotal },
+      { id: "easy", title: "Cơ bản", band: "450–600", cls: "is-easy", count: activeTagObj ? activeTagObj.easy : tierCounts.easy },
+      { id: "medium", title: "Trung bình", band: "600–780", cls: "is-medium", count: activeTagObj ? activeTagObj.medium : tierCounts.medium },
+      { id: "hard", title: "Nâng cao", band: "785–990", cls: "is-hard", count: activeTagObj ? activeTagObj.hard : tierCounts.hard }
     ];
-    const diffNameMap = { ALL: "Tất cả mức độ", easy: "Cơ bản (450–600)", medium: "Trung bình (600–780)", hard: "Nâng cao (785–990)" };
     const tierBadgeLabel = { easy: "Cơ bản", medium: "Trung bình", hard: "Nâng cao" };
+
+    // Keep sourceSlug within clean 4-group pill choices (no 111-item overflowing native <select>)
+    const validSourceGroups = ["RANDOM", "GROUP:ETS", "GROUP:PART", "GROUP:PRO_MINI"];
+    if (!validSourceGroups.includes(uiState.sourceSlug)) {
+      uiState.sourceSlug = "RANDOM";
+    }
+    const sourceChoices = [
+      { id: "RANDOM", label: `Tất cả (${catalogTests.length} đề)` },
+      { id: "GROUP:ETS", label: "Chuẩn ETS 2022–2026" },
+      { id: "GROUP:PART", label: `Đề lẻ Part ${partNum}` },
+      { id: "GROUP:PRO_MINI", label: "TOEIC Pro & Mini" }
+    ];
+    const activeAdvCount = (activeTag !== "ALL" ? 1 : 0) + (uiState.sourceSlug !== "RANDOM" ? 1 : 0) + (!uiState.unseenFirst ? 1 : 0);
+    const isAdvOpen = Boolean(uiState.showAdvancedPartOpts || activeAdvCount > 0);
+
+    const hasSingleTests = singlePartTestsAll.length > 0;
+    const hasStudioPacks = studioPacks.length > 0;
+    if (!hasSingleTests && hasStudioPacks) uiState.asideTab = "studio";
+    if (!hasStudioPacks && hasSingleTests) uiState.asideTab = "partTests";
+    const activeAsideTab = (hasSingleTests && hasStudioPacks)
+      ? (uiState.asideTab === "studio" ? "studio" : "partTests")
+      : (hasSingleTests ? "partTests" : "studio");
 
     practiceRoot.innerHTML = `
       <div class="v21-container">
@@ -1262,23 +1256,26 @@ export function initDashboardAndPractice(options = {}) {
             <span>Tất cả 7 Part</span>
           </button>
           <span class="v21-neutral-pill">${esc(partInfo.section)}</span>
-          <span class="v28-verified-chip">✓ Đã chuẩn hóa thẻ &amp; độ khó</span>
         </div>
 
         <div class="v21-practice-config-grid">
-          <section class="v21-card v21-config-main">
-            <h1 class="v21-page-title">Part ${partInfo.part} · ${esc(partInfo.name)}</h1>
-            <p class="v21-page-sub" style="margin-bottom: 16px;">${esc(partInfo.format)}</p>
-
-            <div class="v21-config-stats-row">
-              <span>Kho câu hỏi: <strong>${partInfo.totalInBank.toLocaleString("vi-VN")} câu</strong></span>
-              <span>·</span>
-              <span>Đã làm: <strong>${partInfo.uniqueAnswered.toLocaleString("vi-VN")} câu</strong></span>
-              ${partInfo.accuracyPct !== null ? `<span>·</span><span>Chính xác: <strong style="color: ${partInfo.accuracyPct < 70 ? "var(--warm)" : "var(--ok)"};">${partInfo.accuracyPct}%</strong></span>` : ""}
+          <section class="v21-card v21-config-main v31-config-card">
+            <div class="v31-config-head">
+              <div>
+                <h1 class="v21-page-title" style="margin-bottom: 4px;">Part ${partInfo.part} · ${esc(partInfo.name)}</h1>
+                <p class="v21-page-sub" style="margin: 0;">${esc(partInfo.format)}</p>
+              </div>
+              <div class="v31-config-stat-pill tabular-nums">
+                <span><strong>${canonicalPartTotal.toLocaleString("vi-VN")}</strong> câu</span>
+                <span>·</span>
+                <span>Đã làm <strong>${shownPartDone.toLocaleString("vi-VN")}</strong></span>
+                ${partInfo.accuracyPct !== null ? `<span>·</span><strong style="color: ${partInfo.accuracyPct < 70 ? "var(--warm)" : "var(--ok)"};">${partInfo.accuracyPct}% đúng</strong>` : ""}
+              </div>
             </div>
 
-            <div class="v21-config-group">
-              <label class="v21-config-label">1. Chọn độ khó câu hỏi</label>
+            <!-- Step 1: Difficulty -->
+            <div class="v21-config-group v31-compact-group">
+              <label class="v21-config-label">1. Chọn độ khó</label>
               <div class="v28-diff-grid" role="group" aria-label="Chọn độ khó luyện Part ${partInfo.part}">
                 ${diffCards.map((dc) => `
                   <button type="button" class="v28-diff-card ${dc.cls} ${activeDiff === dc.id ? "is-active" : ""}" data-practice-diff="${dc.id}" ${dc.count === 0 ? "disabled" : ""}>
@@ -1292,103 +1289,129 @@ export function initDashboardAndPractice(options = {}) {
               </div>
             </div>
 
-            ${partTags.length > 0 ? `
-              <div class="v21-config-group">
-                <label class="v21-config-label">2. Lọc theo dạng bài / kỹ năng</label>
-                <div class="v28-skill-tags-row" role="group" aria-label="Chọn dạng câu hỏi Part ${partInfo.part}">
-                  <button type="button" class="v28-skill-chip ${activeTag === "ALL" ? "is-active" : ""}" data-practice-tag="ALL">
-                    <span>Tất cả dạng bài</span>
-                    <span class="v28-skill-chip-cnt tabular-nums">${Number(tierCounts[activeDiff] ?? partInfo.totalInBank).toLocaleString("vi-VN")}</span>
-                  </button>
-                  ${partTags.map((tg) => {
-                    const cnt = activeDiff === "ALL" ? tg.all : Number(tg[activeDiff] || 0);
-                    return `
-                      <button type="button" class="v28-skill-chip ${activeTag === tg.tag ? "is-active" : ""}" data-practice-tag="${esc(tg.tag)}" ${cnt === 0 ? "disabled" : ""}>
-                        <span>${esc(tg.short)}</span>
-                        <span class="v28-skill-chip-cnt tabular-nums">${cnt.toLocaleString("vi-VN")}</span>
-                      </button>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            ` : ""}
-
-            <div class="v21-config-group">
-              <label class="v21-config-label">3. Số lượng câu muốn luyện</label>
-              <div class="v21-seg-row" role="group" aria-label="Chọn số lượng câu">
-                ${countPresets.map((cnt) => `
-                  <button type="button" class="v21-seg-pill ${uiState.questionCount === cnt ? "is-active" : ""}" data-practice-count="${cnt}">
-                    ${cnt} câu
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="v21-config-group">
-              <label class="v21-config-label">4. Chế độ làm bài</label>
-              <div class="v21-mode-grid">
-                <button type="button" class="v21-mode-card ${uiState.practiceMode === "practice" ? "is-active" : ""}" data-practice-mode="practice">
-                  <strong>Luyện có giải thích</strong>
-                  <span>Kiểm tra Đúng/Sai và mở bản dịch, giải thích${partNum <= 4 ? ", Transcript, Karaoke & Chép chính tả" : ""} ngay sau từng câu.</span>
-                </button>
-                <button type="button" class="v21-mode-card ${uiState.practiceMode === "timed" ? "is-active" : ""}" data-practice-mode="timed">
-                  <strong>Tính giờ chuẩn thi (~${estMinutes} phút)</strong>
-                  <span>Giới hạn thời gian theo nhịp độ thi thật ETS, nộp bài xong mới chấm điểm &amp; chữa bài.</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="v21-config-group">
-              <label class="v21-config-label" for="v21-practice-source-select">5. Nguồn đề thi &amp; Ưu tiên thông minh</label>
-              <select id="v21-practice-source-select" class="v21-select" style="margin-bottom: 10px;">
-                <option value="RANDOM" ${uiState.sourceSlug === "RANDOM" ? "selected" : ""}>Tổng hợp ngẫu nhiên từ toàn bộ ${catalogTests.length} đề (khớp độ khó &amp; dạng bài)</option>
-                <option value="GROUP:ETS" ${uiState.sourceSlug === "GROUP:ETS" ? "selected" : ""}>Chỉ lọc trong bộ đề chuẩn ETS 2022–2026</option>
-                <option value="GROUP:PART" ${uiState.sourceSlug === "GROUP:PART" ? "selected" : ""}>Chỉ lọc trong kho Đề thi lẻ Part ${partNum}</option>
-                <option value="GROUP:PRO_MINI" ${uiState.sourceSlug === "GROUP:PRO_MINI" ? "selected" : ""}>Chỉ lọc trong bộ TOEIC Pro &amp; Mini Test</option>
-                <optgroup label="Chọn 1 bộ đề cụ thể">
-                  ${catalogTests.map((t) => `
-                    <option value="${esc(t.slug)}" ${uiState.sourceSlug === t.slug ? "selected" : ""}>${esc(t.title)} · ${esc(tierBadgeLabel[t.difficultyTier] || "Trung bình")} (${t.cefr || "B1"}) · ${t.partCounts[`PART_${partNum}`]} câu</option>
+            <!-- Step 2: Count + Mode side-by-side so primary CTA stays cleanly above the fold -->
+            <div class="v31-inline-config-grid">
+              <div class="v21-config-group v31-compact-group">
+                <label class="v21-config-label">2. Số câu luyện</label>
+                <div class="v21-seg-row" role="group" aria-label="Chọn số lượng câu">
+                  ${countPresets.map((cnt) => `
+                    <button type="button" class="v21-seg-pill ${uiState.questionCount === cnt ? "is-active" : ""}" data-practice-count="${cnt}">
+                      ${cnt} câu
+                    </button>
                   `).join("")}
-                </optgroup>
-              </select>
-
-              <label class="v28-toggle-row" for="v28-unseen-first-cb">
-                <div class="v28-toggle-text">
-                  <strong>Ưu tiên câu hỏi chưa làm</strong>
-                  <span>Tự động ưu tiên những đề và câu bạn chưa từng luyện để không bị lặp lại câu cũ.</span>
                 </div>
-                <input type="checkbox" id="v28-unseen-first-cb" ${uiState.unseenFirst ? "checked" : ""} />
-              </label>
+              </div>
+
+              <div class="v21-config-group v31-compact-group">
+                <label class="v21-config-label">3. Chế độ</label>
+                <div class="v31-mode-seg" role="group" aria-label="Chọn chế độ làm bài">
+                  <button type="button" class="v31-mode-btn ${uiState.practiceMode === "practice" ? "is-active" : ""}" data-practice-mode="practice">
+                    Có giải thích
+                  </button>
+                  <button type="button" class="v31-mode-btn ${uiState.practiceMode === "timed" ? "is-active" : ""}" data-practice-mode="timed">
+                    Tính giờ (~${estMinutes}p)
+                  </button>
+                </div>
+                <p class="v31-mode-hint">
+                  ${uiState.practiceMode === "practice"
+                    ? "Kiểm tra Đúng/Sai & xem giải thích ngay sau từng câu."
+                    : "Bấm giờ như thi thật ETS, nộp bài mới chấm & chữa."}
+                </p>
+              </div>
             </div>
 
-            <div class="v28-match-strip">
-              <span>
-                Đang lọc: <strong>${esc(diffNameMap[activeDiff])}</strong>${activeTagObj ? ` · <strong>${esc(activeTagObj.short)}</strong>` : ""}
-              </span>
-              <span class="tabular-nums"><strong>${availableCount.toLocaleString("vi-VN")}</strong> câu hỏi sẵn sàng</span>
-            </div>
-
-            <div class="v21-config-actions">
+            <!-- Primary CTA immediately visible without scrolling -->
+            <div class="v31-cta-row">
               <button type="button" class="cham-btn cham-btn-warm v21-primary-cta" id="v21-start-part-btn" ${availableCount === 0 ? "disabled" : ""}>
-                <span>Bắt đầu luyện Part ${partInfo.part} (${effectiveCount} câu · ${esc(activeDiff === "ALL" ? "Tổng hợp" : tierBadgeLabel[activeDiff])})</span>
+                <span>Bắt đầu luyện Part ${partInfo.part} (${effectiveCount} câu${activeDiff !== "ALL" ? ` · ${esc(tierBadgeLabel[activeDiff])}` : ""})</span>
                 ${getIcon("arrowRight", 16)}
               </button>
+              <span class="v31-ready-meta tabular-nums">
+                <strong>${availableCount.toLocaleString("vi-VN")}</strong> câu khớp${activeTagObj ? ` · ${esc(activeTagObj.short)}` : ""}
+              </span>
+            </div>
+
+            <!-- Optional Advanced Filters (collapsed by default to avoid choice overload) -->
+            <div class="v31-adv-wrap ${isAdvOpen ? "is-open" : ""}">
+              <button type="button" class="v31-adv-toggle" id="v31-adv-part-toggle" aria-expanded="${isAdvOpen ? "true" : "false"}">
+                <span class="v31-adv-toggle-left">
+                  <span>Tùy chỉnh nâng cao</span>
+                  <span class="v31-adv-sub">Dạng bài · Nguồn đề · Câu chưa làm</span>
+                  ${activeAdvCount > 0 ? `<span class="v31-adv-badge">${activeAdvCount}</span>` : ""}
+                </span>
+                <span class="v31-adv-chev" aria-hidden="true">${isAdvOpen ? "▴" : "▾"}</span>
+              </button>
+
+              ${isAdvOpen ? `
+                <div class="v31-adv-body">
+                  ${partTags.length > 0 ? `
+                    <div class="v31-adv-block">
+                      <span class="v31-adv-label">Lọc theo dạng bài / kỹ năng</span>
+                      <div class="v28-skill-tags-row" role="group" aria-label="Chọn dạng câu hỏi Part ${partInfo.part}">
+                        <button type="button" class="v28-skill-chip ${activeTag === "ALL" ? "is-active" : ""}" data-practice-tag="ALL">
+                          <span>Tất cả</span>
+                          <span class="v28-skill-chip-cnt tabular-nums">${Number(tierCounts[activeDiff] ?? canonicalPartTotal).toLocaleString("vi-VN")}</span>
+                        </button>
+                        ${partTags.map((tg) => {
+                          const cnt = activeDiff === "ALL" ? tg.all : Number(tg[activeDiff] || 0);
+                          return `
+                            <button type="button" class="v28-skill-chip ${activeTag === tg.tag ? "is-active" : ""}" data-practice-tag="${esc(tg.tag)}" ${cnt === 0 ? "disabled" : ""}>
+                              <span>${esc(tg.short)}</span>
+                              <span class="v28-skill-chip-cnt tabular-nums">${cnt.toLocaleString("vi-VN")}</span>
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  <div class="v31-adv-block">
+                    <span class="v31-adv-label">Nguồn lấy câu hỏi</span>
+                    <div class="v28-skill-tags-row" role="group" aria-label="Chọn nguồn đề thi">
+                      ${sourceChoices.map((sc) => `
+                        <button type="button" class="v28-skill-chip ${uiState.sourceSlug === sc.id ? "is-active" : ""}" data-practice-source="${esc(sc.id)}">
+                          <span>${esc(sc.label)}</span>
+                        </button>
+                      `).join("")}
+                    </div>
+                  </div>
+
+                  <label class="v28-toggle-row v31-compact-toggle" for="v28-unseen-first-cb">
+                    <div class="v28-toggle-text">
+                      <strong>Ưu tiên câu hỏi chưa làm</strong>
+                      <span>Tránh lặp lại các câu bạn đã luyện trước đó.</span>
+                    </div>
+                    <input type="checkbox" id="v28-unseen-first-cb" ${uiState.unseenFirst ? "checked" : ""} />
+                  </label>
+                </div>
+              ` : ""}
             </div>
           </section>
 
           <aside class="v21-card v21-config-aside">
-            ${singlePartTestsAll.length > 0 ? `
-              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
-                <h2 class="v21-section-title" style="margin: 0;">Đề thi lẻ Part ${partNum} (${singlePartTests.length}${activeDiff !== "ALL" ? `/${singlePartTestsAll.length}` : ""} đề)</h2>
-                <button type="button" class="v21-text-btn" id="v21-view-all-part-tests-btn" data-part="${partNum}" style="font-size: 0.86rem;">Xem tất cả →</button>
+            ${hasSingleTests && hasStudioPacks ? `
+              <div class="v31-aside-tabs" role="group" aria-label="Chọn danh sách đề Part ${partNum}">
+                <button type="button" aria-pressed="${activeAsideTab === "partTests"}" class="v31-aside-tab ${activeAsideTab === "partTests" ? "is-active" : ""}" data-aside-tab="partTests">
+                  Đề thi lẻ (${singlePartTests.length})
+                </button>
+                <button type="button" aria-pressed="${activeAsideTab === "studio"}" class="v31-aside-tab ${activeAsideTab === "studio" ? "is-active" : ""}" data-aside-tab="studio">
+                  Luyện sâu (${studioPacks.length})
+                </button>
               </div>
-              <p class="v21-section-sub" style="margin-bottom: 12px;">
+            ` : ""}
+
+            ${activeAsideTab === "partTests" && hasSingleTests ? `
+              <div class="v31-aside-head">
+                <h2 class="v21-section-title" style="margin: 0; font-size: 16px;">Đề thi lẻ Part ${partNum}</h2>
+                <button type="button" class="v21-text-btn" id="v21-view-all-part-tests-btn" data-part="${partNum}" style="font-size: 0.85rem;">Xem tất cả ${singlePartTestsAll.length} đề →</button>
+              </div>
+              <p class="v21-section-sub" style="margin: 2px 0 12px;">
                 ${activeDiff !== "ALL"
-                  ? `Đang lọc đề thi lẻ Part ${partNum} ở mức <strong>${esc(tierBadgeLabel[activeDiff])}</strong>.`
-                  : `Mở trực tiếp bộ đề chuẩn theo từng bài thi lẻ Part ${partNum} đã được gắn thẻ độ khó &amp; rà soát đáp án.`}
+                  ? `Các đề lẻ Part ${partNum} ở mức <strong>${esc(tierBadgeLabel[activeDiff])}</strong>.`
+                  : `Làm trọn 1 đề lẻ cố định theo cấu trúc chuẩn ETS.`}
               </p>
               <div class="v21-part-tests-list">
-                ${(singlePartTests.length ? singlePartTests : singlePartTestsAll).slice(0, 7).map((pt) => {
+                ${(singlePartTests.length ? singlePartTests : singlePartTestsAll).slice(0, 5).map((pt) => {
                   const diff = window.TOEIC_DIFFICULTY_DATA?.chamTests?.[pt.slug];
                   const cefr = pt.cefr || diff?.cefr || "B1";
                   const tier = pt.difficultyTier || diff?.difficultyTier || "medium";
@@ -1400,44 +1423,43 @@ export function initDashboardAndPractice(options = {}) {
                         <strong>${esc(pt.title)}</strong>
                         <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px;">
                           <span class="v28-tier-pill is-${esc(tier)}" style="padding: 1px 7px; font-size: 0.74rem;">${esc(tierBadgeLabel[tier] || "Trung bình")} · ${esc(cefr)}</span>
-                          <span>${pt.totalQuestions} câu · ${pt.duration}p${atts.length ? ` · Tốt nhất ${bestAcc}%` : ""}</span>
+                          <span>${pt.totalQuestions} câu · ${pt.duration}p${atts.length ? ` · ${bestAcc}%` : ""}</span>
                         </div>
                       </div>
                       <button type="button" class="cham-btn" data-open-part-test="${esc(pt.slug)}">
-                        Làm bài →
+                        Làm →
                       </button>
                     </div>
                   `;
                 }).join("")}
               </div>
-              <hr style="border: 0; border-top: 1px solid var(--border); margin: 16px 0;" />
-            ` : ""}
-
-            <h2 class="v21-section-title" style="margin-bottom: 6px;">Gói luyện sâu Studio</h2>
-            <p class="v21-section-sub" style="margin-bottom: 14px;">
-              ${partNum <= 4
-                ? "Các bộ luyện nghe có sẵn Live Karaoke Script đồng bộ từng từ, Chép chính tả và Shadowing."
-                : "Các bộ luyện đọc có phân tích chứng cứ trực tiếp và dịch song ngữ từng đoạn."}
-            </p>
-
-            ${studioPacks.length > 0 ? `
-              <div class="v21-studio-pack-list">
-                ${studioPacks.map((pk) => `
-                  <div class="v21-studio-pack-row">
-                    <div class="v21-studio-pack-info">
-                      <strong>${esc(pk.shortTitle)}</strong>
-                      <span>${pk.totalQ} câu · ${pk.talkCount} bài${pk.answeredQ > 0 ? ` · Đã làm ${pk.answeredQ}/${pk.totalQ}` : ""}</span>
-                    </div>
-                    <button type="button" class="cham-btn" data-open-studio-pack="${esc(pk.id)}">
-                      Mở bài →
-                    </button>
-                  </div>
-                `).join("")}
-              </div>
             ` : `
-              <div class="v21-empty-hint" style="margin-top: 0;">
-                <span>Part ${partNum} luyện trực tiếp trên kho ${catalogTests.length} đề với đầy đủ giải thích${partNum <= 4 ? ", Transcript, Karaoke, Chép chính tả & Shadowing" : " và tô vàng từ khóa"}.</span>
-              </div>
+              <h2 class="v21-section-title" style="margin: 0 0 4px; font-size: 16px;">Gói luyện sâu Studio</h2>
+              <p class="v21-section-sub" style="margin: 0 0 12px;">
+                ${partNum <= 4
+                  ? "Bộ luyện nghe có Karaoke Script đồng bộ từng từ, Chép chính tả và Shadowing."
+                  : "Bộ luyện đọc có chỉ dẫn bằng chứng trực tiếp và dịch song ngữ từng đoạn."}
+              </p>
+
+              ${studioPacks.length > 0 ? `
+                <div class="v21-studio-pack-list">
+                  ${studioPacks.map((pk) => `
+                    <div class="v21-studio-pack-row">
+                      <div class="v21-studio-pack-info">
+                        <strong>${esc(pk.shortTitle)}</strong>
+                        <span>${pk.totalQ} câu · ${pk.talkCount} bài${pk.answeredQ > 0 ? ` · Đã làm ${pk.answeredQ}/${pk.totalQ}` : ""}</span>
+                      </div>
+                      <button type="button" class="cham-btn" data-open-studio-pack="${esc(pk.id)}">
+                        Mở →
+                      </button>
+                    </div>
+                  `).join("")}
+                </div>
+              ` : `
+                <div class="v21-empty-hint" style="margin-top: 0;">
+                  <span>Part ${partNum} luyện trực tiếp trên kho ${catalogTests.length} đề với đầy đủ giải thích${partNum <= 4 ? ", Transcript & Karaoke" : " và tô vàng từ khóa"}.</span>
+                </div>
+              `}
             `}
           </aside>
         </div>
@@ -1476,8 +1498,23 @@ export function initDashboardAndPractice(options = {}) {
       });
     });
 
-    practiceRoot.querySelector("#v21-practice-source-select")?.addEventListener("change", (e) => {
-      uiState.sourceSlug = e.target.value || "RANDOM";
+    practiceRoot.querySelectorAll("[data-practice-source]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        uiState.sourceSlug = btn.dataset.practiceSource || "RANDOM";
+        renderPractice(partNum);
+      });
+    });
+
+    practiceRoot.querySelector("#v31-adv-part-toggle")?.addEventListener("click", () => {
+      uiState.showAdvancedPartOpts = !isAdvOpen;
+      renderPractice(partNum);
+    });
+
+    practiceRoot.querySelectorAll("[data-aside-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        uiState.asideTab = btn.dataset.asideTab === "studio" ? "studio" : "partTests";
+        renderPractice(partNum);
+      });
     });
 
     practiceRoot.querySelector("#v28-unseen-first-cb")?.addEventListener("change", (e) => {
@@ -1550,6 +1587,8 @@ export function initDashboardAndPractice(options = {}) {
         uiState.selectedPart = nextPart;
         uiState.sourceSlug = "RANDOM";
         uiState.skillTag = "ALL";
+        uiState.showAdvancedPartOpts = false;
+        uiState.asideTab = "partTests";
       }
     }
   };

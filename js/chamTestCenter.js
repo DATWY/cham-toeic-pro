@@ -18,8 +18,8 @@ import { state, saveState, recordActiveTime } from "./store.js?v=30.1";
 import { estimateListeningScaledScore, estimateReadingScaledScore, mapTotalScoreToCEFR } from "./examSimulator.js?v=30.1";
 import { openGraphicLightbox, showToast, clearToasts } from "./renderers.js?v=30.1";
 import { analyzeQuestionTrapsAndTips, decodeRichEntities, stripPart12SpeakerTags } from "./toeicTrapEngine.js?v=25.4";
-import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=30.1";
-import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=30.1";
+import { renderTestTopScorersHTML } from "./authLeaderboard.js?v=31.0";
+import { mountTestCommentsSection, getCommentCountForTest } from "./communityCenter.js?v=31.0";
 
 const CHAM_SVG = {
   users: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
@@ -355,7 +355,9 @@ class ChamTestCenter {
       page: 1,
       pageSize: 12,
       showAll: false,
-      mobileFiltersOpen: false
+      mobileFiltersOpen: false,
+      showAllCollections: false,
+      showAdvancedFilters: false
     };
 
     // Detail View State
@@ -1103,14 +1105,24 @@ class ChamTestCenter {
             </div>
 
             <div class="v21-filter-group">
-              <div class="v21-filter-title">Bộ sách &amp; Nguồn đề</div>
+              <div class="v21-filter-title">Bộ sách</div>
               <div class="v21-side-list" role="group" aria-label="Lọc theo bộ sách">
-                ${uniqueCollections.map((col) => `
-                  <button type="button" class="v21-side-item ${this.libState.collection === col ? "is-active" : ""}" data-cham-col="${escHtml(col)}">
-                    <span>${col === "ALL" ? "Tất cả bộ đề" : escHtml(col)}</span>
-                    <span class="v21-side-count tabular-nums">${colCounts[col] || 0}</span>
-                  </button>
-                `).join("")}
+                ${(() => {
+                  const primaryCols = uniqueCollections.slice(0, 6);
+                  const hiddenCols = uniqueCollections.slice(6);
+                  const showAllCols = Boolean(this.libState.showAllCollections || hiddenCols.includes(this.libState.collection));
+                  const colsToShow = showAllCols ? uniqueCollections : primaryCols;
+                  return colsToShow.map((col) => `
+                    <button type="button" class="v21-side-item ${this.libState.collection === col ? "is-active" : ""}" data-cham-col="${escHtml(col)}">
+                      <span>${col === "ALL" ? "Tất cả bộ đề" : escHtml(col)}</span>
+                      <span class="v21-side-count tabular-nums">${colCounts[col] || 0}</span>
+                    </button>
+                  `).join("") + (hiddenCols.length > 0 ? `
+                    <button type="button" class="v31-side-more-btn" id="cham-toggle-more-cols">
+                      ${showAllCols ? "Thu gọn bộ sách ▴" : `Xem thêm ${hiddenCols.length} nguồn khác ▾`}
+                    </button>
+                  ` : "");
+                })()}
               </div>
             </div>
 
@@ -1129,43 +1141,61 @@ class ChamTestCenter {
             </div>
 
             <div class="v21-filter-group">
-              <div class="v21-filter-title">Thẻ đặc trưng đề thi</div>
-              <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo thẻ đặc trưng">
-                <button type="button" class="v21-filter-pill ${(this.libState.tagFilter || "ALL") === "ALL" ? "is-active" : ""}" data-cham-tag="ALL">Tất cả thẻ</button>
-                ${featureTagList.filter((ft) => featureTagCounts[ft] > 0).map((ft) => `
-                  <button type="button" class="v21-filter-pill ${this.libState.tagFilter === ft ? "is-active" : ""}" data-cham-tag="${escHtml(ft)}">${escHtml(ft)} (${featureTagCounts[ft]})</button>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="v21-filter-group">
-              <div class="v21-filter-title">Trình độ CEFR chi tiết</div>
-              <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo trình độ CEFR">
+              <div class="v21-filter-title">Trạng thái</div>
+              <div class="v31-status-pills" role="group" aria-label="Lọc trạng thái làm bài">
                 ${[
                   ["ALL", "Tất cả"],
-                  ["A12", "A1–A2"],
-                  ["B12", "B1–B2"],
-                  ["C12", "C1–C2"],
-                  ["A1", "A1"],
-                  ["A2", "A2"],
-                  ["B1", "B1"],
-                  ["B2", "B2"],
-                  ["C1", "C1"],
-                  ["C2", "C2"]
+                  ["TODO", "Chưa làm"],
+                  ["DONE", "Đã làm"]
                 ].map(([id, label]) => `
-                  <button type="button" class="v21-filter-pill ${(this.libState.cefrFilter || "ALL") === id ? "is-active" : ""}" data-cham-cefr="${id}">${label}</button>
+                  <button type="button" class="v21-filter-pill ${(this.libState.statusFilter || "ALL") === id ? "is-active" : ""}" data-cham-status="${id}">${label}</button>
                 `).join("")}
               </div>
             </div>
 
-            <div class="v21-filter-group">
-              <label class="v21-filter-title" for="cham-status-filter">Trạng thái</label>
-              <select id="cham-status-filter" class="v21-select" aria-label="Lọc trạng thái làm bài">
-                <option value="ALL" ${this.libState.statusFilter === "ALL" ? "selected" : ""}>Tất cả trạng thái</option>
-                <option value="TODO" ${this.libState.statusFilter === "TODO" ? "selected" : ""}>Chưa làm</option>
-                <option value="DONE" ${this.libState.statusFilter === "DONE" ? "selected" : ""}>Đã làm</option>
-              </select>
-            </div>
+            ${(() => {
+              const advCnt = (this.libState.tagFilter !== "ALL" ? 1 : 0) + (this.libState.cefrFilter !== "ALL" ? 1 : 0);
+              const advOpen = Boolean(this.libState.showAdvancedFilters || advCnt > 0);
+              return `
+                <div class="v31-side-adv">
+                  <button type="button" class="v31-side-adv-toggle" id="cham-toggle-adv-filters" aria-expanded="${advOpen ? "true" : "false"}">
+                    <span>Lọc nâng cao (Thẻ &amp; CEFR)${advCnt > 0 ? ` · ${advCnt}` : ""}</span>
+                    <span>${advOpen ? "▴" : "▾"}</span>
+                  </button>
+                  ${advOpen ? `
+                    <div class="v31-side-adv-body">
+                      <div class="v21-filter-group">
+                        <div class="v21-filter-title">Thẻ đặc trưng</div>
+                        <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo thẻ đặc trưng">
+                          <button type="button" class="v21-filter-pill ${(this.libState.tagFilter || "ALL") === "ALL" ? "is-active" : ""}" data-cham-tag="ALL">Tất cả</button>
+                          ${featureTagList.filter((ft) => featureTagCounts[ft] > 0).map((ft) => `
+                            <button type="button" class="v21-filter-pill ${this.libState.tagFilter === ft ? "is-active" : ""}" data-cham-tag="${escHtml(ft)}">${escHtml(ft)}</button>
+                          `).join("")}
+                        </div>
+                      </div>
+                      <div class="v21-filter-group">
+                        <div class="v21-filter-title">Bậc CEFR</div>
+                        <div class="v21-cefr-filter-pills" role="group" aria-label="Lọc theo trình độ CEFR">
+                          ${[
+                            ["ALL", "Tất cả"],
+                            ["A12", "A1–A2"],
+                            ["B12", "B1–B2"],
+                            ["C12", "C1–C2"],
+                            ["A2", "A2"],
+                            ["B1", "B1"],
+                            ["B2", "B2"],
+                            ["C1", "C1"],
+                            ["C2", "C2"]
+                          ].map(([id, label]) => `
+                            <button type="button" class="v21-filter-pill ${(this.libState.cefrFilter || "ALL") === id ? "is-active" : ""}" data-cham-cefr="${id}">${label}</button>
+                          `).join("")}
+                        </div>
+                      </div>
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            })()}
 
             ${hasActiveFilter ? `
               <button type="button" class="v21-text-btn" id="cham-clear-filters-btn" style="margin-top: 4px;">
@@ -1224,7 +1254,7 @@ class ChamTestCenter {
                     tg !== "Mini Test 100 câu" &&
                     tg !== "Listening 100 câu" &&
                     !tg.startsWith("Chuyên đề Part ")
-                  ).slice(0, 4);
+                  ).slice(0, 2);
                   const cmtCount = getCommentCountForTest(t.slug, t);
                   const attemptNum = Number(t.attemptCount || 0);
                   const attemptLabel = attemptNum >= 1000
@@ -1419,7 +1449,7 @@ class ChamTestCenter {
     } else if (!this.offlineDownloads.has(slug)) {
       const jsonCached = await this.matchCachedTestJson(jsonAbsUrl);
       if (jsonCached) {
-        const jsonReadyMsg = "✓ Đã lưu đề thi (JSON) · Bấm Tải Offline để lưu thêm audio & ảnh";
+        const jsonReadyMsg = "Tải thêm âm thanh & ảnh để học offline";
         this.offlineDownloads.set(slug, {
           running: false,
           cachedAll: false,
@@ -1504,7 +1534,7 @@ class ChamTestCenter {
                 const tInfo = DIFF_TIER_META[tCode] || DIFF_TIER_META.medium;
                 return `<span class="v28-tier-pill ${tInfo.cls}">${escHtml(tInfo.label)} · ${escHtml(cefrCode)}</span>`;
               })()}
-              ${meta.verified ? `<span class="v28-verified-chip">✓ Đã rà soát ${meta.totalQuestions}/${meta.totalQuestions} đáp án</span>` : ""}
+              ${meta.verified ? `<span class="v28-verified-chip">✓ Chuẩn đáp án</span>` : ""}
             </div>
             <div class="v21-detail-meta-row tabular-nums">
               <span>${meta.duration} phút</span>
@@ -1515,16 +1545,26 @@ class ChamTestCenter {
               <span>·</span>
               <span id="cham-detail-cmt-count" data-slug="${escHtml(slug)}">💬 ${getCommentCountForTest(slug, meta)} bình luận</span>
               ${Number(meta.attemptCount || 0) > 0 ? `<span>·</span><span>${Number(meta.attemptCount).toLocaleString("vi-VN")} lượt thi</span>` : ""}
-              ${diff ? `<span>·</span><span>Độ khó ${diffScore}/100 (Band ${escHtml(diff.toeicBand || "550–780")}đ)</span>` : ""}
+              ${diff ? `<span>·</span><span>Band ${escHtml(diff.toeicBand || "550–780")}đ</span>` : ""}
             </div>
-            ${Array.isArray(meta.tags) && meta.tags.length ? `
-              <div class="v28-test-tags-row" style="margin-top: 10px;">
-                ${meta.tags.map((tg) => {
-                  const isVer = tg === "Đã rà soát đáp án";
-                  return `<span class="v28-test-tag ${isVer ? "is-verified" : "is-highlight"}">${isVer ? "✓ " : "#"}${escHtml(tg)}</span>`;
-                }).join("")}
-              </div>
-            ` : ""}
+            ${(() => {
+              const detailTags = (Array.isArray(meta.tags) ? meta.tags : []).filter((tg) =>
+                tg !== meta.collection &&
+                tg !== "Đã rà soát đáp án" &&
+                !tg.startsWith("Cơ bản (") &&
+                !tg.startsWith("Trung bình (") &&
+                !tg.startsWith("Nâng cao (") &&
+                tg !== "Full Test 200 câu" &&
+                tg !== "Mini Test 100 câu" &&
+                tg !== "Listening 100 câu" &&
+                !tg.startsWith("Chuyên đề Part ")
+              ).slice(0, 3);
+              return detailTags.length ? `
+                <div class="v28-test-tags-row" style="margin-top: 8px;">
+                  ${detailTags.map((tg) => `<span class="v28-test-tag is-highlight">#${escHtml(tg)}</span>`).join("")}
+                </div>
+              ` : "";
+            })()}
           </div>
 
           <div class="v21-detail-offline-col">
@@ -5087,9 +5127,25 @@ class ChamTestCenter {
         });
       });
 
-      root.querySelector("#cham-status-filter")?.addEventListener("change", (e) => {
-        this.libState.statusFilter = e.target.value;
-        this.libState.page = 1;
+      root.querySelectorAll("[data-cham-status]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          this.libState.statusFilter = btn.dataset.chamStatus || "ALL";
+          this.libState.page = 1;
+          this.render();
+        });
+      });
+
+      root.querySelector("#cham-toggle-more-cols")?.addEventListener("click", () => {
+        this.libState.showAllCollections = !this.libState.showAllCollections;
+        this.render();
+      });
+
+      root.querySelector("#cham-toggle-adv-filters")?.addEventListener("click", () => {
+        const advActive = this.libState.tagFilter !== "ALL" || this.libState.cefrFilter !== "ALL";
+        this.libState.showAdvancedFilters = !(this.libState.showAdvancedFilters || advActive);
+        if (!this.libState.showAdvancedFilters && advActive) {
+          this.libState.showAdvancedFilters = false;
+        }
         this.render();
       });
 

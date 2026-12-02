@@ -9,7 +9,7 @@
  *   (👍 / 😂 / 😭 / 🔥), nested replies, pagination, delete own, and Supabase Cloud Sync
  */
 
-import { getCurrentUser, openAuthModal, makeSvgAvatar, getCloudConfig } from "./authLeaderboard.js?v=30.1";
+import { getCurrentUser, openAuthModal, makeSvgAvatar, getCloudConfig } from "./authLeaderboard.js?v=31.0";
 import { showToast } from "./renderers.js?v=30.1";
 
 const COMMENTS_STORAGE_KEY = "cham_toeic_user_comments_v1";

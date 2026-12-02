@@ -8,7 +8,7 @@
 
 import { getStudyStreakDays, getTargetScore } from "./store.js?v=30.1";
 import { showToast } from "./renderers.js?v=30.1";
-import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=30.1";
+import { computeCombinedLearningSummary } from "./dashboardPractice.js?v=31.0";
 
 const AUTH_USER_KEY = "cham_toeic_auth_user_v1";
 const FB_APPID_OVERRIDE_KEY = "cham_toeic_fb_appid_v1";
@@ -422,16 +422,8 @@ export function openAuthModal(opts = {}) {
           <div class="v29-fb-section">
             <button type="button" class="v29-fb-login-btn" id="v29-fb-oauth-btn">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
-              <span>${hasFbAppId ? "Tiếp tục với Facebook (Lấy Tên & Avatar thật)" : "Đăng nhập bằng Facebook"}</span>
+              <span>${hasFbAppId ? "Tiếp tục với Facebook" : "Đăng nhập bằng Facebook"}</span>
             </button>
-            <div class="v29-fb-hint-row">
-              <span>${hasFbAppId
-                ? `✓ Đã kết nối Facebook App ID: <code>${esc(liveCfg.facebookAppId)}</code>`
-                : "Chưa gắn Facebook App ID — bấm để xem hướng dẫn gắn nhanh 60s hoặc tạo hồ sơ ngay bên dưới."}</span>
-              <button type="button" class="v21-text-btn" id="v29-toggle-appid-btn" style="font-size:0.84rem;">
-                ${showAppIdSetup ? "Ẩn cài đặt App ID" : "Cấu hình FB App ID"}
-              </button>
-            </div>
 
             ${showAppIdSetup ? `
               <div class="v29-appid-box">
@@ -449,7 +441,7 @@ export function openAuthModal(opts = {}) {
             ` : ""}
           </div>
 
-          <div class="v29-auth-divider"><span>Hoặc cập nhật nhanh Tên &amp; Avatar (vào BXH ngay lập tức)</span></div>
+          <div class="v29-auth-divider"><span>Hoặc nhập nhanh Tên &amp; Avatar (vào BXH ngay)</span></div>
 
           <form id="v29-quick-profile-form" class="v29-quick-form">
             <div class="v29-quick-preview-row">
@@ -479,9 +471,12 @@ export function openAuthModal(opts = {}) {
             </div>
 
             <div class="cham-modal-foot" style="padding:12px 0 0; border-top:1px solid var(--border); margin-top:4px;">
+              <button type="button" class="v21-text-btn" id="v29-toggle-appid-btn" style="font-size:0.8rem; color:var(--text-muted); margin-right:auto;">
+                ${showAppIdSetup ? "Ẩn cấu hình FB App ID" : "Quản trị: Gắn FB App ID"}
+              </button>
               <button type="button" class="cham-btn" id="v29-auth-cancel-btn">Để sau</button>
               <button type="submit" class="cham-btn cham-btn-warm">
-                ${curUser ? "Lưu thay đổi hồ sơ" : "Vào Bảng xếp hạng ngay →"}
+                ${curUser ? "Lưu thay đổi" : "Vào BXH ngay →"}
               </button>
             </div>
           </form>
