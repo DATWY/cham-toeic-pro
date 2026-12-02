@@ -1654,7 +1654,7 @@ function initServiceWorker() {
         if (sw) sw.postMessage({ type: "CACHE_CHAM_JSON_BANK", urls: jsonUrls });
       }).catch(() => {});
     };
-    navigator.serviceWorker.register("sw.js?v=31.0", { updateViaCache: "none" }).then((reg) => {
+    navigator.serviceWorker.register("sw.js?v=31.1", { updateViaCache: "none" }).then((reg) => {
       if (reg.waiting) {
         reg.waiting.postMessage({ type: "SKIP_WAITING" });
       }

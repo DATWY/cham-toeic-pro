@@ -1470,7 +1470,7 @@ body.is-cham-runner-active #cham-hub-root {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 12px;
+  padding: 10px;
   box-shadow: var(--shadow-sm);
   overflow-x: auto;
   text-align: center;
@@ -1480,19 +1480,25 @@ body.is-cham-runner-active #cham-hub-root {
   background: #f8fafc;
 }
 
+[data-theme="dark"] .cham-stimulus-images.is-part1-photo .cham-stimulus-img-card {
+  background: var(--surface);
+}
+
 .cham-stimulus-img-card img {
+  width: 100%;
   max-width: 100%;
   height: auto;
   display: block;
   margin-inline: auto;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: zoom-in;
   transform-origin: top center;
 }
 
 .cham-stimulus-images.is-part1-photo img {
-  max-height: calc(100dvh - 190px);
-  width: auto;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 235px);
   object-fit: contain;
 }
 
@@ -1516,7 +1522,7 @@ body.is-cham-runner-active #cham-hub-root {
 
 @media (max-width: 960px) {
   .cham-stimulus-images.is-part1-photo img {
-    max-height: 300px;
+    max-height: 360px;
   }
 }
 
