@@ -41,7 +41,7 @@ const CHAM_DRAFT_KEY = "neuro_cham_toeic_draft_v1";
 const CHAM_MISTAKE_VAULT_KEY = "neuro_cham_toeic_mistakes_v1";
 const CHAM_QNOTES_KEY = "neuro_cham_toeic_qnotes_v1";
 const CHAM_MEDIA_CACHE = "cham-toeic-offline-v1";
-const CHAM_JSON_CACHE = "cham-toeic-json-bank-v9";
+const CHAM_JSON_CACHE = "cham-toeic-json-bank-v10";
 
 const DIFF_TIER_META = {
   easy: { label: "Cơ bản", cls: "is-easy", band: "450–600" },

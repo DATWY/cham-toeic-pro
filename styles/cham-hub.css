@@ -1500,6 +1500,7 @@ body.is-cham-runner-active #cham-hub-root {
   height: auto;
   max-height: calc(100dvh - 235px);
   object-fit: contain;
+  filter: grayscale(100%) contrast(1.06);
 }
 
 .cham-runner-logo-pill {

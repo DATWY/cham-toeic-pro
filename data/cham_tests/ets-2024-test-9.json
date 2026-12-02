@@ -27,7 +27,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) He's standing on a rug.</p><p>(B) He's turning a doorknob.</p><p>(C) He's climbing a ladder.</p><p>(D) He's painting a wall.</p>",
-      "explanationHtml": "<p>(A) Anh ấy đang đứng trên một tấm thảm.</p><p>(B) Anh ấy đang xoay tay nắm cửa.</p><p><span style=\"color: var(--ok)\">(C) Anh ấy đang trèo thang.</span></p><p>(D) Anh ấy đang sơn tường.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Anh ấy đang đứng trên một tấm thảm.</p><p><strong>B.</strong> Anh ấy đang xoay tay nắm cửa.</p><p><strong>C.</strong> Anh ấy đang trèo thang.</p><p><strong>D.</strong> Anh ấy đang sơn tường.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>climb</td><td>/klaɪm/</td><td>leo, trèo</td></tr><tr><td>ladder</td><td>/ˈlæd.ər/</td><td>Chiếc thang</td></tr><tr><td>rug</td><td>/rʌɡ/</td><td>Tấm thảm (trải sàn)</td></tr><tr><td>turn</td><td>/tɜːrn/</td><td>lượt (làm việc gì đó)</td></tr><tr><td>painting</td><td>/ˈpeɪntɪŋ/</td><td>bức tranh vẽ</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + am/is/are + V-ing (Thì hiện tại tiếp diễn — diễn tả hành động đang diễn ra trực tiếp tại thời điểm chụp ảnh)</p></div>",
       "questions": [
         {
           "num": 1,
@@ -70,7 +70,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) Some shirts have been hung on a clothing rack.</p><p>(B) A light fixture is attached to a column.</p><p>(C) Some boxes of clothing have been set on the floor.</p><p>(D) Some merchandise is on display in a store.</p>",
-      "explanationHtml": "<p>(A) Một số áo sơ mi được treo trên giá treo quần áo.</p><p>(B) Một đèn chiếu sáng được gắn vào một cột.</p><p>(C) Một số hộp quần áo được đặt trên sàn.</p><p><span style=\"color: var(--ok)\">(D) Một số hàng hóa được trưng bày trong một cửa hàng.</span></p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Một số áo sơ mi được treo trên giá treo quần áo.</p><p><strong>B.</strong> Một đèn chiếu sáng được gắn vào một cột.</p><p><strong>C.</strong> Một số hộp quần áo được đặt trên sàn.</p><p><strong>D.</strong> Một số hàng hóa được trưng bày trong một cửa hàng.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>merchandise</td><td>/ˈmɜːtʃəndaɪs/</td><td>hàng hóa</td></tr><tr><td>display</td><td>/dɪˈspleɪ/</td><td>Trưng bày, hiển thị</td></tr><tr><td>store</td><td>/stɔːr/</td><td>lưu trữ, cất giữ</td></tr><tr><td>shirt</td><td>/ʃɜːrt/</td><td>áo sơ mi</td></tr><tr><td>hang</td><td>/hæŋ/</td><td>Treo, được treo từ trên cao xuống mà không có giá đỡ bên dưới</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + is/are + cụm giới từ / tính từ (Mô tả vị trí và trạng thái hiện có của người hoặc vật trong ảnh)</p></div>",
       "questions": [
         {
           "num": 2,
@@ -113,7 +113,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) The woman is putting some papers into a file folder.</p><p>(B) The woman is typing on a keyboard.</p><p>(C) The woman is seated in front of a computer.</p><p>(D) The woman is holding a cup.</p>",
-      "explanationHtml": "<p><strong>Bản dịch:</strong></p><p>(A) Người phụ nữ đang đặt một vài tờ giấy vào kẹp hồ sơ.</p><p>(B) Người phụ nữ đang gõ trên bàn phím.</p><p><strong>(C) Người phụ nữ đang ngồi trước một chiếc máy tính.</strong></p><p>(D) Người phụ nữ đang cầm một chiếc cốc.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Người phụ nữ đang đặt một vài tờ giấy vào kẹp hồ sơ.</p><p><strong>B.</strong> Người phụ nữ đang gõ trên bàn phím.</p><p><strong>C.</strong> Người phụ nữ đang ngồi trước một chiếc máy tính.</p><p><strong>D.</strong> Người phụ nữ đang cầm một chiếc cốc.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>seated</td><td>/ˈsiː.tɪd/</td><td>đang ngồi</td></tr><tr><td>computer</td><td>/kəmˈpjuːtər/</td><td>máy tính</td></tr><tr><td>file</td><td>/faɪl/</td><td>hồ sơ, tài liệu</td></tr><tr><td>folder</td><td>/ˈfoʊl.dɚ/</td><td>bìa kẹp tài liệu, cặp tài liệu</td></tr><tr><td>type</td><td>/taɪp/</td><td>gõ phím, đánh máy</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + is/are + V3/ed + giới từ vị trí (Bị động trạng thái — mô tả vị trí và cách sắp xếp của đồ vật)</p></div>",
       "questions": [
         {
           "num": 3,
@@ -156,7 +156,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) Some employees are washing some windows.</p><p>(B) A shopper is carrying a package.</p><p>(C) Some shopping carts have been lined up in a row.</p><p>(D) Some products have fallen on the ground.</p>",
-      "explanationHtml": "<p>(A) Một số nhân viên đang lau cửa sổ.</p><p><span style=\"color: var(--ok)\">(B) Một người mua sắm đang mang một gói hàng.</span></p><p>(C) Một số xe đẩy hàng được xếp thành một hàng.</p><p>(D) Một số sản phẩm đã rơi xuống đất.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Một số nhân viên đang lau cửa sổ.</p><p><strong>B.</strong> Một người mua sắm đang mang một gói hàng.</p><p><strong>C.</strong> Một số xe đẩy hàng được xếp thành một hàng.</p><p><strong>D.</strong> Một số sản phẩm đã rơi xuống đất.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>shopper</td><td>/ˈʃɑːpər/</td><td>người mua sắm</td></tr><tr><td>carry</td><td>/ˈkæri/</td><td>mang, vác, xách</td></tr><tr><td>package</td><td>/ˈpækɪdʒ/</td><td>bưu kiện, gói đồ</td></tr><tr><td>employee</td><td>/ɪmˈplɔɪiː/</td><td>nhân viên, người lao động</td></tr><tr><td>wash</td><td>/wɑːʃ/</td><td>rửa, giặt</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + is/are + V-ing (Thì hiện tại tiếp diễn tả trạng thái/tư thế đang mặc, cầm, đứng, ngồi hoặc tựa vào vật)</p></div>",
       "questions": [
         {
           "num": 4,
@@ -199,7 +199,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) Snow is being cleared away.</p><p>(B) Bricks are being arranged on a walkway.</p><p>(C) Tree branches are being trimmed.</p><p>(D) A shovel is leaning against a flowerpot.</p>",
-      "explanationHtml": "<p><span style=\"color: var(--ok)\">(A) Tuyết đang được dọn sạch.</span></p><p>(B) Gạch đang được xếp trên lối đi.</p><p>(C) Cành cây đang được cắt tỉa.</p><p>(D) Một cái xẻng đang dựa vào một chậu hoa.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Tuyết đang được dọn sạch.</p><p><strong>B.</strong> Gạch đang được xếp trên lối đi.</p><p><strong>C.</strong> Cành cây đang được cắt tỉa.</p><p><strong>D.</strong> Một cái xẻng đang dựa vào một chậu hoa.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>snow</td><td>/snoʊ/</td><td>tuyết</td></tr><tr><td>clear</td><td>/klɪr/</td><td>dọn dẹp, làm sạch</td></tr><tr><td>brick</td><td>/brɪk/</td><td>gạch xây dựng</td></tr><tr><td>arrange</td><td>/əˈreɪndʒ/</td><td>Sắp xếp, bố trí</td></tr><tr><td>walkway</td><td>/ˈwɔːkweɪ/</td><td>lối đi bộ, đường dành cho người đi bộ</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + is/are + being + V3/ed (Thì hiện tại tiếp diễn bị động — diễn tả hành động đang được tác động trực tiếp lên sự vật)</p></div>",
       "questions": [
         {
           "num": 5,
@@ -242,7 +242,7 @@
       ],
       "passageHtml": "",
       "transcriptHtml": "<p>(A) A potted plant is hanging above a window.</p><p>(B) There is a lamppost in front of a building.</p><p>(C) Some chairs have been arranged in a line.</p><p>(D) Some bricks have been piled on a patio.</p>",
-      "explanationHtml": "<p>(A) Một chậu cây treo phía trên cửa sổ.</p><p>(B) Có một cột đèn trước một tòa nhà.</p><p><span style=\"color: var(--ok)\">(C) Một số ghế được xếp thành một hàng.</span></p><p>(D) Một số viên gạch được chất đống trên sân.</p>",
+      "explanationHtml": "<div class=\"cham-jm-sec\"><h4>Bản Dịch</h4><p><strong>A.</strong> Một chậu cây treo phía trên cửa sổ.</p><p><strong>B.</strong> Có một cột đèn trước một tòa nhà.</p><p><strong>C.</strong> Một số ghế được xếp thành một hàng.</p><p><strong>D.</strong> Một số viên gạch được chất đống trên sân.</p></div><div class=\"cham-jm-sec\"><h4>Từ Vựng Cần Nhớ</h4><table><thead><tr><th>Từ vựng</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead><tbody><tr><td>arrange</td><td>/əˈreɪndʒ/</td><td>Sắp xếp, bố trí</td></tr><tr><td>potted</td><td>/ˈpɑːtɪd/</td><td>được trồng trong chậu</td></tr><tr><td>plant</td><td>/plænt/</td><td>trồng (động từ) / cây cối (danh từ)</td></tr><tr><td>hang</td><td>/hæŋ/</td><td>Treo, được treo từ trên cao xuống mà không có giá đỡ bên dưới</td></tr><tr><td>above</td><td>/əˈbʌv/</td><td>Ở phía trên (không chạm trực tiếp vào bề mặt)</td></tr></tbody></table></div><div class=\"cham-jm-sec\"><h4>Cấu Trúc Cần Nhớ</h4><p><strong>Cấu trúc:</strong> Subject + has/have + been + V3/ed (Thì hiện tại hoàn thành bị động — diễn tả trạng thái kết quả của sự vật đã hoàn tất)</p></div>",
       "questions": [
         {
           "num": 6,
